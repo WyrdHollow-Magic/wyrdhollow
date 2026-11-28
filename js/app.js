@@ -570,6 +570,22 @@
 	// ---------- Play in the browser ------------------------------------------------------------
 	// The game (play/index.html) only loads when someone presses Start, so the
 	// rest of the site stays quick.
+	// Game updates: the game keeps an offline copy of itself in the browser, and on its own a browser
+	// keeps using the old copy until every WyrdHollow tab has been closed. So whenever the site opens,
+	// check for a newer game and switch to it straight away. Saved games are kept elsewhere and are not touched.
+	if ("serviceWorker" in navigator) {
+		navigator.serviceWorker.getRegistration("play/").then((reg) => {
+			if (!reg) return;
+			const apply = () => { if (reg.waiting) reg.waiting.postMessage("claim"); };
+			apply();
+			reg.addEventListener("updatefound", () => {
+				const w = reg.installing;
+				if (w) w.addEventListener("statechange", () => { if (w.state === "installed") apply(); });
+			});
+			reg.update().catch(() => {});
+		}).catch(() => {});
+	}
+
 	(() => {
 		const player = $("#player"), start = $("#player-start"), full = $("#player-full");
 		if (!player || !start) return;
