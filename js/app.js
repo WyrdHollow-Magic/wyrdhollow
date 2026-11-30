@@ -593,8 +593,9 @@
 			// Phones: open the game on its own page so it fills the screen
 			// (an iPhone can't make part of a page fullscreen).
 			// Count the play for the ads (only if the visitor accepted cookies).
-			if (window.WHTrack) WHTrack.event("play_started");
+			if (window.WHTrack) WHTrack.play();
 			if (matchMedia("(pointer: coarse) and (hover: none)").matches) {
+				try { sessionStorage.setItem("wh-play-counted", "1"); } catch (e) {}
 				// A short pause lets the "play started" count get sent before the page changes.
 				const wait = window.WHTrack && WHTrack.active() ? 300 : 0;
 				setTimeout(() => { location.href = "play/index.html"; }, wait);
