@@ -30,6 +30,7 @@
 	if (PLAY_PAGE && window.top !== window) return;
 	const GA_ID = "G-SYL0TQYTLD";
 	const PIXEL_ID = "1718837783293131";
+	const HUBSPOT_ID = "343954210"; // HubSpot portal (tracking code from Settings > Tracking code)
 
 	const KEY = "wh-consent"; // "yes" | "no"
 	const on = Boolean(GA_ID || PIXEL_ID);
@@ -57,6 +58,16 @@
 			!function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
 			window.fbq("init", PIXEL_ID);
 			window.fbq("track", "PageView");
+		}
+		// HubSpot tracking code (portal 343954210): page views and visits for HubSpot's reports, and it links
+		// visits to Owl Post sign-ups. Like the others it only loads after "Accept"; not on the game page.
+		if (HUBSPOT_ID && !PLAY_PAGE && !document.getElementById("hs-script-loader")) {
+			const h = document.createElement("script");
+			h.id = "hs-script-loader";
+			h.async = true;
+			h.defer = true;
+			h.src = "https://js-na3.hs-scripts.com/" + HUBSPOT_ID + ".js";
+			document.body.appendChild(h);
 		}
 		queue.splice(0).forEach((q) => send(q[0], q[1]));
 	}
@@ -109,7 +120,7 @@
 		d.setAttribute("role", "dialog");
 		d.setAttribute("aria-label", "Cookies");
 		d.innerHTML =
-			'<p><b>Cookies?</b> With your OK, WyrdHollow uses Google Analytics and the Meta Pixel to count visits and how many people start the game, so we know which ads work. No names or emails are collected, and the game plays the same either way.</p>' +
+			'<p><b>Cookies?</b> With your OK, WyrdHollow uses Google Analytics, the Meta Pixel and HubSpot to count visits and how many people start the game, so we know which ads work. No names or emails are collected, and the game plays the same either way.</p>' +
 			'<div class="consent-btns"><button type="button" data-c="no">No thanks</button><button type="button" data-c="yes" class="yes">Accept</button></div>';
 		d.addEventListener("click", (e) => {
 			const b = e.target.closest("[data-c]");
