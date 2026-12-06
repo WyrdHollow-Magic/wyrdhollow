@@ -3,6 +3,9 @@
 (() => {
 	"use strict";
 	const WH = window.WH, SITE = window.SITE;
+	// Pages like /guide/ carry a ready-made copy of their section for search engines and AI
+	// assistants (tools/prerender_site.mjs). Remove it: the live section is drawn below as usual.
+	document.querySelectorAll("[data-prerender]").forEach((n) => n.remove());
 	const $ = (s, r = document) => r.querySelector(s);
 	const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 	const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -545,7 +548,7 @@
 	// ---------- Views and the portal transition ---------------------------------------------------
 	let view = "";
 	function route() {
-		const h = location.hash || "#/";
+		const h = location.hash || (document.body.dataset.start ? "#/" + document.body.dataset.start : "#/");
 		const name = h.startsWith("#/guide") ? "guide" : h.startsWith("#/story") ? "story" : h.startsWith("#/play") ? "play" : h.startsWith("#/map") ? "map" : h.startsWith("#/compendium") ? "compendium" : "home";
 		const parts = h.split("/").slice(2);   // "#/map/ironroot" -> ["ironroot"]
 		const anchor = h.includes("#", 1) ? h.slice(h.indexOf("#", 1)) : "";

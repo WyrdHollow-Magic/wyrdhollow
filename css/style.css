@@ -583,6 +583,9 @@ a.news-item:hover .news-go { transform: translateX(6px); }
 
 /* Where to play and follow */
 .everywhere { padding: 90px 0 30px; text-align: center; }
+.questions { padding: 40px 0 100px; text-align: center; }
+.questions details.faq { text-align: left; }
+.questions h2 { margin-bottom: 28px; }
 .everywhere h2 { margin-bottom: 34px; }
 .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; text-align: left; }
 .ev-card { position: relative; display: flex; align-items: center; gap: 14px; padding: 32px 18px 20px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--ink); transition: transform 0.25s, border-color 0.25s, background 0.25s; min-width: 0; }

@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en" data-path="radiant">
+<head>
+	<meta charset="utf-8">
+	<!-- Built by tools/prerender_site.mjs from index.html: don't edit by hand. -->
+	<base href="/">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>WyrdHollow guide: walkthrough, quests, fishing, potions and FAQ</title>
+	<meta name="description" content="The complete WyrdHollow: Part 1 field guide. Controls, first steps, every quest step, fishing, potions and meals, familiars, guilds, duels, and answers to the questions players ask most.">
+	<meta property="og:title" content="WyrdHollow guide: walkthrough, quests, fishing, potions and FAQ">
+	<meta property="og:description" content="The complete WyrdHollow: Part 1 field guide. Controls, first steps, every quest step, fishing, potions and meals, familiars, guilds, duels, and answers to the questions players ask most.">
+	<meta property="og:image" content="https://www.wyrdhollow.com/assets/shots/01_title.jpg">
+	<meta property="og:url" content="https://www.wyrdhollow.com/guide/">
+	<meta property="og:type" content="website">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.wyrdhollow.com/guide/">
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WyrdHollow","item":"https://www.wyrdhollow.com/"},{"@type":"ListItem","position":2,"name":"WyrdHollow field guide","item":"https://www.wyrdhollow.com/guide/"}]}</script>
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get into the Fernhallow Wilds?","acceptedAnswer":{"@type":"Answer","text":"A bramble thicket blocks the path east of the cottage. Brew a Bramble-Clearing Salve (1 Glowcap + 2 Thornroot, Alchemy 5) and use it on the thicket."}},{"@type":"Question","name":"How do I reach Ironroot Hollow?","acceptedAnswer":{"@type":"Answer","text":"Calm (or bind) a Thornhound in the Fernhallow Wilds. It knows the root tunnels and leads you there."}},{"@type":"Question","name":"How do I get to Silkmere?","acceptedAnswer":{"@type":"Answer","text":"Mend the ferry with 8 Ironroot Timber."}},{"@type":"Question","name":"How do I get to Galecrest Cliffs?","acceptedAnswer":{"@type":"Answer","text":"Wear a grip-cloak from Silkmere for the cliff path. Kestrel also flies you there once after your first Skyrace."}},{"@type":"Question","name":"The mines are too dark!","acceptedAnswer":{"@type":"Answer","text":"Drink a Night-Sight Tonic before going in, and bring a wand. Glimmerdeep Mines need both."}},{"@type":"Question","name":"How do I get into the Ember Ring?","acceptedAnswer":{"@type":"Answer","text":"Reach Apprentice rank in any guild and carry a wand; the road east of the village opens to Cinderhold."}},{"@type":"Question","name":"Where do I get a broom?","acceptedAnswer":{"@type":"Answer","text":"Kestrel lends you her practice broom for the Galecrest Skyrace. Faster brooms are hidden around the valley (see Brooms & wands)."}},{"@type":"Question","name":"Can I name my hero?","acceptedAnswer":{"@type":"Answer","text":"Your hero is always Alder Fairweather. You still choose how they look."}},{"@type":"Question","name":"How do I cast on a phone?","acceptedAnswer":{"@type":"Answer","text":"Tap anywhere on the open screen to cast at that spot, and hold to keep casting. The stick in the bottom-left corner walks."}},{"@type":"Question","name":"Who are the strangers I keep meeting?","acceptedAnswer":{"@type":"Answer","text":"Five travellers from peoples beyond the valley: Sefa Lintel by the village well, Bracken Oathroot at Bloomwake, Caldus Farreckon below the Lantern Spire, Ansel Marl in the Mirrorwood and a courier at the Silkmere dye-sheds. See Peoples in the Compendium."}},{"@type":"Question","name":"How do I fish?","acceptedAnswer":{"@type":"Answer","text":"Buy a rod from Juniper, find white rings on the water, press E, wait for the bite, strike, then hold E to keep the net on the fish."}},{"@type":"Question","name":"Nothing is biting in the mine pools.","acceptedAnswer":{"@type":"Answer","text":"Cave fish need Fishing level 14 or more. Level up on ponds first."}},{"@type":"Question","name":"Where's the Mirrorwood?","acceptedAnswer":{"@type":"Answer","text":"North of the Fernhallow Wilds. It opens once you hold five Seals."}},{"@type":"Question","name":"How do I get married?","acceptedAnswer":{"@type":"Answer","text":"Reach 10 hearts with Kestrel, Thorne or Grisela (after their 8-heart confession), buy a Twin Lantern and offer it. The wedding is at the next Lanternfall from 18:00."}},{"@type":"Question","name":"Goblins stole my things!","acceptedAnswer":{"@type":"Answer","text":"Follow the raid trail from the cottage to their camp, beat the band leader and open the loot chests. You get everything back."}},{"@type":"Question","name":"My familiar won't help in fights.","acceptedAnswer":{"@type":"Answer","text":"A bound familiar sometimes sulks and refuses. A calmed one helps steadily."}},{"@type":"Question","name":"How do I get the Elder Wyrmling?","acceptedAnswer":{"@type":"Answer","text":"Pass the Wardens' Patient Hunt, then talk to Rowan: he gives you the egg it left. It hatches three days later."}},{"@type":"Question","name":"What's the gold bar under my mana?","acceptedAnswer":{"@type":"Answer","text":"Your Focus meter. Fill it by fighting well; when it's full your next Bolt is a Finisher."}},{"@type":"Question","name":"Can I change the controls or make the text bigger?","acceptedAnswer":{"@type":"Answer","text":"Yes: Pause → Settings → Controls, and Pause → Settings → Text size (Large)."}},{"@type":"Question","name":"I chose an ending. Is the game over?","acceptedAnswer":{"@type":"Answer","text":"No. After either ending the valley carries on: hunt the Court's remnants as Archmage, or rule from the Hollow Throne."}}]}</script>
+				<meta name="theme-color" content="#07060d">
+	<link rel="icon" href="assets/favicon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Silkscreen&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css?v=23">
+</head>
+<body class="locked" data-start="guide">
+	<div id="loader"><div class="sig"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div><p>WEAVING THE VALLEY…</p></div>
+	<canvas id="weave"></canvas>
+	<div class="grain"></div>
+	<div class="vignette"></div>
+	<div id="wipe"></div>
+	<div id="portal"></div>
+	<div id="cursor"></div><div id="cursor-dot"></div>
+	<div id="scrollbar"></div>
+	<canvas id="skyfall" aria-hidden="true"></canvas>
+
+	<header class="top">
+		<div class="wrap nav">
+			<a class="brand" href="#/"><img src="assets/icon.png" alt="">WyrdHollow</a>
+			<button class="menu-btn" aria-label="Menu">MENU</button>
+			<nav class="links">
+				<a href="#/#book" data-view="home">Book</a>
+				<div class="drop">
+					<a href="#/compendium" data-view="compendium" aria-haspopup="true">Compendium <span class="caret" aria-hidden="true">▾</span></a>
+					<div class="drop-menu">
+						<a href="#/compendium" data-view="compendium">Creatures &amp; lore</a>
+						<a href="#/map" data-view="map">Maps</a>
+						<a href="#/#weather" data-view="home">Seasons</a>
+						<a href="#/#characters" data-view="home">Characters</a>
+					</div>
+				</div>
+				<a href="#/guide" data-view="guide">Guide</a>
+				<a href="#/story" data-view="story">Story</a>
+				<a class="btn" href="#/play" data-view="play" style="padding:10px 16px;font-size:.7rem">Play</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+	<!-- ============================ GUIDE ============================ -->
+	<div class="view bg-top" id="view-guide" data-bg style="--bgimg:url(../assets/bg/guide_runes.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">The Field Guide</span>
+			<h1 class="grad-text">Stuck? Start here.</h1>
+			<p class="lead" style="margin:0 auto">Everything in WyrdHollow, from your first Glowcap to the crown chamber. Search for anything: a fish, a place, a person, a quest step.</p>
+		</div>
+		<div class="wrap prerender" data-prerender>
+<section class="gsec" id="g-start" data-title="Getting started"><span class="kicker">Guide</span><h2>Getting started</h2>
+			<p>You are <b>Alder Fairweather</b>, and you arrive at Thistlewick Cottage with a letter, a ruin and a scar that glows. Your first days:</p>
+			<ol class="steps">
+				<li>Press <span class="kbd">E</span> at the hearth to wake <b>Pip</b>, your hearth sprite. He'll guide you.<em>Pip's tips pop up the first time anything new matters.</em></li>
+				<li>Plant and water the Glowcap seeds in the garden. Water every day; they ripen in a few days.</li>
+				<li>Pick the wild Glowcaps round the cottage and brew a <b>Night-Sight Tonic</b> in the cauldron.</li>
+				<li>Walk the south path to <b>WyrdHollow Village</b>. Meet Juniper at the bakery (free honey buns!).</li>
+				<li>Join a guild: talk to <b>Odessa Brine</b> at the Cauldron Circle hall.</li>
+				<li>Find Maren's three journal pages: one in the cottage, one in the village, one in the Fernhallow Wilds.</li>
+			</ol>
+			<div class="tip"><b>Tip:</b> a day lasts about 20 real minutes, from 06:00 to 02:00. Sleep in your bed to save and start fresh, with full health, mana and stamina.</div></section><section class="gsec" id="g-controls" data-title="Controls"><span class="kicker">Guide</span><h2>Controls</h2>
+			<p>Play with keyboard and mouse or a controller (Steam Deck ready). Every key can be changed in <b>Pause → Settings → Controls</b>, and the on-screen hints switch to whatever you last touched.</p>
+			<div class="table-wrap"><table>
+				<tbody><tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Controller</th></tr>
+				<tr><td>Move</td><td><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></td><td>Left stick</td></tr>
+				<tr><td>Use / talk</td><td><span class="kbd">E</span></td><td><span class="pad a">A</span></td></tr>
+				<tr><td>Bolt (attack)</td><td>Left click</td><td><span class="pad">RT</span></td></tr>
+				<tr><td>Ward</td><td>Right click</td><td><span class="pad">LT</span></td></tr>
+				<tr><td>Gust (control)</td><td><span class="kbd">Q</span></td><td><span class="pad">LB</span></td></tr>
+				<tr><td>Spell keys 1–4</td><td><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span></td><td><span class="pad">RB</span><span class="pad x">X</span> D-pad ↓ ←</td></tr>
+				<tr><td>Dodge roll</td><td><span class="kbd">Space</span></td><td><span class="pad b">B</span></td></tr>
+				<tr><td>Drink healing / mana</td><td><span class="kbd">R</span> / <span class="kbd">F</span></td><td>D-pad ↑ / →</td></tr>
+				<tr><td>Ride broom</td><td><span class="kbd">V</span> or click the broom button</td><td><span class="pad">R3</span></td></tr>
+				<tr><td>Bag</td><td><span class="kbd">I</span></td><td><span class="pad y">Y</span></td></tr>
+				<tr><td>Quest log</td><td><span class="kbd">J</span></td><td><span class="pad">View</span></td></tr>
+				<tr><td>Skills / Spellbook</td><td><span class="kbd">K</span> / <span class="kbd">B</span></td><td>Menu → Skills / Spellbook</td></tr>
+				<tr><td>World map</td><td><span class="kbd">M</span></td><td><span class="pad">L3</span></td></tr>
+				<tr><td>Pause</td><td><span class="kbd">Esc</span></td><td><span class="pad">Menu</span></td></tr>
+			</tbody></table></div>
+			<h3>Phones and tablets</h3>
+			<p>Turn it sideways. Your left thumb walks with the stick in the bottom-left corner. <b>Tap anywhere on the open screen to cast at that spot</b>, and hold to keep casting while the aim follows your finger. Ward, dodge, your spell keys, potions and the broom each have a button, and you tap to read on.</p></section><section class="gsec" id="g-combat" data-title="Combat"><span class="kicker">Guide</span><h2>Combat</h2>
+			<h3>The spell triangle</h3>
+			<p><b>Attack</b> beats <b>Control</b> (a hit interrupts a winding spell). <b>Control</b> beats <b>Ward</b> (Gust smashes shields). <b>Ward</b> beats <b>Attack</b>. Every spell has a readable wind-up: watch for it.</p>
+			<h3>Perfect ward and perfect dodge</h3>
+			<p>Raise your ward just as a spell reaches you to <b>reflect</b> it, faster and harder. Roll through a spell at the last moment for a <b>perfect dodge</b>: time slows and your Focus jumps.</p>
+			<h3>Focus and the Finisher</h3>
+			<p>The thin gold bar under your mana is <b>Focus</b>. Landing spells, combos, perfect wards and perfect dodges fill it; getting hit knocks some out. When it's full, your next Bolt is a <b>Finisher</b>: triple damage, faster, and it smashes straight through wards.</p>
+			<h3>Elements and combos</h3>
+			<div class="table-wrap"><table>
+				<tbody><tr><th>Mark</th><th>Hit with</th><th>Combo</th><th>What happens</th></tr>
+				<tr><td>Burning (Kindle)</td><td>Gust</td><td><b>Firestorm!</b></td><td>Big damage, fire spreads round them</td></tr>
+				<tr><td>Soaked (Ripple)</td><td>Gust</td><td><b>Shock!</b></td><td>Damage and a stun</td></tr>
+				<tr><td>Soaked (Ripple)</td><td>Kindle</td><td><b>Steam!</b></td><td>Damage and a short stun</td></tr>
+				<tr><td>Rooted (Sprout)</td><td>Kindle</td><td><b>Wildfire!</b></td><td>Big damage, fire spreads</td></tr>
+				<tr><td>Burning</td><td>Ripple</td><td>Doused</td><td>Puts the fire out</td></tr>
+			</tbody></table></div>
+			<p><b>The ground joins in:</b> Kindle sets grass alight (it burns anyone standing in it, you included). Ripple leaves a puddle that soaks whoever stands in it. On Galecrest's cliffs the wind bends every spell in flight.</p>
+			<div class="tip"><b>Struggling?</b> Pause → Settings → Difficulty → <b>Story</b> makes hits land softer. Drink a Mending Draught with <span class="kbd">R</span> even mid-fight.</div></section><section class="gsec" id="g-resonance" data-title="Light &amp; Shadow"><span class="kicker">Guide</span><h2>Light &amp; Shadow</h2>
+			<p>A hidden meter runs from <b>Hollow</b> (−100, violet) to <b>Radiant</b> (+100, gold). Only your wand's glow shows it. Radiant spells nudge it up; Hollow spells pull it down harder. Neutral spells (Bolt, Gust, Kindle, Ripple, Sprout) don't move it.</p>
+			<p>It changes how villagers greet you, shop prices (Radiant heroes are paid a little more, Hollow heroes charged a little more), romance, how creatures react, the guilds' hidden sides, how the guilds answer you in Act 3, and which ending your choice leads to.</p></section><section class="gsec" id="g-skills" data-title="Skills"><span class="kicker">Guide</span><h2>Skills</h2>
+			<p>Fourteen skills, levels 1 to 50: <b>Alchemy, Wandcraft, Broomcraft, Flight, Beastcraft, Duelling, Tailoring</b> (the guild skills), <b>Radiant Magic, Hollow Magic</b>, and <b>Herbcraft, Mining, Foraging, Fishing, Cooking</b>. Open the Skills screen (<span class="kbd">K</span>) to see exactly what each level unlocks.</p></section><section class="gsec" id="g-guilds" data-title="Guilds &amp; Seals"><span class="kicker">Guide</span><h2>Guilds &amp; Seals</h2>
+			<p>Ranks: Initiate → Apprentice → Journeyman → <b>Adept</b> (the Seal Trial) → Master. Each rank needs the guild's skill level and some contracts from its board.</p>
+			<div id="guide-guilds"><div class="table-wrap"><table><tbody><tr><th>Guild</th><th>Where</th><th>Master</th><th>Seal Trial</th><th>Hollow side</th></tr><tr><td><span class="dot" style="background:#3fa86a;color:#3fa86a"></span><b>Cauldron Circle</b></td><td>WyrdHollow Village</td><td>Odessa Brine</td><td>The Unbrewable: a potion kept at three temperatures at once.</td><td>The Poison Shelf.</td></tr><tr><td><span class="dot" style="background:#c88a4a;color:#c88a4a"></span><b>Wandwrights' Hall</b></td><td>Ironroot Hollow</td><td>Mother Hesk</td><td>A Wand That Answers: carve your own Heartwood wand.</td><td>Shadow cores from bound creatures.</td></tr><tr><td><span class="dot" style="background:#6ab04c;color:#6ab04c"></span><b>Wardens of the Wild</b></td><td>Fernhallow Wilds</td><td>Rowan Ashby</td><td>The Patient Hunt: track and calm the Elder Wyrmling.</td><td>Poaching with Mordecai Crane.</td></tr><tr><td><span class="dot" style="background:#4aa0d8;color:#4aa0d8"></span><b>Skyward Rookery</b></td><td>Galecrest Cliffs</td><td>Captain Aldous Gale</td><td>The Storm Run: fly through a thunderstorm along the cliffs.</td><td>Sabotage and stolen designs.</td></tr><tr><td><span class="dot" style="background:#a88ad8;color:#a88ad8"></span><b>Loomweavers</b></td><td>Silkmere</td><td>Madame Liesl Moonthread</td><td>The Warded Robe: weave it, then walk a corridor of curses.</td><td>Gloam-silk garments.</td></tr><tr><td><span class="dot" style="background:#e0603a;color:#e0603a"></span><b>The Ember Ring</b></td><td>Cinderhold</td><td>Magister Corvin Ashgrave</td><td>Win the Frostglow Championship.</td><td>Underground no-rules duels.</td></tr></tbody></table></div></div></section><section class="gsec" id="g-walkthrough" data-title="Walkthrough"><span class="kicker">Guide</span><h2>Walkthrough</h2><p>Every quest step in order, with a hint for the ones people get stuck on. Your quest log (<span class="kbd">J</span>) always shows the current step.</p><div id="guide-quests"><h3>Act 1: Arrival</h3><p style="color:var(--muted);margin-top:-6px">A ruined cottage, a hearth sprite, and a scar that glows.</p><ol class="steps"><li>Wake the spark in the cottage hearth</li><li>Grow and harvest your first Glowcap<em>💡 Water the plot every day. Ripe Glowcaps glow; press E to harvest.</em></li><li>Brew something in the cottage cauldron<em>💡 Use the cauldron in the cottage with 2 Glowcaps. Brews take real minutes; check back.</em></li><li>Walk the south path to WyrdHollow Village</li><li>Meet Juniper Bell at the bakery</li><li>Join a guild<em>💡 Odessa Brine at the Cauldron Circle hall in the village. Brew her a Night-Sight Tonic to become an Initiate.</em></li><li>Find Maren's journal pages (cottage, village, Wilds)<em>💡 One in the cottage, one in the village, one in the Fernhallow Wilds. The Wilds are behind a bramble thicket: clear it with a Bramble-Clearing Salve (1 Glowcap + 2 Thornroot, Alchemy 5).</em></li><li>Sleep, and dream<em>💡 Join a guild and find all three pages first, then sleep in your bed.</em></li><li>Ask Pip about the scar on your palm</li></ol><h3>Act 2: The Six Seals</h3><p style="color:var(--muted);margin-top:-6px">A letter from the grey harbour, a stranger with a grey ring, and six Seals to earn.</p><ol class="steps"><li>Take the letter Bramblewick brought (the cottage fence)<em>💡 Bramblewick the owl waits at your cottage fence in the morning.</em></li><li>Answer it at Tamsin's owl tower (behind the bakery)<em>💡 Tamsin's owl tower is just behind the bakery.</em></li><li>Keep your eyes open on Market Day (Starday)<em>💡 Starday morning in the village square, while the stalls are busy.</em></li><li>Tell Pip about the grey ring</li><li>Earn the six Seals<em>💡 Rise to Adept in each guild and pass its Seal Trial. Order doesn't matter. Ironroot needs a calmed Thornhound; Silkmere needs 8 Timber to mend the ferry; Galecrest needs a Silkmere grip-cloak; Cinderhold needs Apprentice rank and a wand.</em></li><li>Look in the mirrors (the Mirrorwood, north of the Wilds)<em>💡 The Mirrorwood opens at five Seals, north of the Wilds. Each mirror gate is a puzzle: your reflection moves with you, sometimes a step ahead.</em></li><li>Frostglow (Winter 18, Cinderhold): face what's coming<em>💡 Winter 18 at Cinderhold. If it's not Frostglow yet, keep living: the story waits for you.</em></li></ol><h3>Act 3: The Hollow Court</h3><p style="color:var(--muted);margin-top:-6px">She is your mother. She wants you back. And she has taken someone you love.</p><ol class="steps"><li>Go home after dark. Someone is waiting at the cottage gate.</li><li>Sleep. In the morning, something is wrong.</li><li>Rekindle Pip's hearth (3 Timber)<em>💡 Bring 3 Timber (Bartram's cart sells it, or the pedlar on Starday).</em></li><li>Sleep. In the morning, answer the knock at the door.</li><li>Look in the mirror that's appeared in the cottage</li><li>Go to the Fernhallow Wilds. Rowan is waiting.</li><li>Rally the guilds: talk to each master whose Seal you hold<em>💡 Talk to every master whose Seal you hold. How you earned it changes their answer.</em></li><li>Break the Hush's three strongholds (Rowan marked them: past Poachers' Hollow, past Cinderhold Keep, past Galecrest)<em>💡 The Grey Lodge (past Poachers' Hollow), the Ashen Bastion (past Cinderhold Keep), the Silent Tower (past Galecrest). Each has a Hush captain.</em></li><li>Quillon has found something. Go to the Lantern Spire (by broom from Galecrest)<em>💡 The Lantern Spire is reached by broom from Galecrest.</em></li><li>Go home after dark</li><li>Morning. Look west.</li></ol><h3>Act 4: The Hollow Crown</h3><p style="color:var(--muted);margin-top:-6px">Lanternfall. Hollow Keep. Your mother, your name, and the crown.</p><ol class="steps"><li>Walk west from Starfall Moor into the Hollow Reach<em>💡 Follow the road west off the moor into the Hollow Reach.</em></li><li>Lanternfall: open the gate of Hollow Keep (or camp in the Reach until then)<em>💡 The gate opens at Lanternfall (Autumn 22). Camp in the Reach to skip ahead; the world carries on as if you were away.</em></li><li>Get past the gate</li><li>Climb Hollow Keep<em>💡 Six floors, one for each memory. If you fall, you're hauled back up: there's no game over.</em></li><li>Free your friend at the top of the climb</li><li>Face Vesper in the crown chamber (Ember Ring rules)</li><li>Break the Gloam: cleanse it or command it</li><li>Pull the Weave back and take the crown</li><li>The crown is in your hands. Choose.</li></ol><h3>The Archmage of the Valley</h3><p style="color:var(--muted);margin-top:-6px">The crown is broken and the Weave is home. The Court's remnants are still out there.</p><ol class="steps"><li>Hunt the Court's remnants (this week: a town on the map)</li></ol><h3>The Hollow Throne</h3><p style="color:var(--muted);margin-top:-6px">You wear the crown. The towns pay, or they don't.</p><ol class="steps"><li>Crush the rebels in the town that refused tribute (this week: a town on the map)</li></ol></div></section><section class="gsec" id="g-stuck" data-title="I'm stuck!"><span class="kicker">Guide</span><h2>I'm stuck!</h2><div id="faq"><details class="faq" open=""><summary>How do I get into the Fernhallow Wilds?</summary><div>A bramble thicket blocks the path east of the cottage. Brew a Bramble-Clearing Salve (1 Glowcap + 2 Thornroot, Alchemy 5) and use it on the thicket.</div></details><details class="faq" open=""><summary>How do I reach Ironroot Hollow?</summary><div>Calm (or bind) a Thornhound in the Fernhallow Wilds. It knows the root tunnels and leads you there.</div></details><details class="faq" open=""><summary>How do I get to Silkmere?</summary><div>Mend the ferry with 8 Ironroot Timber.</div></details><details class="faq" open=""><summary>How do I get to Galecrest Cliffs?</summary><div>Wear a grip-cloak from Silkmere for the cliff path. Kestrel also flies you there once after your first Skyrace.</div></details><details class="faq" open=""><summary>The mines are too dark!</summary><div>Drink a Night-Sight Tonic before going in, and bring a wand. Glimmerdeep Mines need both.</div></details><details class="faq" open=""><summary>How do I get into the Ember Ring?</summary><div>Reach Apprentice rank in any guild and carry a wand; the road east of the village opens to Cinderhold.</div></details><details class="faq" open=""><summary>Where do I get a broom?</summary><div>Kestrel lends you her practice broom for the Galecrest Skyrace. Faster brooms are hidden around the valley (see Brooms &amp; wands).</div></details><details class="faq" open=""><summary>Can I name my hero?</summary><div>Your hero is always Alder Fairweather. You still choose how they look.</div></details><details class="faq" open=""><summary>How do I cast on a phone?</summary><div>Tap anywhere on the open screen to cast at that spot, and hold to keep casting. The stick in the bottom-left corner walks.</div></details><details class="faq" open=""><summary>Who are the strangers I keep meeting?</summary><div>Five travellers from peoples beyond the valley: Sefa Lintel by the village well, Bracken Oathroot at Bloomwake, Caldus Farreckon below the Lantern Spire, Ansel Marl in the Mirrorwood and a courier at the Silkmere dye-sheds. See Peoples in the Compendium.</div></details><details class="faq" open=""><summary>How do I fish?</summary><div>Buy a rod from Juniper, find white rings on the water, press E, wait for the bite, strike, then hold E to keep the net on the fish.</div></details><details class="faq" open=""><summary>Nothing is biting in the mine pools.</summary><div>Cave fish need Fishing level 14 or more. Level up on ponds first.</div></details><details class="faq" open=""><summary>Where's the Mirrorwood?</summary><div>North of the Fernhallow Wilds. It opens once you hold five Seals.</div></details><details class="faq" open=""><summary>How do I get married?</summary><div>Reach 10 hearts with Kestrel, Thorne or Grisela (after their 8-heart confession), buy a Twin Lantern and offer it. The wedding is at the next Lanternfall from 18:00.</div></details><details class="faq" open=""><summary>Goblins stole my things!</summary><div>Follow the raid trail from the cottage to their camp, beat the band leader and open the loot chests. You get everything back.</div></details><details class="faq" open=""><summary>My familiar won't help in fights.</summary><div>A bound familiar sometimes sulks and refuses. A calmed one helps steadily.</div></details><details class="faq" open=""><summary>How do I get the Elder Wyrmling?</summary><div>Pass the Wardens' Patient Hunt, then talk to Rowan: he gives you the egg it left. It hatches three days later.</div></details><details class="faq" open=""><summary>What's the gold bar under my mana?</summary><div>Your Focus meter. Fill it by fighting well; when it's full your next Bolt is a Finisher.</div></details><details class="faq" open=""><summary>Can I change the controls or make the text bigger?</summary><div>Yes: Pause → Settings → Controls, and Pause → Settings → Text size (Large).</div></details><details class="faq" open=""><summary>I chose an ending. Is the game over?</summary><div>No. After either ending the valley carries on: hunt the Court's remnants as Archmage, or rule from the Hollow Throne.</div></details></div></section><section class="gsec" id="g-fishing" data-title="Fishing"><span class="kicker">Guide</span><h2>Fishing</h2>
+			<p>Buy a <b>Willow Fishing Rod</b> from Juniper (Trade, 80 Gleam). Look for white rings on the water, face one and press <span class="kbd">E</span>. Wait for the bobber to dip and the <b>!</b>, press <span class="kbd">E</span> to strike, then hold <span class="kbd">E</span> to keep the net on the fish until the catch vial fills. Each cast takes 10 minutes of game time. A Lanternjelly familiar makes the net bigger.</p>
+			<div id="guide-fish"><div class="table-wrap"><table><tbody><tr><th>Fish</th><th>Where</th><th>Fishing level</th><th>When</th><th>Sells for</th></tr><tr><td><span class="dot" style="background:#8c7251;color:#8c7251"></span><b>Mudminnow</b><br><small style="color:var(--muted)">A small brown fish from still water. Cook it at the hearth.</small></td><td>Ponds &amp; streams</td><td>1</td><td>All year</td><td>6 Gleam</td></tr><tr><td><span class="dot" style="background:#99a559;color:#99a559"></span><b>Brook Perch</b><br><small style="color:var(--muted)">A striped perch that likes slow streams.</small></td><td>Ponds &amp; streams</td><td>1</td><td>All year</td><td>10 Gleam</td></tr><tr><td><span class="dot" style="background:#b2bfcc;color:#b2bfcc"></span><b>Saltmere Sprat</b><br><small style="color:var(--muted)">A little silver sea fish. Saltmere fries them by the bucket.</small></td><td>Saltmere Sea</td><td>1</td><td>All year</td><td>7 Gleam</td></tr><tr><td><span class="dot" style="background:#7f93a5;color:#7f93a5"></span><b>Grey Mackerel</b><br><small style="color:var(--muted)">A stripy grey sea fish that fights hard for its size.</small></td><td>Saltmere Sea</td><td>6</td><td>All year</td><td>15 Gleam</td></tr><tr><td><span class="dot" style="background:#bfcce0;color:#bfcce0"></span><b>Silverfin Trout</b><br><small style="color:var(--muted)">A quick trout with fins like polished spoons. Not in winter.</small></td><td>Ponds &amp; streams</td><td>8</td><td>Spring, Summer, Autumn</td><td>18 Gleam</td></tr><tr><td><span class="dot" style="background:#d8664c;color:#d8664c"></span><b>Harbour Crab</b><br><small style="color:var(--muted)">A grumpy crab that grabbed the bait and wouldn't let go.</small></td><td>Saltmere Sea</td><td>12</td><td>All year</td><td>22 Gleam</td></tr><tr><td><span class="dot" style="background:#7fe58c;color:#7fe58c"></span><b>Glowgill</b><br><small style="color:var(--muted)">Its gills glow green after dark. Only bites at night.</small></td><td>Ponds &amp; streams, Mine pools</td><td>14</td><td>Night only · All year</td><td>24 Gleam</td></tr><tr><td><span class="dot" style="background:#e5d8e0;color:#e5d8e0"></span><b>Blind Cavefish</b><br><small style="color:var(--muted)">A pale fish from the underground pools. It has no eyes.</small></td><td>Mine pools</td><td>15</td><td>All year</td><td>26 Gleam</td></tr><tr><td><span class="dot" style="background:#d8b2d8;color:#d8b2d8"></span><b>Threadfin</b><br><small style="color:var(--muted)">A Silkmere lake fish with long, silky fins.</small></td><td>Silkmere Lake</td><td>16</td><td>All year</td><td>28 Gleam</td></tr><tr><td><span class="dot" style="background:#668c4c;color:#668c4c"></span><b>Mosscarp</b><br><small style="color:var(--muted)">A fat old carp with moss growing on its back.</small></td><td>Ponds &amp; streams</td><td>20</td><td>All year</td><td>30 Gleam</td></tr><tr><td><span class="dot" style="background:#4c607f;color:#4c607f"></span><b>Stormbass</b><br><small style="color:var(--muted)">A dark sea bass that rises when the weather turns.</small></td><td>Saltmere Sea</td><td>24</td><td>All year</td><td>38 Gleam</td></tr><tr><td><span class="dot" style="background:#f2bf59;color:#f2bf59"></span><b>Lantern Eel</b><br><small style="color:var(--muted)">A long eel with a light at its tail. Only bites at night.</small></td><td>Ponds &amp; streams, Silkmere Lake</td><td>28</td><td>Night only · All year</td><td>42 Gleam</td></tr><tr><td><span class="dot" style="background:#7f59bf;color:#7f59bf"></span><b>Duskscale</b><br><small style="color:var(--muted)">A cave fish with violet scales, like little chips of Duskglass.</small></td><td>Mine pools</td><td>30</td><td>All year</td><td>45 Gleam</td></tr><tr><td><span class="dot" style="background:#d8d8e5;color:#d8d8e5"></span><b>Pearlback Ray</b><br><small style="color:var(--muted)">A flat ray with a shimmer of pearl on its back.</small></td><td>Saltmere Sea</td><td>34</td><td>All year</td><td>60 Gleam</td></tr><tr><td><span class="dot" style="background:#597f66;color:#597f66"></span><b>Riverking Pike</b><br><small style="color:var(--muted)">A huge, toothy pike. The old fishers tell stories about it.</small></td><td>Ponds &amp; streams, Silkmere Lake</td><td>38</td><td>All year</td><td>70 Gleam</td></tr><tr><td><span class="dot" style="background:#e0e5f2;color:#e0e5f2"></span><b>Mirror Carp</b><br><small style="color:var(--muted)">A carp so silver you can see yourself in it. Found only in the Mirrorwood.</small></td><td>The Mirrorwood</td><td>40</td><td>All year</td><td>90 Gleam</td></tr></tbody></table></div><p style="color:var(--muted)">You might also hook an Old Coin, Sea Glass or a Seashell. Where each kind of water is: <b>Ponds &amp; streams</b>: Cottage Grounds, Bloomfield, Wyrdhollow Village, Fernhallow Wilds, Starfall Moor, Goblin Camp, Silkmere, Mirrorwood · <b>Silkmere Lake</b>: Silkmere · <b>Saltmere Sea</b>: Port Saltmere · <b>Mine pools</b>: Glimmerdeep Mines · <b>The Mirrorwood</b>: Mirrorwood.</p></div></section><section class="gsec" id="g-cooking" data-title="Cooking"><span class="kicker">Guide</span><h2>Cooking</h2><p>Cook at the stew pot beside your hearth. <span class="kbd">E</span> cooks one, <span class="kbd">Shift</span>+<span class="kbd">E</span> cooks all you can. Meals heal far more than raw food, and Juniper buys them. An Elder Wyrmling familiar gives +25% Cooking XP.</p><div id="guide-meals"><div class="table-wrap"><table><tbody><tr><th>Meal</th><th>Ingredients</th><th>Cooking level</th><th>Effect</th></tr><tr><td><span class="dot" style="background:#b27f4c;color:#b27f4c"></span><b>Grilled Minnow</b></td><td>1 × Mudminnow</td><td>1</td><td>Heals 18</td></tr><tr><td><span class="dot" style="background:#bfa566;color:#bfa566"></span><b>Perch and Glowcap Skewer</b></td><td>1 × Brook Perch, 1 × Glowcap</td><td>4</td><td>Heals 30</td></tr><tr><td><span class="dot" style="background:#d8b266;color:#d8b266"></span><b>Saltmere Sprat Fry</b></td><td>2 × Saltmere Sprat</td><td>5</td><td>Heals 28</td></tr><tr><td><span class="dot" style="background:#8c3366;color:#8c3366"></span><b>Hedgeberry Tart</b></td><td>3 × Hedgeberry, 1 × Cliff Honey</td><td>10</td><td>Heals 30, +10 mana</td></tr><tr><td><span class="dot" style="background:#bfd8cc;color:#bfd8cc"></span><b>Trout in Silverleaf</b></td><td>1 × Silverfin Trout, 1 × Silverleaf</td><td>14</td><td>Heals 45</td></tr><tr><td><span class="dot" style="background:#7fd899;color:#7fd899"></span><b>Glowgill Broth</b></td><td>1 × Glowgill, 1 × Moonpetal</td><td>22</td><td>+40 mana</td></tr><tr><td><span class="dot" style="background:#a5724c;color:#a5724c"></span><b>Fisher's Stew</b></td><td>2 × Grey Mackerel, 1 × Thornroot</td><td>26</td><td>Heals 60</td></tr><tr><td><span class="dot" style="background:#d8994c;color:#d8994c"></span><b>Riverking Feast</b></td><td>1 × Riverking Pike, 1 × Lantern Gourd, 1 × Cliff Honey</td><td>40</td><td>Heals 120, +40 mana</td></tr></tbody></table></div></div></section><section class="gsec" id="g-brewing" data-title="Brewing"><span class="kicker">Guide</span><h2>Brewing</h2><p>Brew at the cottage cauldron. Brews take real minutes and keep bubbling while you're away.</p><div id="guide-brews"><div class="table-wrap"><table><tbody><tr><th>Brew</th><th>Ingredients</th><th>Alchemy level</th><th>What it does</th></tr><tr><td><span class="dot" style="background:#d85966;color:#d85966"></span><b>Mending Draught</b></td><td>1 × Glowcap, 1 × Thornroot</td><td>1</td><td>A Cauldron Circle duel draught. Drink it (R) to heal 30 health, even mid-fight.</td></tr><tr><td><span class="dot" style="background:#598cf2;color:#598cf2"></span><b>Night-Sight Tonic</b></td><td>2 × Glowcap</td><td>1</td><td>Lets you see clearly in the dark for a while. Needed for the lower mines.</td></tr><tr><td><span class="dot" style="background:#b2d8ff;color:#b2d8ff"></span><b>Silverleaf Draught</b></td><td>1 × Glowcap, 2 × Silverleaf</td><td>3</td><td>Cool and bright, like drinking moonlight. Drink it (F) to restore 40 mana.</td></tr><tr><td><span class="dot" style="background:#8cbf4c;color:#8cbf4c"></span><b>Bramble-Clearing Salve</b></td><td>1 × Glowcap, 2 × Thornroot</td><td>5</td><td>Smear it on a bramble thicket and the thorns wither away. Said to open the overgrown way into the Fernhallow Wilds.</td></tr></tbody></table></div></div></section><section class="gsec" id="g-spells" data-title="Spells"><span class="kicker">Guide</span><h2>Spells</h2><p>Put spells on your four keys in the Spellbook (<span class="kbd">B</span>). Radiant and Hollow spells unlock with their magic skill level.</p><div id="guide-spells"><div class="table-wrap"><table><tbody><tr><th>Spell</th><th>School</th><th>Kind</th><th>Mana</th><th>Level</th><th>How you learn it</th></tr><tr><td><span class="dot" style="background:#d1eaff;color:#d1eaff"></span><b>Bolt</b></td><td>Neutral</td><td>Attack</td><td>6</td><td>1</td><td>Everyone starts with it</td></tr><tr><td><span class="dot" style="background:#adffc6;color:#adffc6"></span><b>Gust</b></td><td>Neutral</td><td>Control</td><td>12</td><td>1</td><td>Everyone starts with it</td></tr><tr><td><span class="dot" style="background:#ff8c33;color:#ff8c33"></span><b>Kindle</b></td><td>Neutral</td><td>Attack</td><td>10</td><td>1</td><td>Ember Affinity (or found later)</td></tr><tr><td><span class="dot" style="background:#66b2ff;color:#66b2ff"></span><b>Ripple</b></td><td>Neutral</td><td>Control</td><td>16</td><td>1</td><td>Tide Affinity (or found later)</td></tr><tr><td><span class="dot" style="background:#7fe559;color:#7fe559"></span><b>Sprout</b></td><td>Neutral</td><td>Control</td><td>14</td><td>1</td><td>Verdant Affinity (or found later)</td></tr><tr><td><span class="dot" style="background:#ffd666;color:#ffd666"></span><b>Mend</b></td><td>Radiant</td><td>Heal</td><td>20</td><td>1</td><td>Maren's spellbook</td></tr><tr><td><span class="dot" style="background:#ffea99;color:#ffea99"></span><b>Soothe</b></td><td>Radiant</td><td>Control</td><td>16</td><td>3</td><td>Rowan, when you join the Wardens</td></tr><tr><td><span class="dot" style="background:#ffffd8;color:#ffffd8"></span><b>Cleansing Light</b></td><td>Radiant</td><td>Attack</td><td>14</td><td>5</td><td>Radiant Magic training</td></tr><tr><td><span class="dot" style="background:#ffdb72;color:#ffdb72"></span><b>Lumen Ward</b></td><td>Radiant</td><td>Home ward</td><td>0</td><td>10</td><td>Radiant Magic 10: a ward on your home</td></tr><tr><td><span class="dot" style="background:#a859ff;color:#a859ff"></span><b>Siphon</b></td><td>Hollow</td><td>Attack</td><td>14</td><td>1</td><td>Forbidden tomes and Grisela</td></tr><tr><td><span class="dot" style="background:#591972;color:#591972"></span><b>Dread</b></td><td>Hollow</td><td>Control</td><td>18</td><td>3</td><td>Hollow Magic training</td></tr><tr><td><span class="dot" style="background:#723fb2;color:#723fb2"></span><b>Shadowbind</b></td><td>Hollow</td><td>Control</td><td>16</td><td>8</td><td>Hollow Magic training</td></tr><tr><td><span class="dot" style="background:#8c727f;color:#8c727f"></span><b>Hex of Ash</b></td><td>Hollow</td><td>Attack</td><td>18</td><td>12</td><td>Hollow Magic training</td></tr><tr><td><span class="dot" style="background:#f2f299;color:#f2f299"></span><b>Glimmer</b></td><td>Neutral</td><td>Attack</td><td>0</td><td>4</td><td>Your Glimmer Newt's trick</td></tr></tbody></table></div></div></section><section class="gsec" id="g-familiars" data-title="Familiars"><span class="kicker">Guide</span><h2>Familiars</h2><p>Kneel beside a creature and keep still to <b>calm</b> it (Radiant), or <b>bind</b> it instantly (Hollow, stronger but unhappy, and it sometimes sulks). Choose your active familiar at the basket by the hearth.</p><div id="guide-critters"><div class="table-wrap"><table><tbody><tr><th>Creature</th><th>Where</th><th>What it does</th><th>Calm time</th></tr><tr><td><b>Elder Wyrmling</b><br><small style="color:var(--muted)">Hatched from the egg the Elder Wyrmling left in the Wilds. Mossy green, gold along its spine, and very sure of itself.</small></td><td>Hatched from the egg Rowan gives you after the Patient Hunt</td><td>Keeps the hearth roaring: cooking gives 25% more XP. Breathes fire at duel opponents.</td><td>3 s</td></tr><tr><td><b>Emberwing Moth</b><br><small style="color:var(--muted)">A moth with wings like banked coals. It loves warmth and hates the cold.</small></td><td>Cinderhold</td><td>Lights your way after dark and keeps cauldrons warm (brews finish 10% faster). Throws ember sparks in duels.</td><td>3.5 s</td></tr><tr><td><b>Glimmer Newt</b><br><small style="color:var(--muted)">A tiny newt whose spots shine when something interesting is near.</small></td><td>Your cottage pond</td><td>Makes hidden finds twinkle brightly. Dazzles duel opponents, slowing them.</td><td>4 s</td></tr><tr><td><b>Lanternjelly</b><br><small style="color:var(--muted)">A jelly that drifts above the mine pools, its heart glowing like a lantern. Fish swim towards its light.</small></td><td>Glimmerdeep Mines (the pools)</td><td>Lures fish: your fishing net is bigger. Stings duel opponents and slows them.</td><td>3 s</td></tr><tr><td><b>Moonsilk Spider</b><br><small style="color:var(--muted)">A pale, plump spider with a moon-white back. The Loomweavers say its thread never frays.</small></td><td>Silkmere</td><td>Spins you a Silk Thread every morning. Webs duel opponents in place for a moment.</td><td>3.5 s</td></tr><tr><td><b>Mossback Tortoise</b><br><small style="color:var(--muted)">Slow, stubborn, and older than it looks. Moss grows on its shell in neat rows.</small></td><td>Fernhallow Wilds (by the stream)</td><td>Guards the cottage: goblin raids are a quarter less likely. Shoves duel opponents with a shell slam.</td><td>2.5 s</td></tr><tr><td><b>Puddlefox</b><br><small style="color:var(--muted)">A small blue-grey fox that leaves damp pawprints wherever it goes.</small></td><td>Fernhallow Wilds</td><td>Waters thirsty crops each morning. Splashes duel opponents.</td><td>3 s</td></tr><tr><td><b>Starling Wisp</b><br><small style="color:var(--muted)">A little drifting star that fell on the moor and decided to stay.</small></td><td>Starfall Moor</td><td>Hums with starlight: your mana comes back 25% faster. Flings starmotes at duel opponents.</td><td>5 s</td></tr><tr><td><b>Stormcrow</b><br><small style="color:var(--muted)">A big blue-black crow with a white streak like lightning. It rides the cliff winds for fun.</small></td><td>Galecrest Cliffs</td><td>Rides the wind with you: your broom flies 10% faster. Pecks duel opponents with a crack of static.</td><td>4 s</td></tr><tr><td><b>Thornhound</b><br><small style="color:var(--muted)">A lean grey-green hound with a ridge of thorns down its back. It knows every root tunnel under the Fernhallow.</small></td><td>Fernhallow Wilds</td><td>Knows the root tunnels to Ironroot Hollow. Nips duel opponents with thorns.</td><td>4.5 s</td></tr></tbody></table></div></div></section><section class="gsec" id="g-gear" data-title="Brooms &amp; wands"><span class="kicker">Guide</span><h2>Brooms &amp; wands</h2><h3>Brooms</h3><p>You always ride the fastest broom you own. Rallying the Rookery in Act 3 tunes it; a Stormcrow familiar adds 10%.</p><div id="guide-brooms"><div class="table-wrap"><table><tbody><tr><th>Broom</th><th>Speed</th><th>Where to find it</th></tr><tr><td><span class="dot" style="background:#8a6a3a"></span><b>Practice Broom</b><br><small style="color:var(--muted)">Kestrel's old training broom: a bit wobbly, very fast.</small></td><td>1.7× walking</td><td>Lent by Kestrel for the Skyrace</td></tr><tr><td><span class="dot" style="background:#c8d0b8"></span><b>Willow-wisp Broom</b><br><small style="color:var(--muted)">Pale willow, silver-tipped. Quick and quiet.</small></td><td>1.85× walking</td><td>The potting shed in the village garden</td></tr><tr><td><span class="dot" style="background:#5a8ac8"></span><b>Swiftwind Broom</b><br><small style="color:var(--muted)">A light ash broom with blue bristles. Faster than Kestrel's practice broom.</small></td><td>2× walking</td><td>The old guardhouse at the Cinderhold gate</td></tr><tr><td><span class="dot" style="background:#f0c850"></span><b>Sunwheat Broom</b><br><small style="color:var(--muted)">Golden bristles that shed light. A Radiant broom, and fast.</small></td><td>2.1× walking</td><td>Behind the sluice in Glimmerdeep Mines</td></tr><tr><td><span class="dot" style="background:#1a1c26"></span><b>Stormcrow Broom</b><br><small style="color:var(--muted)">Black wood, black feathers. The fastest broom in the valley.</small></td><td>2.3× walking</td><td>The duellists' den at Cinderhold</td></tr></tbody></table></div></div><h3>Wand cores</h3><p>Bring a core to Bartram Knotwood and he'll fit it (one at a time). Cores make your attack spells hit harder.</p><div id="guide-cores"><div class="table-wrap"><table><tbody><tr><th>Core</th><th>Spells hit harder</th><th>How to get it</th></tr><tr><td><b>Ember core</b></td><td>+20%</td><td>Bartram makes it: 5 Ember Shards + 150 Gleam</td></tr><tr><td><b>Thornwood core</b></td><td>+20%</td><td>Hidden in the Fernhallow Wilds</td></tr><tr><td><b>Moonsilver core</b></td><td>+25%</td><td>Hidden in Bloomfield</td></tr><tr><td><b>Comet-iron core</b></td><td>+30%</td><td>Hidden at the Grey Lodge and on Starfall Moor</td></tr><tr><td><b>Ironroot core</b></td><td>+30%</td><td>Hidden in Ironroot Hollow</td></tr><tr><td><b>Duskglass core</b></td><td>+35%</td><td>Bartram makes it: 5 Duskglass + 300 Gleam</td></tr><tr><td><b>Stormglass core</b></td><td>+35%</td><td>Hidden on Galecrest's cliffs</td></tr><tr><td><b>Starglass core</b></td><td>+40%</td><td>Hidden in Glimmerdeep Mines</td></tr><tr><td><b>Gloamroot core</b></td><td>+45%</td><td>Hidden in Bloomfield (a Hollow core)</td></tr><tr><td><b>Mirrorsilver core</b></td><td>+50%</td><td>Hidden in the Mirrorwood</td></tr><tr><td><b>Heartwood core</b></td><td>+50%</td><td>Carved in the Wandwrights' Seal Trial</td></tr></tbody></table></div></div></section><section class="gsec" id="g-calendar" data-title="Calendar &amp; festivals"><span class="kicker">Guide</span><h2>Calendar &amp; festivals</h2>
+			<p>Four seasons of 28 days. The week: Moonday, Tideday, Emberday, Leafday, Galeday, <b>Starday</b> (Market Day: a pedlar in the square who pays 10% more), Restday. <b>Emberday from 18:00</b> is League Night at the Ember Ring: purses doubled.</p>
+			<div class="table-wrap"><table><tbody><tr><th>Festival</th><th>When</th><th>What happens</th></tr>
+			<tr><td>Bloomwake</td><td>Spring 24</td><td>Maypole and cake; leave 5 Bloomwake Daisies at the well for a reward.</td></tr>
+			<tr><td>Galecrest Skyrace</td><td>Summer 20</td><td>Kestrel's hoop race in Bloomfield. Gold under 35 s.</td></tr>
+			<tr><td>Lanternfall</td><td>Autumn 22</td><td>Lanterns, the Lantern Tree, and weddings from 18:00.</td></tr>
+			<tr><td>Frostglow</td><td>Winter 18</td><td>The duelling championship at Cinderhold.</td></tr></tbody></table></div></section><section class="gsec" id="g-away" data-title="While you're away"><span class="kicker">Guide</span><h2>While you're away</h2>
+			<p>When you close the game, the valley carries on for up to <b>72 real hours</b>: brews finish, crops grow (each full day counts as a watered night), creatures and helpers carry on. Pip writes you a letter about it.</p>
+			<p><b>Goblin raids</b> can't happen in your first 96 hours away. After that the chance grows each day. Raiders can take up to 30% of your stored goods, but never buildings, creatures or legendary items, and <b>everything can be won back</b>: follow the trail, beat the band's leader and empty their camp.</p>
+			<p>Defences: a <b>Lumen Ward</b> (Radiant), a guard familiar like the Mossback Tortoise, and a spouse at home (halves the chance).</p></section><section class="gsec" id="g-romance" data-title="Friends &amp; romance"><span class="kicker">Guide</span><h2>Friends &amp; romance</h2>
+			<p>Talk to someone once a day and give one gift a day (they each love, like and dislike different things). Hearts come faster if your path matches theirs. Heart scenes play at 2, 4 and 6 hearts, and a confession at 8 for <b>Kestrel</b> (Radiant), <b>Thorne</b> (Twilight) and <b>Grisela</b> (Hollow).</p>
+			<p>At 10 hearts, offer a <b>Twin Lantern</b> (500 Gleam from the pedlar or the Lanternfall stall). You'll wed under the arch at the next Lanternfall, from 18:00. Your partner moves into the cottage and halves the goblin raid chance; Grisela leaves you a Midnight Tonic every Restday.</p>
+			<p><b>Linnet Evermoor</b>, on the village well, is a friend and not a romance: she loves honey buns and spiced cider, her heart scenes run to 8 hearts, and she has something to say about each big turn of the story.</p>
+			<h3>Fighting together</h3>
+			<p>With a sweetheart or spouse, ask <b>Magister Corvin</b> for a <b>two-on-two</b> once a day. At 4 hearts with Kestrel (and with a broom of your own) she'll challenge you to a <b>sky duel</b> on brooms.</p></section><section class="gsec" id="g-achievements" data-title="Achievements"><span class="kicker">Guide</span><h2>Achievements</h2><div id="guide-ach"><div class="table-wrap"><table><tbody><tr><th></th><th>Achievement</th><th>How to earn it</th></tr><tr><td><img src="assets/achievements/SPARK_IN_THE_HEARTH.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>A Spark in the Hearth</b></td><td>Wake Pip in the cottage hearth.</td></tr><tr><td><img src="assets/achievements/GREEN_FINGERS.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Green Fingers</b></td><td>Grow and harvest your first Glowcap.</td></tr><tr><td><img src="assets/achievements/SOMETHING_BUBBLING.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Something Bubbling</b></td><td>Brew your first potion.</td></tr><tr><td><img src="assets/achievements/MARENS_HAND.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Maren's Hand</b></td><td>Find all three of Maren's journal pages.</td></tr><tr><td><img src="assets/achievements/THE_BURNING_TOWER.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>The Burning Tower</b></td><td>Dream of the black glass tower.</td></tr><tr><td><img src="assets/achievements/FIRST_SEAL.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>The First Seal</b></td><td>Earn a guild's Seal.</td></tr><tr><td><img src="assets/achievements/SIX_SEALS.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Six Seals</b></td><td>Earn all six Seals.</td></tr><tr><td><img src="assets/achievements/BEHIND_THE_GLASS.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Behind the Glass</b></td><td>Find Maren in the Mirrorwood.</td></tr><tr><td><img src="assets/achievements/FROSTGLOW.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Frostglow</b></td><td>Finish Act 2.</td></tr><tr><td><img src="assets/achievements/VOICE_AT_THE_GATE.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>A Voice at the Gate</b></td><td>Meet your mother.</td></tr><tr><td><img src="assets/achievements/GREY_NO_MORE.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Grey No More</b></td><td>Break all three Hush strongholds.</td></tr><tr><td><img src="assets/achievements/THE_MISSING_PAGE.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>The Missing Page</b></td><td>Hear Quillon's last record.</td></tr><tr><td><img src="assets/achievements/DAWN_ON_THE_MOOR.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Dawn on the Moor</b></td><td>Finish Act 3.</td></tr><tr><td><img src="assets/achievements/LANTERNFALL_GATE.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Lanternfall Gate</b></td><td>Open the gate of Hollow Keep.</td></tr><tr><td><img src="assets/achievements/SIX_FLOORS_UP.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Six Floors Up</b></td><td>Climb Hollow Keep.</td></tr><tr><td><img src="assets/achievements/CUT_FREE.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Cut Free</b></td><td>Free your friend at the top of the climb.</td></tr><tr><td><img src="assets/achievements/RING_RULES.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Ember Ring Rules</b></td><td>Beat Vesper in a formal duel.</td></tr><tr><td><img src="assets/achievements/ENDING_HERO.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>The Hero</b></td><td>See the Hero's Ending.</td></tr><tr><td><img src="assets/achievements/ENDING_FALL.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>The Fall</b></td><td>See the Fall.</td></tr><tr><td><img src="assets/achievements/ENDING_HEIR.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>The Heir</b></td><td>See the Heir's Ending.</td></tr><tr><td><img src="assets/achievements/ENDING_REDEMPTION.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Redemption</b></td><td>See the Redemption.</td></tr><tr><td><img src="assets/achievements/HALFWAY_THERE.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Halfway There</b></td><td>Reach level 25 in any skill.</td></tr><tr><td><img src="assets/achievements/MASTERED.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Mastered</b></td><td>Reach level 50 in any skill.</td></tr><tr><td><img src="assets/achievements/WELL_ROUNDED.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Well Rounded</b></td><td>Reach a total level of 350.</td></tr><tr><td><img src="assets/achievements/LEGEND_OF_THE_VALLEY.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Legend of the Valley</b></td><td>Reach the top total level, 700.</td></tr><tr><td><img src="assets/achievements/FIRST_CATCH.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Something on the Line</b></td><td>Catch your first fish.</td></tr><tr><td><img src="assets/achievements/MIRROR_CARP.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Your Own Reflection</b></td><td>Catch a Mirror Carp in the Mirrorwood.</td></tr><tr><td><img src="assets/achievements/HOME_COOKING.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Home Cooking</b></td><td>Cook your first meal at the cottage hearth.</td></tr><tr><td><img src="assets/achievements/TWO_AS_ONE.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Two as One</b></td><td>Win a two-on-two at the Ember Ring with your partner.</td></tr><tr><td><img src="assets/achievements/ABOVE_IT_ALL.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Above It All</b></td><td>Beat Kestrel in a sky duel.</td></tr><tr><td><img src="assets/achievements/FINISHING_TOUCH.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Finishing Touch</b></td><td>Land a Focus Finisher.</td></tr><tr><td><img src="assets/achievements/FIRESTORM.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Firestorm</b></td><td>Set off a Firestorm: Gust on someone who's Burning.</td></tr><tr><td><img src="assets/achievements/HATCHLING.png" width="40" height="40" class="px" alt="" loading="lazy"></td><td><b>Hatchling</b></td><td>Hatch the Wyrmling Egg.</td></tr></tbody></table></div></div></section>
+		</div>
+		<div class="wrap guide">
+			<aside class="toc" id="toc"></aside>
+			<div>
+				<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Try “ferry”, “Glowgill”, “Mirrorwood”, “finisher”…" autocomplete="off"></div>
+				<div class="results" id="results"></div>
+				<div id="guide-body"></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ============================ HOME ============================ -->
+	<div class="view" id="view-home">
+		<section class="hero">
+			<div class="hero-bg"><img src="assets/shots/03_village.jpg" alt="" data-parallax="0.25"></div>
+			<div class="hero-inner wrap">
+				<h1 class="logo" aria-label="WyrdHollow">WyrdHollow</h1>
+				<div class="part">· PART ONE ·</div>
+				<p class="tag">Six Seals. One crown. Light, or shadow.</p>
+				<a class="hero-book" href="#/#book"><b>NEW</b> The novel arrives January 2027 <span>→</span></a>
+				<div class="hero-ctas">
+					<a class="btn magnet" data-owl href="#" hidden>Get news</a>
+					<a class="btn ghost magnet" href="#/play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play free in your browser</a>
+				</div>
+				<div class="hero-meta"><span><b>PC</b> · STEAM DECK</span><span><b>1</b> PLAYER</span><span><b>4</b> ENDINGS</span><span><b>14</b> SKILLS</span></div>
+				<!-- The trailer: wide cut on computers, tall cut on phones. Nothing downloads until Play is pressed. -->
+				<div class="hero-trailer" id="trailer">
+					<video id="trailer-video" playsinline preload="none" poster="assets/trailer/poster.jpg" aria-label="WyrdHollow trailer"></video>
+					<button class="trailer-play" id="trailer-play" type="button" aria-label="Watch the trailer">
+						<span class="ring"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+						<span class="label">WATCH THE TRAILER <i>0:40</i></span>
+					</button>
+				</div>
+			</div>
+			<div class="parade" id="parade" aria-hidden="true"></div>
+			<div class="scroll-hint"></div>
+		</section>
+
+		<div class="marquee"><div class="track" id="marquee"></div></div>
+
+		<section id="game" data-bg style="--bgimg:url(../assets/bg/game_garden.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>The Game</span>
+				<h2 data-reveal>A wizard's life,<br><span class="grad-text">a valley's fate.</span></h2>
+				<p class="lead" data-reveal>A letter sealed in violet wax brings you to WyrdHollow. Your great-aunt has vanished, her cottage is a ruin, and the silver scar on your palm has started to glow.</p>
+				<div class="grid g3" id="features" style="margin-top:50px"></div>
+			</div>
+		</section>
+
+		<section id="book" data-bg style="--bgimg:url(../assets/bg/achievements_book.jpg)">
+			<div class="wrap book">
+				<div class="book-cover" data-reveal aria-hidden="true">
+					<span class="bc-top">A NOVEL</span>
+					<span class="bc-title">Wyrd<br>Hollow</span>
+					<span class="bc-part">· PART 1 ·</span>
+					<span class="bc-seal">✦</span>
+					<span class="bc-by">JT</span>
+				</div>
+				<div>
+					<span class="kicker" data-reveal>The Book</span>
+					<h2 data-reveal>WyrdHollow: <span style="white-space:nowrap">Part 1,</span><br><span class="grad-text">the novel.</span></h2>
+					<div class="book-date" data-reveal>COMING JANUARY 2027</div>
+					<p class="lead" data-reveal>WyrdHollow began as a book. JT has been writing it since 2020, and the first part arrives in January 2027.</p>
+					<p data-reveal style="color:var(--muted)">A letter sealed in violet wax, a ruined cottage, a silver scar that has started to glow, and six Seals standing between the valley and the Hollow Crown. Read the whole story, then choose how it ends.</p>
+					<p class="book-note" data-reveal>Where to get it will be posted here closer to launch.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="path" data-bg style="--bgimg:url(../assets/bg/path_duel.jpg)">
+			<div class="wrap path">
+				<div>
+					<span class="kicker" data-reveal>Light &amp; Shadow</span>
+					<h2 data-reveal>Your spells<br><span class="grad-text">decide who you are.</span></h2>
+					<p class="lead" data-reveal>There's no good-or-evil dialogue choice. Radiant magic protects, heals and calms. Hollow magic drains, binds and curses, and it's stronger and quicker to learn. The villagers, your creatures, even the glow of your wand notice which you use.</p>
+					<div class="switch" data-reveal><span class="knob"></span><button data-p="radiant">✦ RADIANT</button><button data-p="hollow">◆ HOLLOW</button></div>
+					<p id="path-blurb" class="swap" style="color:var(--accent3)"></p>
+					<div class="spell-chips" id="path-spells"></div>
+				</div>
+				<div class="orb" data-reveal></div>
+			</div>
+			<div class="wrap"><div class="endings" id="endings"></div></div>
+		</section>
+
+		<section class="hscroll" id="gallery">
+			<div class="sticky">
+				<div class="wrap" style="margin-bottom:34px"><span class="kicker">Gallery</span><h2>Step into <span class="grad-text">the Hollow.</span></h2></div>
+				<div class="rail" id="rail"></div>
+				<div class="progress-bar"><i id="rail-bar"></i></div>
+				<p class="swipe-hint" id="swipe-hint">Swipe to see all the screenshots →</p>
+			</div>
+		</section>
+
+		<section id="world" data-bg style="--bgimg:url(../assets/bg/world_portal.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>The World</span>
+				<h2 data-reveal>A valley that <span class="grad-text">opens in rings.</span></h2>
+				<p class="lead" data-reveal>Twenty-three places from Thistlewick Cottage to the black glass tower, each unlocked by what you learn, brew, befriend or earn. Gold names lean to the light, violet to the shadow.</p>
+				<a class="map-teaser" href="#/map" data-reveal>
+					<img src="assets/atlas/map_small.jpg" alt="The painted map of the Valley of WyrdHollow" loading="lazy" width="1300" height="975">
+					<span class="map-teaser-cta"><b>Open the map</b><small>Tap any place to see who and what you'll find there</small></span>
+				</a>
+				<div class="hero-ctas" style="margin-top:28px" data-reveal><a class="btn magnet" href="#/map">Explore the map</a><a class="btn ghost magnet" href="#/compendium">Creatures, peoples, brooms &amp; wands</a></div>
+			</div>
+		</section>
+
+		<section id="weather" data-bg style="--bgimg:url(../assets/bg/game_garden.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Weather &amp; Seasons</span>
+				<h2 data-reveal>A valley that <span class="grad-text">changes with the sky.</span></h2>
+				<p class="lead" data-reveal>Four seasons repaint every tree, path and garden, and each morning brings its own weather. Pick a season, then pick the sky.</p>
+				<div class="tabs" id="season-tabs" data-reveal></div>
+				<div class="sky" data-reveal>
+					<div class="sky-left">
+					<div class="sky-stage" id="sky-stage" data-kind="rain">
+						<div class="sky-imgs" id="sky-imgs"></div>
+						<div class="sky-tint"></div>
+						<canvas id="sky-canvas"></canvas>
+						<div class="sky-flash" id="sky-flash"></div>
+						<span class="sky-label" id="sky-label"></span>
+					</div>
+					<p class="sky-note">The village is the real game in each season. The weather on top is drawn live by this page; the odds are the game's own.</p>
+					</div>
+					<div class="sky-panel">
+						<span class="sky-kicker" id="sky-season"></span>
+						<p class="sky-blurb swap" id="sky-blurb"></p>
+						<div class="forecast" id="forecast"></div>
+						<p class="sky-kind swap" id="sky-kind"></p>
+						<button class="btn ghost" id="sky-everywhere" type="button" aria-pressed="false">✨ Let it fall across the whole site</button>
+					</div>
+				</div>
+				<div class="grid g3" id="sky-facts" style="margin-top:40px"></div>
+				<div class="sky-shots" id="sky-shots"></div>
+			</div>
+		</section>
+
+		<section id="characters" data-bg style="--bgimg:url(../assets/bg/characters_broom.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>The People</span>
+				<h2 data-reveal>Friends, rivals, <span class="grad-text">and something worse.</span></h2>
+				<p class="lead" data-reveal>You are Alder Fairweather. Befriend them, romance three of them, fight beside them, or against them. Tap anyone to meet them.</p>
+				<div class="cast" id="cast" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+		<section id="guilds" data-bg style="--bgimg:url(../assets/bg/guilds_duel.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Six Guilds</span>
+				<h2 data-reveal>Rise from Initiate <span class="grad-text">to Adept.</span></h2>
+				<p class="lead" data-reveal>Each guild guards one of the six Seals. Earn it with a hand-made trial, or take the guild's hidden Hollow road.</p>
+				<div class="tabs" id="guild-tabs" data-reveal></div>
+				<div class="guild-panel swap" id="guild-panel" data-reveal></div>
+			</div>
+		</section>
+
+		<section id="familiars" data-bg style="--bgimg:url(../assets/bg/familiars_fox.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Familiars</span>
+				<h2 data-reveal>Calm them, <span class="grad-text">or bind them.</span></h2>
+				<p class="lead" data-reveal>Kneel and keep still to calm a creature with Radiant patience, or bind it instantly with Hollow magic. Either way it joins you, helps at home and fights at your side.</p>
+				<div class="critters" id="critters" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+		<section id="achievements" data-bg style="--bgimg:url(../assets/bg/achievements_book.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Achievements</span>
+				<h2 data-reveal><span id="ach-count">33</span> to earn on <span class="grad-text">Steam.</span></h2>
+				<p class="lead" data-reveal>Hover or tap a badge to see what it asks of you.</p>
+				<div class="ach" id="ach" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+		<section id="news" data-bg style="--bgimg:url(../assets/bg/world_portal.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Fresh from the workshop</span>
+				<h2 data-reveal>What's new <span class="grad-text">in the valley.</span></h2>
+				<div class="news" id="news-list" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+
+		<!-- Email sign-up. Stays hidden until SITE.signup.url is set in js/content.js. -->
+		<section class="signup" id="updates" hidden>
+			<div class="wrap">
+				<div class="signup-card" data-reveal>
+					<span class="kicker">Owl post</span>
+					<h2>News from the valley, <span class="grad-text">by owl.</span></h2>
+					<p class="lead">Leave your email and JT will write when there's something worth an owl: game updates, new quests and places on the map, when Part 2 is coming, and the book's release.</p>
+					<form id="signup-form" novalidate>
+						<div class="signup-row">
+							<input type="email" id="signup-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email address" required>
+							<button class="btn" type="submit">Send me news</button>
+						</div>
+						<input type="text" name="website" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+						<div class="signup-picks" role="group" aria-label="What would you like to hear about?">
+							<label><input type="checkbox" name="interest" value="Game updates" checked><span>🎮 Game updates</span></label>
+							<label><input type="checkbox" name="interest" value="New quests and map" checked><span>🗺️ New quests and map</span></label>
+							<label><input type="checkbox" name="interest" value="Part 2" checked><span>✨ Part 2</span></label>
+							<label><input type="checkbox" name="interest" value="The book" checked><span>📚 The book</span></label>
+						</div>
+						<p class="signup-msg" id="signup-msg" role="status" aria-live="polite"></p>
+						<p class="signup-small">Only WyrdHollow news, never passed on to anyone else, and you can unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
+					</form>
+				</div>
+			</div>
+		</section>
+
+		<section class="everywhere" id="everywhere">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Play and follow</span>
+				<h2 data-reveal>Find WyrdHollow <span class="grad-text">everywhere.</span></h2>
+				<div class="ev-grid" data-reveal>
+					<a class="ev-card" href="#/play"><span class="ev-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><b>Play in your browser</b><small>Free, right here</small></span><i class="ev-tag live">Live</i></a>
+					<a class="ev-card" href="https://jtgill00.itch.io/wyrdhollow" target="_blank" rel="noopener"><span class="ev-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16l2 4v2a2.5 2.5 0 0 1-4.3 1.7A2.5 2.5 0 0 1 14 11.7a2.5 2.5 0 0 1-4 0A2.5 2.5 0 0 1 6.3 11.7 2.5 2.5 0 0 1 2 10V8zm0 9.5c.6.3 1.3.5 2 .5V19h12v-5c.7 0 1.4-.2 2-.5V21H4z"/></svg></span><span><b>itch.io</b><small>Play free on itch.io</small></span><i class="ev-tag live">Live</i></a>
+					<div class="ev-card soon"><img class="ev-app" src="assets/app-icon.png" alt="WyrdHollow app icon" width="56" height="56"><span><b>App Store</b><small>iPhone and iPad</small></span><i class="ev-tag">Coming soon</i></div>
+					<a class="ev-card" data-steam href="#"><span class="ev-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity=".25"/><circle cx="15.5" cy="9.5" r="3.2"/><circle cx="8.5" cy="15.5" r="2.4"/></svg></span><span><b>Steam</b><small>On its way</small></span><i class="ev-tag">Coming soon</i></a>
+				</div>
+				<div class="ev-social" data-reveal>
+					<a href="https://www.tiktok.com/@wyrdhollow" target="_blank" rel="noopener" aria-label="WyrdHollow on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 3h-3v12.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.7 5.7 0 1 0 4.800 5.6V9.3a7 7 0 0 0 4 1.3v-3a4 4 0 0 1-4-4.6z"/></svg><span>TikTok</span></a>
+					<a href="https://www.instagram.com/wyrdhollowmagic/" target="_blank" rel="noopener" aria-label="WyrdHollow on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+					<a href="https://www.facebook.com/wyrdhollow/" target="_blank" rel="noopener" aria-label="WyrdHollow on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.5V14h2.7v8z"/></svg><span>Facebook</span></a>
+				</div>
+			</div>
+		</section>
+
+		<section class="questions" id="questions">
+			<div class="wrap" style="max-width:860px">
+				<span class="kicker" data-reveal>Questions</span>
+				<h2 data-reveal>Good to <span class="grad-text">know.</span></h2>
+				<div data-reveal>
+					<details class="faq"><summary>Is WyrdHollow free to play?</summary><div>Yes. WyrdHollow: Part 1 is free to play in your web browser at wyrdhollow.com, with nothing to download. You can also play it free on itch.io and Game Jolt.</div></details>
+					<details class="faq"><summary>What kind of game is WyrdHollow?</summary><div>A cosy pixel-art wizarding life sim with real-time magic. You restore your great-aunt&#x27;s ruined cottage, grow herbs, brew potions, fish, make friends, join six guilds, duel with spells and, in the end, choose Light or Shadow.</div></details>
+					<details class="faq"><summary>Is WyrdHollow like Stardew Valley?</summary><div>It shares the cosy routine of a farming life sim: a garden, fishing, seasons and weather, festivals, friendships and marriage. On top of that it has fourteen skills to level, guild ranks, familiars you can calm or bind, and fast real-time spell duels.</div></details>
+					<details class="faq"><summary>Does WyrdHollow work on phones and tablets?</summary><div>Yes. Open the Play page on your phone and turn it sideways. Your left thumb walks, and you tap anywhere on the open screen to cast. On an iPhone, Add to Home Screen gives you full screen.</div></details>
+					<details class="faq"><summary>Is WyrdHollow coming to Steam?</summary><div>Yes, WyrdHollow: Part 1 is on its way to Steam for PC and Steam Deck, and an App Store version for iPhone and iPad is coming too. Until then the whole game is free in your browser.</div></details>
+					<details class="faq"><summary>How do saves work in the browser version?</summary><div>The game saves in your browser as you play, in any of three slots. Closing the tab is fine. Clearing your browsing data or switching browsers starts you fresh.</div></details>
+					<details class="faq"><summary>Is WyrdHollow multiplayer?</summary><div>No, it&#x27;s a single-player game. It has four endings.</div></details>
+					<details class="faq"><summary>Who makes WyrdHollow?</summary><div>WyrdHollow is an original world created by JT, an independent creator. All of its characters, places and magic are original.</div></details>
+				</div>
+			</div>
+		</section>
+
+		<section class="cta-band" data-bg style="--bgimg:url(../assets/bg/cta_cottage.jpg)">
+			<div class="wrap" style="position:relative">
+				<span class="kicker" data-reveal>Coming to Steam</span>
+				<h2 class="grad-text" data-reveal>The valley is waiting.</h2>
+				<p class="lead" style="margin:0 auto 34px" data-reveal>Get news by owl to hear the moment WyrdHollow: Part 1 opens its gates.</p>
+				<div class="hero-ctas" data-reveal><a class="btn magnet" data-owl href="#" hidden>Get news</a><a class="btn ghost magnet" href="#/play">Play it now</a><a class="btn ghost magnet" href="#/guide">Read the guide</a></div>
+			</div>
+		</section>
+	</div>
+
+	<!-- ============================ MAP ============================ -->
+	<div class="view bg-top" id="view-map" data-bg style="--bgimg:url(../assets/bg/world_portal.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">The Map</span>
+			<h1 class="grad-text">The Valley of WyrdHollow</h1>
+			<p class="lead" style="margin:0 auto">From Thistlewick to the black glass tower. Tap a light on the map, or pick a name from the list, to see what a place is, how to reach it, and who and what you may meet there.</p>
+		</div>
+		<div class="wrap wide">
+			<div class="atlas-bar">
+				<div class="tabs" id="atlas-filter" style="margin:0"></div>
+				<div class="atlas-zoom"><button type="button" id="atlas-out" aria-label="Zoom out">−</button><button type="button" id="atlas-in" aria-label="Zoom in">+</button><button type="button" id="atlas-full">VIEW WHOLE MAP</button></div>
+			</div>
+			<div class="atlas">
+				<div class="atlas-frame" id="atlas-frame">
+					<div class="atlas-map" id="atlas-map"><img src="assets/atlas/map.jpg" alt="A painted map of the Valley of WyrdHollow and the lands about it" width="2600" height="1950"></div>
+				</div>
+				<aside class="atlas-card" id="atlas-card" aria-live="polite"></aside>
+			</div>
+			<p class="atlas-hint">On a phone, drag the map sideways. Gold lights lean to the light, violet to the shadow, silver to neither.</p>
+			<div class="atlas-index" id="atlas-index"></div>
+		</div>
+	</div>
+
+	<!-- ============================ COMPENDIUM ============================ -->
+	<div class="view bg-top" id="view-compendium" data-bg style="--bgimg:url(../assets/bg/familiars_fox.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">A Field Compendium</span>
+			<h1 class="grad-text">What things are.</h1>
+			<p class="lead" style="margin:0 auto">The creatures, the peoples and their schools, brooms, wands, the six Seals and the black glass tower. Painted plates by JT; tap any picture to see the whole page, and its pencil sketch.</p>
+		</div>
+		<div class="wrap">
+			<div class="tabs comp-tabs" id="comp-tabs"></div>
+			<div id="comp-body"></div>
+		</div>
+	</div>
+
+	<!-- ============================ STORY ============================ -->
+	<div class="view bg-top" id="view-story" data-bg style="--bgimg:url(../assets/bg/story_shadow.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">The Story</span>
+			<h1 class="grad-text">Past &amp; Present</h1>
+			<p class="lead" style="margin:0 auto">Twenty-five years ago the Weave shattered. This is everything that led to it, and everything that follows. Spoilers are hidden until you tap them.</p>
+		</div>
+		<div class="wrap">
+			<div class="spoiler-bar"><div class="switch" id="spoil-switch"><span class="knob"></span><button data-s="off">HIDE SPOILERS</button><button data-s="on">SHOW EVERYTHING</button></div></div>
+			<div class="timeline" id="timeline"><div class="fill" id="tfill"></div></div>
+		</div>
+	</div>
+
+	<!-- ============================ PLAY ============================ -->
+	<div class="view bg-top" id="view-play" data-bg style="--bgimg:url(../assets/bg/cta_cottage.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">Play in your browser</span>
+			<h1 class="grad-text">The valley is open.</h1>
+			<p class="lead" style="margin:0 auto">The whole of WyrdHollow: Part 1, free to play right here while it makes its way to Steam.</p>
+		</div>
+		<div class="wrap">
+			<div class="player" id="player">
+				<button class="player-start" id="player-start" type="button">
+					<span class="player-shot" style="background-image:url(assets/shots/02_cottage.jpg)"></span>
+					<span class="player-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+					<b>Start the game</b>
+					<small>About a 45 MB download the first time · works on phones too</small>
+				</button>
+			</div>
+			<div class="player-bar">
+				<button class="btn ghost" id="player-full" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fullscreen</button>
+				<a class="btn ghost" href="#/guide" data-to="g-controls">Controls</a>
+			</div>
+			<div class="grid g3 player-notes">
+				<div class="card"><div class="ico">💾</div><h3>Your saves</h3><p>Your game saves in this browser as you play, in any of three slots. Clearing your browsing data or switching browsers starts you fresh.</p></div>
+				<div class="card"><div class="ico">🎮</div><h3>Controls</h3><p><b>Computer:</b> WASD to move, mouse to aim, E to talk and use, Esc to pause. Controllers work too.<br><b>Phone or tablet:</b> turn it sideways. Left thumb walks; tap anywhere on the open screen to cast at that spot, and hold to keep casting. Tap to read on.</p></div>
+				<div class="card"><div class="ico">⏸️</div><h3>Taking a break</h3><p>Press Esc to pause before you wander off to another page. Closing the tab is fine: your progress is saved.</p></div>
+			</div>
+		</div>
+	</div>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<div class="cols">
+				<div><a class="brand" href="#/"><img src="assets/icon.png" alt="">WyrdHollow: Part 1</a><p style="max-width:360px">A pixel-art wizarding life sim. Created by JT.</p></div>
+				<div><b style="color:var(--ink)">Explore</b><br><a href="#/#game">The Game</a><br><a href="/map/">The Map</a><br><a href="/compendium/">Compendium</a><br><a href="#/#weather">Seasons</a><br><a href="/guide/">Guide</a><br><a href="/story/">Story</a><br><a href="#/#achievements">Achievements</a><br><a href="#/#questions">Questions</a><br><a href="press.html">Press kit</a></div>
+				<div><b style="color:var(--ink)">Play</b><br><a href="#/play">In your browser</a><br><a href="https://jtgill00.itch.io/wyrdhollow" target="_blank" rel="noopener">itch.io</a><br><span>App Store (coming soon)</span><br><a data-steam href="#">Steam</a></div>
+				<div><b style="color:var(--ink)">Follow</b><br><a href="https://www.tiktok.com/@wyrdhollow" target="_blank" rel="noopener">TikTok</a><br><a href="https://www.instagram.com/wyrdhollowmagic/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/wyrdhollow/" target="_blank" rel="noopener">Facebook</a><br><a href="press.html">Press kit</a><br><a href="privacy.html">Privacy</a><br><a href="#" data-cookie-settings hidden>Cookie settings</a></div>
+			</div>
+			<p class="legal">© <span id="year"></span> JT. WyrdHollow and all its characters are original works. Steam and the Steam logo are trademarks of Valve Corporation. App Store, iPhone and iPad are trademarks of Apple Inc. Made with the Godot Engine.</p>
+		</div>
+	</footer>
+
+	<div id="lightbox"><div><img alt=""><p></p><button type="button" class="btn ghost" id="lb-alt" hidden>See the pencil sketch</button></div></div>
+	<div id="person-modal"><div class="box"></div></div>
+
+	<!-- Email sign-up pop-up. Like the "Owl post" section, it only works once SITE.signup.url is set in js/content.js. -->
+	<div id="owl-pop" role="dialog" aria-modal="true" aria-labelledby="owl-pop-title">
+		<div class="box">
+			<button type="button" class="owl-close" data-owl-close aria-label="Close">✕</button>
+			<div class="owl-seal" aria-hidden="true">🦉</div>
+			<span class="kicker">Owl post</span>
+			<h2 id="owl-pop-title">An owl for <span class="grad-text">your window?</span></h2>
+			<p class="owl-lead">Leave your email and JT will write when there's real news: game updates, new quests and places on the map, when Part 2 is coming, and the book's release.</p>
+			<form novalidate>
+				<div class="signup-row">
+					<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email address" required>
+					<button class="btn" type="submit">Send me news</button>
+				</div>
+				<input type="text" name="website" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+				<div class="signup-picks" role="group" aria-label="What would you like to hear about?">
+					<label><input type="checkbox" name="interest" value="Game updates" checked><span>🎮 Game updates</span></label>
+					<label><input type="checkbox" name="interest" value="New quests and map" checked><span>🗺️ New quests and map</span></label>
+					<label><input type="checkbox" name="interest" value="Part 2" checked><span>✨ Part 2</span></label>
+					<label><input type="checkbox" name="interest" value="The book" checked><span>📚 The book</span></label>
+				</div>
+				<p class="signup-msg" role="status" aria-live="polite"></p>
+				<p class="signup-small">Only WyrdHollow news, never passed on, unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+			</form>
+			<button type="button" class="owl-no" data-owl-close>No thanks</button>
+		</div>
+	</div>
+
+	<script src="js/tracking.js?v=19"></script>
+	<script src="js/data.js?v=14"></script>
+	<script src="js/content.js?v=18"></script>
+	<script src="js/world.js?v=1"></script>
+	<script src="js/app.js?v=25"></script>
+</body>
+</html>

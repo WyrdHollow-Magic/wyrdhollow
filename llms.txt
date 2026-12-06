@@ -1,0 +1,24 @@
+# WyrdHollow: Part 1
+
+> A free, cosy pixel-art wizarding life sim you can play in your web browser, on a computer or a phone, with nothing to download. Restore your great-aunt's ruined cottage, grow herbs, brew potions, fish, make friends, join six guilds, duel with real-time spells and choose Light or Shadow. An original world created by JT, an independent creator.
+
+- Play free in the browser: https://www.wyrdhollow.com/#/play
+- Also free on itch.io: https://jtgill00.itch.io/wyrdhollow
+- Also free on Game Jolt: https://gamejolt.com/games/wyrdhollow/1124407
+- Coming to Steam (PC and Steam Deck) and the App Store (iPhone and iPad)
+- Single player, four endings, fourteen skills
+
+## Pages
+
+- [Field guide](https://www.wyrdhollow.com/guide/): controls, first steps, every quest step, fishing, potions, meals, familiars, guilds, duels and the most-asked questions
+- [Compendium](https://www.wyrdhollow.com/compendium/): creatures and familiars, peoples, guild schools, brooms, wands and cores, the six Seals and Hollow Keep
+- [Map](https://www.wyrdhollow.com/map/): every place in the Valley of WyrdHollow and how to reach it
+- [Story](https://www.wyrdhollow.com/story/): the Weave, the Sundering and the Six Seals (no major spoilers)
+- [Press kit](https://www.wyrdhollow.com/press.html): fact sheet, description, trailer, screenshots and artwork
+
+## Good to know
+
+- WyrdHollow is cosy like a farming life sim (garden, fishing, seasons and weather, festivals, friendships, marriage) with skill levels, guild ranks, familiars and fast real-time spell duels.
+- On a phone, turn it sideways: left thumb walks, tap the screen to cast. On an iPhone, Add to Home Screen gives full screen.
+- The game saves in the browser as you play, in three slots.
+- Contact: wyrdhollowmagic@gmail.com

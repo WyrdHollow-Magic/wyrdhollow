@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en" data-path="radiant">
+<head>
+	<meta charset="utf-8">
+	<!-- Built by tools/prerender_site.mjs from index.html: don't edit by hand. -->
+	<base href="/">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>WyrdHollow map: every place in the valley and how to reach it</title>
+	<meta name="description" content="The painted map of the Valley of WyrdHollow: every village, wood, mine, cliff and tower, how to get there, and who and what you'll meet.">
+	<meta property="og:title" content="WyrdHollow map: every place in the valley and how to reach it">
+	<meta property="og:description" content="The painted map of the Valley of WyrdHollow: every village, wood, mine, cliff and tower, how to get there, and who and what you'll meet.">
+	<meta property="og:image" content="https://www.wyrdhollow.com/assets/shots/01_title.jpg">
+	<meta property="og:url" content="https://www.wyrdhollow.com/map/">
+	<meta property="og:type" content="website">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.wyrdhollow.com/map/">
+	<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WyrdHollow","item":"https://www.wyrdhollow.com/"},{"@type":"ListItem","position":2,"name":"map of the Valley of WyrdHollow","item":"https://www.wyrdhollow.com/map/"}]}</script>
+				<meta name="theme-color" content="#07060d">
+	<link rel="icon" href="assets/favicon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Silkscreen&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css?v=23">
+</head>
+<body class="locked" data-start="map">
+	<div id="loader"><div class="sig"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div><p>WEAVING THE VALLEY…</p></div>
+	<canvas id="weave"></canvas>
+	<div class="grain"></div>
+	<div class="vignette"></div>
+	<div id="wipe"></div>
+	<div id="portal"></div>
+	<div id="cursor"></div><div id="cursor-dot"></div>
+	<div id="scrollbar"></div>
+	<canvas id="skyfall" aria-hidden="true"></canvas>
+
+	<header class="top">
+		<div class="wrap nav">
+			<a class="brand" href="#/"><img src="assets/icon.png" alt="">WyrdHollow</a>
+			<button class="menu-btn" aria-label="Menu">MENU</button>
+			<nav class="links">
+				<a href="#/#book" data-view="home">Book</a>
+				<div class="drop">
+					<a href="#/compendium" data-view="compendium" aria-haspopup="true">Compendium <span class="caret" aria-hidden="true">▾</span></a>
+					<div class="drop-menu">
+						<a href="#/compendium" data-view="compendium">Creatures &amp; lore</a>
+						<a href="#/map" data-view="map">Maps</a>
+						<a href="#/#weather" data-view="home">Seasons</a>
+						<a href="#/#characters" data-view="home">Characters</a>
+					</div>
+				</div>
+				<a href="#/guide" data-view="guide">Guide</a>
+				<a href="#/story" data-view="story">Story</a>
+				<a class="btn" href="#/play" data-view="play" style="padding:10px 16px;font-size:.7rem">Play</a>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+	<!-- ============================ MAP ============================ -->
+	<div class="view bg-top" id="view-map" data-bg style="--bgimg:url(../assets/bg/world_portal.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">The Map</span>
+			<h1 class="grad-text">The Valley of WyrdHollow</h1>
+			<p class="lead" style="margin:0 auto">From Thistlewick to the black glass tower. Tap a light on the map, or pick a name from the list, to see what a place is, how to reach it, and who and what you may meet there.</p>
+		</div>
+		<div class="wrap prerender" data-prerender>
+<article class="atlas-card" id="place-cottage"><span class="kicker">Place</span>
+				<h3 class="grad-text">Thistlewick Cottage</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/cottage.jpg" alt="Thistlewick Cottage in the game" loading="lazy" width="960" height="540">
+				<p>Maren's old cottage at the top of Thistledown Lane, and now yours. A ruin when you arrive: walls down, garden wild, cauldron cold. You mend it, stage by stage, into a manor. By the pond stands a great alder tree, charred black down one side and still putting out leaves.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">You start here.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Pip, the hearth sprite</span><span class="chip">Bramblewick the owl (with the post)</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/hearth_sprite">Hearth Sprite →</a><a class="chip link" href="#/compendium/creatures/glimmer_newt">Glimmer Newt →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>Your garden, cauldron, stew pot and creature pen</li><li>The charred alder by the pond</li><li>One of Maren's journal pages</li></ul>
+				</article><article class="atlas-card" id="place-village"><span class="kicker">Place</span>
+				<h3 class="grad-text">WyrdHollow Village</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/village.jpg" alt="WyrdHollow Village in the game" loading="lazy" width="960" height="540">
+				<p>The heart of the valley: a square and a well, the Cauldron Circle's hall, Juniper's bakery, Tamsin's crooked owl tower on the hill behind it, and the Lantern Tree. Market Day is Starday, and every festival ends up here.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Walk south down Thistledown Lane from the cottage.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Linnet Evermoor (on the well)</span><span class="chip">Juniper Bell</span><span class="chip">Odessa Brine</span><span class="chip">Bartram Knotwood</span><span class="chip">Tamsin Hollyhock</span><span class="chip">Kestrel Vane</span><span class="chip">Thorne Ashgrave</span><span class="chip">Sefa Lintel, a Veilborn traveller</span><span class="chip">Bracken Oathroot, a Thornkin seed-keeper (at Bloomwake)</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Cauldron Circle: your first guild</li><li>The Willow-wisp Broom, in the potting shed</li><li>Bloomwake and Lanternfall</li><li>The Starday pedlar</li></ul>
+				</article><article class="atlas-card" id="place-bloomfield"><span class="kicker">Place</span>
+				<h3 class="grad-text">Bloomfield</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/bloomfield.jpg" alt="Bloomfield in the game" loading="lazy" width="960" height="540">
+				<p>Rolling meadows and round fields: daisies in spring, Sunpetals in summer, Lantern Gourds in autumn. Kestrel's hoop course for the Galecrest Skyrace is laid out over the hedgerows.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Walk west from the village.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Kestrel Vane (on race day)</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Skyrace, Summer 20</li><li>Bloomwake Daisies</li><li>Two hidden wand cores: Moonsilver and Gloamroot</li><li>The ferry to Silkmere</li></ul>
+				</article><article class="atlas-card" id="place-wilds"><span class="kicker">Place</span>
+				<h3 class="grad-text">Fernhallow Wilds</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/wilds.jpg" alt="Fernhallow Wilds in the game" loading="lazy" width="960" height="540">
+				<p>Old, deep forest behind a bramble thicket. A stream winds through it to the Seal-oak, where the Wardens of the Wild keep watch from Rowan's camp. Most of the valley's creatures live here.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Brew a Bramble-Clearing Salve and use it on the thicket by the cottage.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Rowan Ashby</span><span class="chip">Warden scouts</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/puddlefox">Puddlefox →</a><a class="chip link" href="#/compendium/creatures/thornhound">Thornhound →</a><a class="chip link" href="#/compendium/creatures/mossback_tortoise">Mossback Tortoise →</a><a class="chip link" href="#/compendium/creatures/elder_wyrmling">Elder Wyrmling →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Wardens of the Wild</li><li>The Patient Hunt</li><li>A hidden Thornwood core</li><li>One of Maren's journal pages</li></ul>
+				</article><article class="atlas-card" id="place-poachers"><span class="kicker">Place</span>
+				<h3 class="grad-text">Poachers' Hollow</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/poachers.jpg" alt="Poachers' Hollow in the game" loading="lazy" width="960" height="540">
+				<p>Mordecai Crane's old camp in the south of the Wilds. Cages, a cold fire, and Warden scouts mending the creatures he hurt.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">South through the Fernhallow Wilds.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Tansy, a Warden scout</span><span class="chip">Mordecai Crane (once)</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/thornhound">Thornhound →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Wardens' hidden Hollow side</li><li>The path on to the Grey Lodge</li></ul>
+				</article><article class="atlas-card" id="place-ironroot"><span class="kicker">Place</span>
+				<h3 class="grad-text">Ironroot Hollow</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/ironroot.jpg" alt="Ironroot Hollow in the game" loading="lazy" width="960" height="540">
+				<p>A town under giant roots, damp and lamplit, where the Wandwrights carve. Wands here are asked for, not taken. The oldest root holds the guild's Seal.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Through the root tunnels. Only a Thornhound knows the way: calm one (or bind one) and follow it.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Mother Hesk</span><span class="chip">Bartram Knotwood (the go-between)</span><span class="chip">Linden Burl</span><span class="chip">Fern</span><span class="chip">Dunmore</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/thornhound">Thornhound →</a><a class="chip link" href="#/compendium/creatures/gloomskitter">Gloomskitter →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>Wandwrights' Hall</li><li>Heartwood, for a wand of your own</li><li>Ironroot Timber</li><li>A hidden Ironroot core</li></ul>
+				</article><article class="atlas-card" id="place-mirrorwood"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Mirrorwood</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/mirrorwood.jpg" alt="The Mirrorwood in the game" loading="lazy" width="960" height="540">
+				<p>A silver forest north of the Wilds. Every pool and puddle is a mirror, and your reflection walks a moment behind you, or a step ahead. At its heart lies the Stillglass.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">It opens once you hold five Seals.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Ansel Marl, a Hollowed traveller</span><span class="chip">A face in the glass</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The mirror gates: each one a puzzle</li><li>A hidden Mirrorsilver core</li><li>Mirror Carp, if you can fish for them</li></ul>
+				</article><article class="atlas-card" id="place-goblin_camp"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Goblin Camp</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/goblin_camp.jpg" alt="The Goblin Camp in the game" loading="lazy" width="960" height="540">
+				<p>Where the goblin raiders pile up whatever they've carried off. If they raid your cottage while you're away, your things end up here, and every last one can be won back.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Follow the raiders' trail east from the cottage.</p>
+				
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/goblins">Goblins →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>Loot chests</li><li>A band leader to beat</li></ul>
+				</article><article class="atlas-card" id="place-warrens"><span class="kicker">Place</span>
+				<h3 class="grad-text">Gnarlroot Warrens</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/warrens.jpg" alt="Gnarlroot Warrens in the game" loading="lazy" width="960" height="540">
+				<p>Torchlit goblin tunnels under the Gnashback Hills. Warchief Grubnash's hall is at the bottom.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">A tunnel from the Goblin Camp.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Snik</span><span class="chip">Warchief Grubnash</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/goblins">Goblins →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Warchief's hall</li></ul>
+				</article><article class="atlas-card" id="place-cinderhold"><span class="kicker">Place</span>
+				<h3 class="grad-text">Cinderhold</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/cinderhold.jpg" alt="Cinderhold in the game" loading="lazy" width="960" height="540">
+				<p>A fortress town of forges and braziers at the end of the Ember Road, built over old fires under the Ashfang Peaks. Its gate and grim walls come first; the town, the mines and the Ring lie beyond.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Reach Apprentice in any guild and carry a wand; then the Ember Road east of the village opens.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Thorne Ashgrave</span><span class="chip">Ashby</span><span class="chip">Greta</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/emberwing_moth">Emberwing Moth →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Swiftwind Broom, in the old guardhouse</li><li>The Stormcrow Broom, in the duellists' den</li><li>Ember Shards</li></ul>
+				</article><article class="atlas-card" id="place-ember_ring"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Ember Ring</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/cinderhold.jpg" alt="The Ember Ring in the game" loading="lazy" width="960" height="540">
+				<p>The duelling league's sand ring. Duels are best of three, with a bow. League Night is Emberday from six, when purses are doubled, and the Frostglow Championship is fought here in the snow.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Through Cinderhold.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Magister Corvin Ashgrave</span><span class="chip">Thorne Ashgrave</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/emberwing_moth">Emberwing Moth →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Ember Ring guild</li><li>Two-on-two duels with your sweetheart</li><li>Frostglow, Winter 18</li></ul>
+				</article><article class="atlas-card" id="place-pit"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Pit</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>A duelling pit under Cinderhold where the bouts have no rules. It is the Ember Ring's hidden Hollow side.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">A stair down from the Ember Ring, if you know who to ask.</p>
+				
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>No-rules duels</li></ul>
+				</article><article class="atlas-card" id="place-mines"><span class="kicker">Place</span>
+				<h3 class="grad-text">Glimmerdeep Mines</h3>
+				<span class="atlas-lean" data-lean="neither"><i></i>Neither light nor shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/mines.jpg" alt="Glimmerdeep Mines in the game" loading="lazy" width="960" height="540">
+				<p>Dark tunnels, glittering ore and violet Duskglass. Too dark to walk without a Night-Sight Tonic, and things skitter in it.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">South from Cinderhold's gate. Drink a Night-Sight Tonic and bring a wand.</p>
+				
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/gloomskitter">Gloomskitter →</a><a class="chip link" href="#/compendium/creatures/lanternjelly">Lanternjelly →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>Duskglass and ore</li><li>The Sunwheat Broom, behind the sluice</li><li>A hidden Starglass core</li><li>Cave fish in the pools</li></ul>
+				</article><article class="atlas-card" id="place-silkmere"><span class="kicker">Place</span>
+				<h3 class="grad-text">Silkmere</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/silkmere.jpg" alt="Silkmere in the game" loading="lazy" width="960" height="540">
+				<p>A misty lake town where the Silverthread meets the mere: dye-sheds, mulberries, barges and Madame Liesl's loom. Grisela's barge is moored at the end of the jetty.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Mend the Bloomfield ferry with 8 Ironroot Timber.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Madame Liesl Moonthread</span><span class="chip">Grisela Vatch</span><span class="chip">Ottilie</span><span class="chip">Bram</span><span class="chip">Cassia</span><span class="chip">Ravel Underlamp, a courier in the lamplight</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/moonsilk_spider">Moonsilk Spider →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Loomweavers</li><li>The Cursed Gallery</li><li>Grisela's black market</li><li>A grip-cloak for the cliff path</li></ul>
+				</article><article class="atlas-card" id="place-galecrest"><span class="kicker">Place</span>
+				<h3 class="grad-text">Galecrest Cliffs</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/galecrest.jpg" alt="Galecrest Cliffs in the game" loading="lazy" width="960" height="540">
+				<p>Rookery towers built into the sea cliffs of Stormcrow Point, brooms racked like swallows' nests. The wind here bends every spell in flight.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">The cliff path from Silkmere, wearing a grip-cloak. Kestrel flies you there once after your first Skyrace.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Captain Aldous Gale</span><span class="chip">Kestrel Vane</span><span class="chip">Wynn</span><span class="chip">Bettany</span><span class="chip">Orrin</span><span class="chip">Rook</span><span class="chip">Caldus Farreckon, an Astralyn scholar</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/stormcrow">Stormcrow →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Skyward Rookery</li><li>The Storm Run</li><li>A hidden Stormglass core</li></ul>
+				</article><article class="atlas-card" id="place-spire"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Lantern Spire</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/spire.jpg" alt="The Lantern Spire in the game" loading="lazy" width="960" height="540">
+				<p>A lonely library tower on Windwhistle Downs. Its stairs fell down a century ago, so the only way in is by broom. Archivist Quillon, a ghost, keeps the record of the Sundering.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">By broom from Galecrest.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Archivist Quillon</span><span class="chip">Lisbet</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/stormcrow">Stormcrow →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The valley's oldest records</li><li>A star-glass lens that will not go dark</li></ul>
+				</article><article class="atlas-card" id="place-tower"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Silent Tower</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>A Hush watchtower on the cliffs, where letters and brooms are spied on. Captain Oswin Gaunt keeps it.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">A cliff path from Galecrest, late in the story.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Captain Oswin Gaunt</span><span class="chip">The Hush</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>One of the Hush's three strongholds</li></ul>
+				</article><article class="atlas-card" id="place-starfall"><span class="kicker">Place</span>
+				<h3 class="grad-text">Starfall Moor</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				<img class="atlas-shot" src="assets/atlas/places/starfall.jpg" alt="Starfall Moor in the game" loading="lazy" width="960" height="540">
+				<p>High moor, heather and standing stones under enormous skies, where a star once fell. Sable Starling reads the sky here, and it tells her about you.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">West of Bloomfield, open after your first year.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Sable Starling</span><span class="chip">Corwen</span><span class="chip">Hob</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/starling_wisp">Starling Wisp →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Starwell</li><li>A hidden Comet-iron core</li><li>The Lastlight Road west</li></ul>
+				</article><article class="atlas-card" id="place-lodge"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Grey Lodge</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>A Hush hunting lodge among the pines of the Hushwood. Captain Dace Sorrel keeps it.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Past Poachers' Hollow, late in the story.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Captain Dace Sorrel</span><span class="chip">The Hush</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>One of the Hush's three strongholds</li><li>A hidden Comet-iron core</li></ul>
+				</article><article class="atlas-card" id="place-bastion"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Ashen Bastion</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>A Hush fort on the slag of the Ash Fields. Captain Tamar Venn holds it.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Past Cinderhold's gate, late in the story.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Captain Tamar Venn</span><span class="chip">The Hush</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>One of the Hush's three strongholds</li></ul>
+				</article><article class="atlas-card" id="place-saltmere"><span class="kicker">Place</span>
+				<h3 class="grad-text">Port Saltmere</h3>
+				<span class="atlas-lean" data-lean="neither"><i></i>Neither light nor shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/saltmere.jpg" alt="Port Saltmere in the game" loading="lazy" width="960" height="540">
+				<p>A grey harbour on the Unlit Sea, a day's coach from the village, with a lighthouse nobody lights. No magic reaches it: your wand is a stick here. It is where you grew up.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">The mail coach from the village, down the Old Post Road.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Edda and Tobin Fairweather</span><span class="chip">Nell</span><span class="chip">Halvard</span><span class="chip">Pim</span><span class="chip">Old Mags</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The Fairweathers' house</li><li>Sea fishing</li><li>Answers you may not want</li></ul>
+				</article><article class="atlas-card" id="place-hollow_reach"><span class="kicker">Place</span>
+				<h3 class="grad-text">The Hollow Reach</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/hollow_reach.jpg" alt="The Hollow Reach in the game" loading="lazy" width="960" height="540">
+				<p>The land west of the moor, under a mist that never lifts. The Lastlight Road ends here at a gate of black glass with six hollows in it. It opens only at Lanternfall.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Walk west from Starfall Moor, with all six Seals.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">The Hush</span></div>
+				
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The black glass gate</li><li>A place to camp until Lanternfall</li></ul>
+				</article><article class="atlas-card" id="place-hollow_keep"><span class="kicker">Place</span>
+				<h3 class="grad-text">Hollow Keep</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				<img class="atlas-shot" src="assets/atlas/places/hollow_keep.jpg" alt="Hollow Keep in the game" loading="lazy" width="960" height="540">
+				<p>The black glass tower from your dream, rebuilt beyond the Weeping Veil. Six floors, and each one holds a memory. A dead alder stands beside it.</p>
+				<div class="need">↳ HOW TO GET THERE</div><p class="atlas-reach">Through the gate, at Lanternfall.</p>
+				<h4>Who you may meet</h4><div class="atlas-chips"><span class="chip">Vesper Nightlock</span><span class="chip">Captain Morrow</span></div>
+				<h4>Creatures</h4><div class="atlas-chips"><a class="chip link" href="#/compendium/creatures/grimmaw">Grimmaw →</a></div>
+				<h4>Worth knowing</h4><ul class="atlas-finds"><li>The end of the road</li><li>The crown chamber</li></ul>
+				</article><article class="atlas-card" id="place-dawnspine"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Dawnspine Mountains</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				
+				<p>The snowy range along the whole north of the valley. The sun reaches their peaks first, which is where the name comes from.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-stillglass"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Stillglass</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>The mirror lake at the heart of the Mirrorwood. It does not ripple. The Silverthread starts here.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-silverthread"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Silverthread</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				
+				<p>The river that runs from the Mirrorwood down through the Wilds and Bloomfield to the mere at Silkmere.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-starwell"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Starwell</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				
+				<p>Sable Starling's pool on Starfall Moor. On clear nights it shows more than stars.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-windwhistle"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">Windwhistle Downs</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				
+				<p>The bare, singing hills round Galecrest and the Lantern Spire.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-stormcrow_point"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">Stormcrow Point</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				
+				<p>The Galecrest headland, where the stormcrows nest and the Storm Run is flown.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-weeping_veil"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Weeping Veil</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>The mist over the Hollow Reach. It never lifts, and it turns most people back.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-greywane"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Greywane</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>The land the Gloam has eaten: grey heather, grey trees, and a quiet that isn't peace.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-hushwood"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Hushwood</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>The dark pines round the Grey Lodge. Sound doesn't carry in them.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-ashfang"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Ashfang Peaks</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>Cinderhold's fire-mountains. They smoke on still days and glow on cold ones.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-gnashback"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Gnashback Hills</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>The broken hills over the Gnarlroot Warrens. Goblin country.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-ash_fields"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Ash Fields</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>The slag fields round the Ashen Bastion, where nothing has grown since the forges were first lit.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-unlit_sea"><span class="kicker">Land or water</span>
+				<h3 class="grad-text">The Unlit Sea</h3>
+				<span class="atlas-lean" data-lean="neither"><i></i>Neither light nor shadow</span>
+				
+				<p>The grey sea off Port Saltmere. No magic crosses it, and the lighthouse has never been lit.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-thistledown"><span class="kicker">Road</span>
+				<h3 class="grad-text">Thistledown Lane</h3>
+				<span class="atlas-lean" data-lean="light"><i></i>Leans to the light</span>
+				
+				<p>The lane from Thistlewick Cottage down to the village. You will walk it more than any other road in the valley.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-ember_road"><span class="kicker">Road</span>
+				<h3 class="grad-text">The Ember Road</h3>
+				<span class="atlas-lean" data-lean="neither"><i></i>Neither light nor shadow</span>
+				
+				<p>East from the village to Cinderhold's gate. It opens to you once you're an Apprentice with a wand.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-post_road"><span class="kicker">Road</span>
+				<h3 class="grad-text">The Old Post Road</h3>
+				<span class="atlas-lean" data-lean="neither"><i></i>Neither light nor shadow</span>
+				
+				<p>The mail-coach road to Port Saltmere. The coach runs on Restday; it is a day each way.</p>
+				
+				
+				
+				
+				</article><article class="atlas-card" id="place-lastlight"><span class="kicker">Road</span>
+				<h3 class="grad-text">The Lastlight Road</h3>
+				<span class="atlas-lean" data-lean="shadow"><i></i>Leans to the shadow</span>
+				
+				<p>From Starfall Moor to the black glass gate. The last lantern on it is a long way behind you by the time you arrive.</p>
+				
+				
+				
+				
+				</article>
+		</div>
+		<div class="wrap wide">
+			<div class="atlas-bar">
+				<div class="tabs" id="atlas-filter" style="margin:0"></div>
+				<div class="atlas-zoom"><button type="button" id="atlas-out" aria-label="Zoom out">−</button><button type="button" id="atlas-in" aria-label="Zoom in">+</button><button type="button" id="atlas-full">VIEW WHOLE MAP</button></div>
+			</div>
+			<div class="atlas">
+				<div class="atlas-frame" id="atlas-frame">
+					<div class="atlas-map" id="atlas-map"><img src="assets/atlas/map.jpg" alt="A painted map of the Valley of WyrdHollow and the lands about it" width="2600" height="1950"></div>
+				</div>
+				<aside class="atlas-card" id="atlas-card" aria-live="polite"></aside>
+			</div>
+			<p class="atlas-hint">On a phone, drag the map sideways. Gold lights lean to the light, violet to the shadow, silver to neither.</p>
+			<div class="atlas-index" id="atlas-index"></div>
+		</div>
+	</div>
+
+	<!-- ============================ HOME ============================ -->
+	<div class="view" id="view-home">
+		<section class="hero">
+			<div class="hero-bg"><img src="assets/shots/03_village.jpg" alt="" data-parallax="0.25"></div>
+			<div class="hero-inner wrap">
+				<h1 class="logo" aria-label="WyrdHollow">WyrdHollow</h1>
+				<div class="part">· PART ONE ·</div>
+				<p class="tag">Six Seals. One crown. Light, or shadow.</p>
+				<a class="hero-book" href="#/#book"><b>NEW</b> The novel arrives January 2027 <span>→</span></a>
+				<div class="hero-ctas">
+					<a class="btn magnet" data-owl href="#" hidden>Get news</a>
+					<a class="btn ghost magnet" href="#/play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play free in your browser</a>
+				</div>
+				<div class="hero-meta"><span><b>PC</b> · STEAM DECK</span><span><b>1</b> PLAYER</span><span><b>4</b> ENDINGS</span><span><b>14</b> SKILLS</span></div>
+				<!-- The trailer: wide cut on computers, tall cut on phones. Nothing downloads until Play is pressed. -->
+				<div class="hero-trailer" id="trailer">
+					<video id="trailer-video" playsinline preload="none" poster="assets/trailer/poster.jpg" aria-label="WyrdHollow trailer"></video>
+					<button class="trailer-play" id="trailer-play" type="button" aria-label="Watch the trailer">
+						<span class="ring"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+						<span class="label">WATCH THE TRAILER <i>0:40</i></span>
+					</button>
+				</div>
+			</div>
+			<div class="parade" id="parade" aria-hidden="true"></div>
+			<div class="scroll-hint"></div>
+		</section>
+
+		<div class="marquee"><div class="track" id="marquee"></div></div>
+
+		<section id="game" data-bg style="--bgimg:url(../assets/bg/game_garden.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>The Game</span>
+				<h2 data-reveal>A wizard's life,<br><span class="grad-text">a valley's fate.</span></h2>
+				<p class="lead" data-reveal>A letter sealed in violet wax brings you to WyrdHollow. Your great-aunt has vanished, her cottage is a ruin, and the silver scar on your palm has started to glow.</p>
+				<div class="grid g3" id="features" style="margin-top:50px"></div>
+			</div>
+		</section>
+
+		<section id="book" data-bg style="--bgimg:url(../assets/bg/achievements_book.jpg)">
+			<div class="wrap book">
+				<div class="book-cover" data-reveal aria-hidden="true">
+					<span class="bc-top">A NOVEL</span>
+					<span class="bc-title">Wyrd<br>Hollow</span>
+					<span class="bc-part">· PART 1 ·</span>
+					<span class="bc-seal">✦</span>
+					<span class="bc-by">JT</span>
+				</div>
+				<div>
+					<span class="kicker" data-reveal>The Book</span>
+					<h2 data-reveal>WyrdHollow: <span style="white-space:nowrap">Part 1,</span><br><span class="grad-text">the novel.</span></h2>
+					<div class="book-date" data-reveal>COMING JANUARY 2027</div>
+					<p class="lead" data-reveal>WyrdHollow began as a book. JT has been writing it since 2020, and the first part arrives in January 2027.</p>
+					<p data-reveal style="color:var(--muted)">A letter sealed in violet wax, a ruined cottage, a silver scar that has started to glow, and six Seals standing between the valley and the Hollow Crown. Read the whole story, then choose how it ends.</p>
+					<p class="book-note" data-reveal>Where to get it will be posted here closer to launch.</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="path" data-bg style="--bgimg:url(../assets/bg/path_duel.jpg)">
+			<div class="wrap path">
+				<div>
+					<span class="kicker" data-reveal>Light &amp; Shadow</span>
+					<h2 data-reveal>Your spells<br><span class="grad-text">decide who you are.</span></h2>
+					<p class="lead" data-reveal>There's no good-or-evil dialogue choice. Radiant magic protects, heals and calms. Hollow magic drains, binds and curses, and it's stronger and quicker to learn. The villagers, your creatures, even the glow of your wand notice which you use.</p>
+					<div class="switch" data-reveal><span class="knob"></span><button data-p="radiant">✦ RADIANT</button><button data-p="hollow">◆ HOLLOW</button></div>
+					<p id="path-blurb" class="swap" style="color:var(--accent3)"></p>
+					<div class="spell-chips" id="path-spells"></div>
+				</div>
+				<div class="orb" data-reveal></div>
+			</div>
+			<div class="wrap"><div class="endings" id="endings"></div></div>
+		</section>
+
+		<section class="hscroll" id="gallery">
+			<div class="sticky">
+				<div class="wrap" style="margin-bottom:34px"><span class="kicker">Gallery</span><h2>Step into <span class="grad-text">the Hollow.</span></h2></div>
+				<div class="rail" id="rail"></div>
+				<div class="progress-bar"><i id="rail-bar"></i></div>
+				<p class="swipe-hint" id="swipe-hint">Swipe to see all the screenshots →</p>
+			</div>
+		</section>
+
+		<section id="world" data-bg style="--bgimg:url(../assets/bg/world_portal.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>The World</span>
+				<h2 data-reveal>A valley that <span class="grad-text">opens in rings.</span></h2>
+				<p class="lead" data-reveal>Twenty-three places from Thistlewick Cottage to the black glass tower, each unlocked by what you learn, brew, befriend or earn. Gold names lean to the light, violet to the shadow.</p>
+				<a class="map-teaser" href="#/map" data-reveal>
+					<img src="assets/atlas/map_small.jpg" alt="The painted map of the Valley of WyrdHollow" loading="lazy" width="1300" height="975">
+					<span class="map-teaser-cta"><b>Open the map</b><small>Tap any place to see who and what you'll find there</small></span>
+				</a>
+				<div class="hero-ctas" style="margin-top:28px" data-reveal><a class="btn magnet" href="#/map">Explore the map</a><a class="btn ghost magnet" href="#/compendium">Creatures, peoples, brooms &amp; wands</a></div>
+			</div>
+		</section>
+
+		<section id="weather" data-bg style="--bgimg:url(../assets/bg/game_garden.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Weather &amp; Seasons</span>
+				<h2 data-reveal>A valley that <span class="grad-text">changes with the sky.</span></h2>
+				<p class="lead" data-reveal>Four seasons repaint every tree, path and garden, and each morning brings its own weather. Pick a season, then pick the sky.</p>
+				<div class="tabs" id="season-tabs" data-reveal></div>
+				<div class="sky" data-reveal>
+					<div class="sky-left">
+					<div class="sky-stage" id="sky-stage" data-kind="rain">
+						<div class="sky-imgs" id="sky-imgs"></div>
+						<div class="sky-tint"></div>
+						<canvas id="sky-canvas"></canvas>
+						<div class="sky-flash" id="sky-flash"></div>
+						<span class="sky-label" id="sky-label"></span>
+					</div>
+					<p class="sky-note">The village is the real game in each season. The weather on top is drawn live by this page; the odds are the game's own.</p>
+					</div>
+					<div class="sky-panel">
+						<span class="sky-kicker" id="sky-season"></span>
+						<p class="sky-blurb swap" id="sky-blurb"></p>
+						<div class="forecast" id="forecast"></div>
+						<p class="sky-kind swap" id="sky-kind"></p>
+						<button class="btn ghost" id="sky-everywhere" type="button" aria-pressed="false">✨ Let it fall across the whole site</button>
+					</div>
+				</div>
+				<div class="grid g3" id="sky-facts" style="margin-top:40px"></div>
+				<div class="sky-shots" id="sky-shots"></div>
+			</div>
+		</section>
+
+		<section id="characters" data-bg style="--bgimg:url(../assets/bg/characters_broom.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>The People</span>
+				<h2 data-reveal>Friends, rivals, <span class="grad-text">and something worse.</span></h2>
+				<p class="lead" data-reveal>You are Alder Fairweather. Befriend them, romance three of them, fight beside them, or against them. Tap anyone to meet them.</p>
+				<div class="cast" id="cast" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+		<section id="guilds" data-bg style="--bgimg:url(../assets/bg/guilds_duel.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Six Guilds</span>
+				<h2 data-reveal>Rise from Initiate <span class="grad-text">to Adept.</span></h2>
+				<p class="lead" data-reveal>Each guild guards one of the six Seals. Earn it with a hand-made trial, or take the guild's hidden Hollow road.</p>
+				<div class="tabs" id="guild-tabs" data-reveal></div>
+				<div class="guild-panel swap" id="guild-panel" data-reveal></div>
+			</div>
+		</section>
+
+		<section id="familiars" data-bg style="--bgimg:url(../assets/bg/familiars_fox.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Familiars</span>
+				<h2 data-reveal>Calm them, <span class="grad-text">or bind them.</span></h2>
+				<p class="lead" data-reveal>Kneel and keep still to calm a creature with Radiant patience, or bind it instantly with Hollow magic. Either way it joins you, helps at home and fights at your side.</p>
+				<div class="critters" id="critters" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+		<section id="achievements" data-bg style="--bgimg:url(../assets/bg/achievements_book.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Achievements</span>
+				<h2 data-reveal><span id="ach-count">33</span> to earn on <span class="grad-text">Steam.</span></h2>
+				<p class="lead" data-reveal>Hover or tap a badge to see what it asks of you.</p>
+				<div class="ach" id="ach" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+		<section id="news" data-bg style="--bgimg:url(../assets/bg/world_portal.jpg)">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Fresh from the workshop</span>
+				<h2 data-reveal>What's new <span class="grad-text">in the valley.</span></h2>
+				<div class="news" id="news-list" style="margin-top:40px"></div>
+			</div>
+		</section>
+
+
+		<!-- Email sign-up. Stays hidden until SITE.signup.url is set in js/content.js. -->
+		<section class="signup" id="updates" hidden>
+			<div class="wrap">
+				<div class="signup-card" data-reveal>
+					<span class="kicker">Owl post</span>
+					<h2>News from the valley, <span class="grad-text">by owl.</span></h2>
+					<p class="lead">Leave your email and JT will write when there's something worth an owl: game updates, new quests and places on the map, when Part 2 is coming, and the book's release.</p>
+					<form id="signup-form" novalidate>
+						<div class="signup-row">
+							<input type="email" id="signup-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email address" required>
+							<button class="btn" type="submit">Send me news</button>
+						</div>
+						<input type="text" name="website" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+						<div class="signup-picks" role="group" aria-label="What would you like to hear about?">
+							<label><input type="checkbox" name="interest" value="Game updates" checked><span>🎮 Game updates</span></label>
+							<label><input type="checkbox" name="interest" value="New quests and map" checked><span>🗺️ New quests and map</span></label>
+							<label><input type="checkbox" name="interest" value="Part 2" checked><span>✨ Part 2</span></label>
+							<label><input type="checkbox" name="interest" value="The book" checked><span>📚 The book</span></label>
+						</div>
+						<p class="signup-msg" id="signup-msg" role="status" aria-live="polite"></p>
+						<p class="signup-small">Only WyrdHollow news, never passed on to anyone else, and you can unsubscribe at any time. <a href="privacy.html">Privacy</a></p>
+					</form>
+				</div>
+			</div>
+		</section>
+
+		<section class="everywhere" id="everywhere">
+			<div class="wrap">
+				<span class="kicker" data-reveal>Play and follow</span>
+				<h2 data-reveal>Find WyrdHollow <span class="grad-text">everywhere.</span></h2>
+				<div class="ev-grid" data-reveal>
+					<a class="ev-card" href="#/play"><span class="ev-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span><b>Play in your browser</b><small>Free, right here</small></span><i class="ev-tag live">Live</i></a>
+					<a class="ev-card" href="https://jtgill00.itch.io/wyrdhollow" target="_blank" rel="noopener"><span class="ev-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16l2 4v2a2.5 2.5 0 0 1-4.3 1.7A2.5 2.5 0 0 1 14 11.7a2.5 2.5 0 0 1-4 0A2.5 2.5 0 0 1 6.3 11.7 2.5 2.5 0 0 1 2 10V8zm0 9.5c.6.3 1.3.5 2 .5V19h12v-5c.7 0 1.4-.2 2-.5V21H4z"/></svg></span><span><b>itch.io</b><small>Play free on itch.io</small></span><i class="ev-tag live">Live</i></a>
+					<div class="ev-card soon"><img class="ev-app" src="assets/app-icon.png" alt="WyrdHollow app icon" width="56" height="56"><span><b>App Store</b><small>iPhone and iPad</small></span><i class="ev-tag">Coming soon</i></div>
+					<a class="ev-card" data-steam href="#"><span class="ev-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" opacity=".25"/><circle cx="15.5" cy="9.5" r="3.2"/><circle cx="8.5" cy="15.5" r="2.4"/></svg></span><span><b>Steam</b><small>On its way</small></span><i class="ev-tag">Coming soon</i></a>
+				</div>
+				<div class="ev-social" data-reveal>
+					<a href="https://www.tiktok.com/@wyrdhollow" target="_blank" rel="noopener" aria-label="WyrdHollow on TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 3h-3v12.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.7 5.7 0 1 0 4.800 5.6V9.3a7 7 0 0 0 4 1.3v-3a4 4 0 0 1-4-4.6z"/></svg><span>TikTok</span></a>
+					<a href="https://www.instagram.com/wyrdhollowmagic/" target="_blank" rel="noopener" aria-label="WyrdHollow on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+					<a href="https://www.facebook.com/wyrdhollow/" target="_blank" rel="noopener" aria-label="WyrdHollow on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.3v2.4H7.5V14h2.7v8z"/></svg><span>Facebook</span></a>
+				</div>
+			</div>
+		</section>
+
+		<section class="questions" id="questions">
+			<div class="wrap" style="max-width:860px">
+				<span class="kicker" data-reveal>Questions</span>
+				<h2 data-reveal>Good to <span class="grad-text">know.</span></h2>
+				<div data-reveal>
+					<details class="faq"><summary>Is WyrdHollow free to play?</summary><div>Yes. WyrdHollow: Part 1 is free to play in your web browser at wyrdhollow.com, with nothing to download. You can also play it free on itch.io and Game Jolt.</div></details>
+					<details class="faq"><summary>What kind of game is WyrdHollow?</summary><div>A cosy pixel-art wizarding life sim with real-time magic. You restore your great-aunt&#x27;s ruined cottage, grow herbs, brew potions, fish, make friends, join six guilds, duel with spells and, in the end, choose Light or Shadow.</div></details>
+					<details class="faq"><summary>Is WyrdHollow like Stardew Valley?</summary><div>It shares the cosy routine of a farming life sim: a garden, fishing, seasons and weather, festivals, friendships and marriage. On top of that it has fourteen skills to level, guild ranks, familiars you can calm or bind, and fast real-time spell duels.</div></details>
+					<details class="faq"><summary>Does WyrdHollow work on phones and tablets?</summary><div>Yes. Open the Play page on your phone and turn it sideways. Your left thumb walks, and you tap anywhere on the open screen to cast. On an iPhone, Add to Home Screen gives you full screen.</div></details>
+					<details class="faq"><summary>Is WyrdHollow coming to Steam?</summary><div>Yes, WyrdHollow: Part 1 is on its way to Steam for PC and Steam Deck, and an App Store version for iPhone and iPad is coming too. Until then the whole game is free in your browser.</div></details>
+					<details class="faq"><summary>How do saves work in the browser version?</summary><div>The game saves in your browser as you play, in any of three slots. Closing the tab is fine. Clearing your browsing data or switching browsers starts you fresh.</div></details>
+					<details class="faq"><summary>Is WyrdHollow multiplayer?</summary><div>No, it&#x27;s a single-player game. It has four endings.</div></details>
+					<details class="faq"><summary>Who makes WyrdHollow?</summary><div>WyrdHollow is an original world created by JT, an independent creator. All of its characters, places and magic are original.</div></details>
+				</div>
+			</div>
+		</section>
+
+		<section class="cta-band" data-bg style="--bgimg:url(../assets/bg/cta_cottage.jpg)">
+			<div class="wrap" style="position:relative">
+				<span class="kicker" data-reveal>Coming to Steam</span>
+				<h2 class="grad-text" data-reveal>The valley is waiting.</h2>
+				<p class="lead" style="margin:0 auto 34px" data-reveal>Get news by owl to hear the moment WyrdHollow: Part 1 opens its gates.</p>
+				<div class="hero-ctas" data-reveal><a class="btn magnet" data-owl href="#" hidden>Get news</a><a class="btn ghost magnet" href="#/play">Play it now</a><a class="btn ghost magnet" href="#/guide">Read the guide</a></div>
+			</div>
+		</section>
+	</div>
+
+	<!-- ============================ COMPENDIUM ============================ -->
+	<div class="view bg-top" id="view-compendium" data-bg style="--bgimg:url(../assets/bg/familiars_fox.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">A Field Compendium</span>
+			<h1 class="grad-text">What things are.</h1>
+			<p class="lead" style="margin:0 auto">The creatures, the peoples and their schools, brooms, wands, the six Seals and the black glass tower. Painted plates by JT; tap any picture to see the whole page, and its pencil sketch.</p>
+		</div>
+		<div class="wrap">
+			<div class="tabs comp-tabs" id="comp-tabs"></div>
+			<div id="comp-body"></div>
+		</div>
+	</div>
+
+	<!-- ============================ GUIDE ============================ -->
+	<div class="view bg-top" id="view-guide" data-bg style="--bgimg:url(../assets/bg/guide_runes.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">The Field Guide</span>
+			<h1 class="grad-text">Stuck? Start here.</h1>
+			<p class="lead" style="margin:0 auto">Everything in WyrdHollow, from your first Glowcap to the crown chamber. Search for anything: a fish, a place, a person, a quest step.</p>
+		</div>
+		<div class="wrap guide">
+			<aside class="toc" id="toc"></aside>
+			<div>
+				<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Try “ferry”, “Glowgill”, “Mirrorwood”, “finisher”…" autocomplete="off"></div>
+				<div class="results" id="results"></div>
+				<div id="guide-body"></div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ============================ STORY ============================ -->
+	<div class="view bg-top" id="view-story" data-bg style="--bgimg:url(../assets/bg/story_shadow.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">The Story</span>
+			<h1 class="grad-text">Past &amp; Present</h1>
+			<p class="lead" style="margin:0 auto">Twenty-five years ago the Weave shattered. This is everything that led to it, and everything that follows. Spoilers are hidden until you tap them.</p>
+		</div>
+		<div class="wrap">
+			<div class="spoiler-bar"><div class="switch" id="spoil-switch"><span class="knob"></span><button data-s="off">HIDE SPOILERS</button><button data-s="on">SHOW EVERYTHING</button></div></div>
+			<div class="timeline" id="timeline"><div class="fill" id="tfill"></div></div>
+		</div>
+	</div>
+
+	<!-- ============================ PLAY ============================ -->
+	<div class="view bg-top" id="view-play" data-bg style="--bgimg:url(../assets/bg/cta_cottage.jpg)">
+		<div class="page-hero wrap">
+			<span class="kicker">Play in your browser</span>
+			<h1 class="grad-text">The valley is open.</h1>
+			<p class="lead" style="margin:0 auto">The whole of WyrdHollow: Part 1, free to play right here while it makes its way to Steam.</p>
+		</div>
+		<div class="wrap">
+			<div class="player" id="player">
+				<button class="player-start" id="player-start" type="button">
+					<span class="player-shot" style="background-image:url(assets/shots/02_cottage.jpg)"></span>
+					<span class="player-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+					<b>Start the game</b>
+					<small>About a 45 MB download the first time · works on phones too</small>
+				</button>
+			</div>
+			<div class="player-bar">
+				<button class="btn ghost" id="player-full" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fullscreen</button>
+				<a class="btn ghost" href="#/guide" data-to="g-controls">Controls</a>
+			</div>
+			<div class="grid g3 player-notes">
+				<div class="card"><div class="ico">💾</div><h3>Your saves</h3><p>Your game saves in this browser as you play, in any of three slots. Clearing your browsing data or switching browsers starts you fresh.</p></div>
+				<div class="card"><div class="ico">🎮</div><h3>Controls</h3><p><b>Computer:</b> WASD to move, mouse to aim, E to talk and use, Esc to pause. Controllers work too.<br><b>Phone or tablet:</b> turn it sideways. Left thumb walks; tap anywhere on the open screen to cast at that spot, and hold to keep casting. Tap to read on.</p></div>
+				<div class="card"><div class="ico">⏸️</div><h3>Taking a break</h3><p>Press Esc to pause before you wander off to another page. Closing the tab is fine: your progress is saved.</p></div>
+			</div>
+		</div>
+	</div>
+	</main>
+
+	<footer>
+		<div class="wrap">
+			<div class="cols">
+				<div><a class="brand" href="#/"><img src="assets/icon.png" alt="">WyrdHollow: Part 1</a><p style="max-width:360px">A pixel-art wizarding life sim. Created by JT.</p></div>
+				<div><b style="color:var(--ink)">Explore</b><br><a href="#/#game">The Game</a><br><a href="/map/">The Map</a><br><a href="/compendium/">Compendium</a><br><a href="#/#weather">Seasons</a><br><a href="/guide/">Guide</a><br><a href="/story/">Story</a><br><a href="#/#achievements">Achievements</a><br><a href="#/#questions">Questions</a><br><a href="press.html">Press kit</a></div>
+				<div><b style="color:var(--ink)">Play</b><br><a href="#/play">In your browser</a><br><a href="https://jtgill00.itch.io/wyrdhollow" target="_blank" rel="noopener">itch.io</a><br><span>App Store (coming soon)</span><br><a data-steam href="#">Steam</a></div>
+				<div><b style="color:var(--ink)">Follow</b><br><a href="https://www.tiktok.com/@wyrdhollow" target="_blank" rel="noopener">TikTok</a><br><a href="https://www.instagram.com/wyrdhollowmagic/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/wyrdhollow/" target="_blank" rel="noopener">Facebook</a><br><a href="press.html">Press kit</a><br><a href="privacy.html">Privacy</a><br><a href="#" data-cookie-settings hidden>Cookie settings</a></div>
+			</div>
+			<p class="legal">© <span id="year"></span> JT. WyrdHollow and all its characters are original works. Steam and the Steam logo are trademarks of Valve Corporation. App Store, iPhone and iPad are trademarks of Apple Inc. Made with the Godot Engine.</p>
+		</div>
+	</footer>
+
+	<div id="lightbox"><div><img alt=""><p></p><button type="button" class="btn ghost" id="lb-alt" hidden>See the pencil sketch</button></div></div>
+	<div id="person-modal"><div class="box"></div></div>
+
+	<!-- Email sign-up pop-up. Like the "Owl post" section, it only works once SITE.signup.url is set in js/content.js. -->
+	<div id="owl-pop" role="dialog" aria-modal="true" aria-labelledby="owl-pop-title">
+		<div class="box">
+			<button type="button" class="owl-close" data-owl-close aria-label="Close">✕</button>
+			<div class="owl-seal" aria-hidden="true">🦉</div>
+			<span class="kicker">Owl post</span>
+			<h2 id="owl-pop-title">An owl for <span class="grad-text">your window?</span></h2>
+			<p class="owl-lead">Leave your email and JT will write when there's real news: game updates, new quests and places on the map, when Part 2 is coming, and the book's release.</p>
+			<form novalidate>
+				<div class="signup-row">
+					<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email address" required>
+					<button class="btn" type="submit">Send me news</button>
+				</div>
+				<input type="text" name="website" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+				<div class="signup-picks" role="group" aria-label="What would you like to hear about?">
+					<label><input type="checkbox" name="interest" value="Game updates" checked><span>🎮 Game updates</span></label>
+					<label><input type="checkbox" name="interest" value="New quests and map" checked><span>🗺️ New quests and map</span></label>
+					<label><input type="checkbox" name="interest" value="Part 2" checked><span>✨ Part 2</span></label>
+					<label><input type="checkbox" name="interest" value="The book" checked><span>📚 The book</span></label>
+				</div>
+				<p class="signup-msg" role="status" aria-live="polite"></p>
+				<p class="signup-small">Only WyrdHollow news, never passed on, unsubscribe any time. <a href="privacy.html">Privacy</a></p>
+			</form>
+			<button type="button" class="owl-no" data-owl-close>No thanks</button>
+		</div>
+	</div>
+
+	<script src="js/tracking.js?v=19"></script>
+	<script src="js/data.js?v=14"></script>
+	<script src="js/content.js?v=18"></script>
+	<script src="js/world.js?v=1"></script>
+	<script src="js/app.js?v=25"></script>
+</body>
+</html>
