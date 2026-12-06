@@ -21,4 +21,5 @@
 - WyrdHollow is cosy like a farming life sim (garden, fishing, seasons and weather, festivals, friendships, marriage) with skill levels, guild ranks, familiars and fast real-time spell duels.
 - On a phone, turn it sideways: left thumb walks, tap the screen to cast. On an iPhone, Add to Home Screen gives full screen.
 - The game saves in the browser as you play, in three slots.
+- Community: the official WyrdHollow Discord, https://discord.gg/DADavNQzr7
 - Contact: wyrdhollowmagic@gmail.com
