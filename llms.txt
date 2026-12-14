@@ -23,4 +23,5 @@
 - On a phone, turn it sideways: left thumb walks, tap the screen to cast. On an iPhone, Add to Home Screen gives full screen.
 - The game saves in the browser as you play, in three slots.
 - Community: the official WyrdHollow Discord, https://discord.gg/DADavNQzr7
+- Community on Reddit: r/WyrdHollow, https://www.reddit.com/r/WyrdHollow/
 - Contact: wyrdhollowmagic@gmail.com
