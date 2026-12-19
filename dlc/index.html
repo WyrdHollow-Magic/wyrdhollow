@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>When the Stone Sings · WyrdHollow expansion · Spring 2027 waitlist</title>
+	<meta name="description" content="When the Stone Sings is the first expansion for WyrdHollow: sail, fly and trade your way across a wider world beyond the valley. Coming Spring 2027. Join the waitlist.">
+	<meta name="theme-color" content="#07060d">
+	<!-- Live but unannounced until 1 January 2027: kept out of search results. Remove this line when the DLC push starts. -->
+	<meta name="robots" content="noindex">
+	<link rel="canonical" href="https://www.wyrdhollow.com/dlc/">
+	<meta property="og:title" content="When the Stone Sings · WyrdHollow expansion · Spring 2027">
+	<meta property="og:description" content="Sail, fly and trade your way across a wider world beyond the valley. Join the waitlist for the first WyrdHollow expansion.">
+	<meta property="og:image" content="https://www.wyrdhollow.com/assets/dlc/hero.jpg">
+	<meta property="og:url" content="https://www.wyrdhollow.com/dlc/">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../assets/favicon.png">
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		*{box-sizing:border-box}
+		html{scroll-behavior:smooth}
+		body{margin:0;background:#0b0815;color:#e9e2f7;font:17px/1.65 'Space Grotesk',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+		a{color:#ffcf5a}
+		img{display:block;width:100%;height:auto;image-rendering:pixelated}
+		p{margin:0 0 14px}
+		h1{font:700 clamp(36px,6vw,68px)/1.04 'Cinzel',serif;color:#ffe8a8;margin:0 0 16px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+		h2{font:700 clamp(24px,3.2vw,36px)/1.15 'Cinzel',serif;color:#ffe8a8;margin:0 0 12px}
+		h3{font:700 17px/1.3 'Cinzel',serif;color:#ffe8a8;margin:0 0 4px}
+		.kicker{font:600 13px/1.3 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9fd8c8;margin:0 0 12px}
+		.lead{font-size:20px;line-height:1.5;color:#f3edff}
+		.note{font-size:14px;color:#b9afd2}
+		.tag{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(159,216,200,.6);color:#c9f1e5;font-weight:600;font-size:14px;background:rgba(10,20,30,.45)}
+		.btn{display:inline-block;padding:14px 22px;border-radius:999px;border:1px solid #ffcf5a;background:#ffcf5a;color:#1a1206;text-decoration:none;font:700 16px 'Space Grotesk',sans-serif;cursor:pointer}
+		.btn:hover,.btn:focus-visible{background:#ffe08a;outline:none;box-shadow:0 0 0 4px rgba(255,207,90,.25)}
+		.btn.ghost{background:rgba(10,8,20,.45);color:#f3edff;border-color:#6a5c98}
+		.btn.ghost:hover,.btn.ghost:focus-visible{border-color:#ffcf5a}
+		.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+		/* The moving world behind the page: a sky that changes colour on the way down, and the air canvas (clouds and the dragon). */
+		#sky{position:fixed;inset:0;z-index:0;background:linear-gradient(#2f6388,#12213a)}
+		#air{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+		main{position:relative;z-index:2}
+		.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:0 auto;padding:22px 24px 0;font-size:15px}
+		.top a{text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+		/* A chapter: the words sit on one side, the other side is open sky for the dragon. */
+		.ch{max-width:1180px;margin:0 auto;padding:12vh 24px;min-height:92vh;display:flex;align-items:center}
+		.ch .panel{width:60%}
+		.ch[data-lane="left"] .panel{margin-left:auto}
+		.ch.open{min-height:calc(100vh - 50px);padding-top:4vh}
+		.ch.open .panel{width:54%}
+		.slab{padding:26px;border-radius:22px;background:rgba(13,10,24,.78);border:1px solid rgba(120,104,170,.45);box-shadow:0 30px 70px rgba(0,0,0,.45);backdrop-filter:blur(3px);transition:border-color .6s,box-shadow .6s}
+		.ch.lit .slab{border-color:rgba(255,190,90,.75);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 44px rgba(255,150,60,.22)}
+		.frame{border-radius:14px;overflow:hidden;border:1px solid #3a3260;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+		.frame img{cursor:zoom-in;transition:transform .5s}
+		.frame:hover img,.frame:focus-within img{transform:scale(1.04)}
+		.pics{display:grid;grid-template-columns:1.9fr 1fr;gap:12px;margin-bottom:18px;align-items:end}
+		.pics.one{grid-template-columns:1fr}
+		.pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+		.pts li{padding:12px 14px;border-radius:14px;background:rgba(40,32,70,.5);border:1px solid rgba(120,104,170,.35)}
+		.pts p{margin:0;color:#d6cdea;font-size:16px;line-height:1.5}
+		.quote{border-left:3px solid #ffcf5a;padding:4px 0 4px 18px;color:#f3edff;font-size:21px;line-height:1.5;font-style:italic;margin-bottom:18px}
+		.hint{margin-top:34px;font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe8a8;display:flex;align-items:center;gap:10px}
+		.hint i{display:inline-block;width:2px;height:26px;background:#ffcf5a;animation:drop 1.4s infinite}
+		@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+		.stillonly{display:none}
+
+		/* Things rise into place as they come into view. Without the script, or with motion switched off, everything is simply there. */
+		.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+		.js .rv.in{opacity:1;transform:none}
+		.js .rv .pics .frame{clip-path:inset(0 0 100% 0);transition:clip-path .9s .15s}
+		.js .rv.in .pics .frame{clip-path:inset(0)}
+		.js .rv.in .pics .frame + .frame{transition-delay:.4s}
+
+		/* The fire scene: the page holds still while the Ashmother burns a slab of ash away. */
+		#burn{height:330vh;position:relative}
+		.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+		.under{position:absolute;right:max(24px,calc(50vw - 566px));top:50%;transform:translateY(-50%);width:min(60vw,700px)}
+		.under .pics{grid-template-columns:1fr 1fr}
+		#ash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
+		.burnsay{position:absolute;left:0;right:0;bottom:5vh;text-align:center;font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe8a8;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 8px #000}
+
+		/* Every picture together. */
+		.wide{max-width:1180px;margin:0 auto;padding:10vh 24px}
+		.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding:0;margin:18px 0 0;list-style:none}
+		.shots figure{margin:0}
+		.shots figcaption{font-size:14px;color:#c9c0e0;margin-top:8px}
+		.js .shots li{opacity:0;transform:translateY(24px) scale(.96);transition:opacity .5s,transform .5s}
+		.js .shots.in li{opacity:1;transform:none}
+
+		/* The waitlist, where she lands. */
+		.end{flex-direction:column;justify-content:center;min-height:100vh}
+		#perch{width:100%;height:min(34vh,300px)}
+		.card{width:100%;max-width:760px;margin:0 auto;text-align:center;padding:44px 32px;border-radius:26px;background:rgba(16,12,28,.86);border:1px solid rgba(255,207,90,.5);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px rgba(255,150,60,.12)}
+		.row{display:flex;gap:12px;max-width:540px;margin:24px auto 0}
+		.row input{flex:1;min-width:0;padding:15px 20px;border-radius:999px;border:1px solid #4a3d73;background:rgba(7,6,13,.7);color:#efe8ff;font:inherit}
+		.row input:focus{outline:none;border-color:#ffcf5a;box-shadow:0 0 0 4px rgba(255,207,90,.2)}
+		.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+		.msg{min-height:1.5em;margin:16px 0 0;font-weight:700;color:#9fe8c8}
+		.msg.bad{color:#ff8f8f}
+		.done .row{display:none}
+		.after{max-width:760px;margin:0 auto;padding:0 24px 40px;text-align:center}
+		.after .btns{justify-content:center}
+		footer{max-width:1180px;margin:0 auto;padding:20px 24px 110px;border-top:1px solid #2c2444;font-size:14px;color:#a99fc2;display:flex;flex-wrap:wrap;gap:8px 20px}
+
+		/* Extras: chapter dots down the side, and a button that makes her breathe fire. */
+		#rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+		#rail button{display:block;width:12px;height:12px;padding:0;border-radius:50%;border:2px solid #ffe8a8;background:transparent;cursor:pointer;position:relative}
+		#rail button.on{background:#ffcf5a;box-shadow:0 0 12px #ff9a3c}
+		#rail button span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(13,10,24,.9);color:#ffe8a8;font:600 12px 'Space Grotesk',sans-serif;opacity:0;pointer-events:none;transition:opacity .2s}
+		#rail button:hover span,#rail button:focus-visible span{opacity:1}
+		#firebtn{position:fixed;left:16px;bottom:16px;z-index:5;padding:11px 16px;border-radius:999px;border:1px solid #ff9a3c;background:rgba(40,14,6,.85);color:#ffd9a0;font:700 14px 'Space Grotesk',sans-serif;cursor:pointer}
+		#firebtn:hover,#firebtn:focus-visible{background:#5a1f08;outline:none;box-shadow:0 0 0 4px rgba(255,154,60,.25)}
+		#firebtn kbd{font:inherit;padding:1px 6px;border-radius:5px;border:1px solid #ff9a3c;margin-left:6px}
+
+		/* The large view of a picture. */
+		#big{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:16px;background:rgba(5,4,10,.94)}
+		#big.on{display:flex}
+		#big img{max-width:min(96vw,1280px);max-height:80vh;width:auto;height:auto;border-radius:12px;border:1px solid #3a3260;cursor:zoom-out}
+		#big p{margin:0;color:#f3edff;font-size:17px;text-align:center;max-width:90vw}
+		#big button{font:inherit;font-weight:700;color:#1a1206;background:#ffcf5a;border:0;border-radius:999px;cursor:pointer}
+		#big .x{position:absolute;top:14px;right:14px;padding:10px 18px}
+		#big .nav{display:flex;gap:12px}
+		#big .nav button{padding:10px 20px}
+
+		@media (max-width:820px){
+			.ch{padding:38vh 16px 8vh;min-height:0;align-items:flex-start}
+			.ch .panel,.ch.open .panel{width:100%}
+			.ch.open{padding-top:34vh;min-height:100vh}
+			.slab{padding:18px}
+			.pics{grid-template-columns:1fr}
+			.pics .frame + .frame{display:none}
+			.under{left:16px;right:16px;width:auto;top:auto;bottom:9vh;transform:none}
+			.under .pics{grid-template-columns:1fr}
+			.under p.more{display:none}
+			#rail{display:none}
+			#firebtn kbd{display:none}
+			.row{flex-direction:column}
+			.card{padding:34px 20px}
+			.wide{padding:8vh 16px}
+		}
+		/* Motion switched off: no flight and no fire, just the page, with the dragon as a still picture. */
+		.still #air,.still #ash,.still #firebtn,.still .hint,.still .burnsay{display:none}
+		.still #burn{height:auto}
+		.still .stage{position:static;height:auto;overflow:visible;max-width:1180px;margin:0 auto;padding:10vh 24px}
+		.still .under{position:static;transform:none;width:auto}
+		.still .stillonly{display:block;margin-top:22px}
+		@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+	</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="air" aria-hidden="true"></canvas>
+<ul id="rail" aria-label="Jump to a part of the page"></ul>
+<button id="firebtn" type="button">Breathe fire<kbd>F</kbd></button>
+<main>
+	<div class="top"><a href="../">← WyrdHollow</a><a href="../#/play">Play Part 1 free</a></div>
+
+	<section class="ch open" id="top" data-name="Start" data-lane="right" data-sky="#3a78a6,#16304f" data-clouds="1">
+		<div class="panel">
+			<p class="kicker">The first WyrdHollow expansion</p>
+			<h1>When the Stone Sings</h1>
+			<p class="lead">The valley was hidden for twenty years. Now the stone under the well has begun to sing, and the whole wide world can hear it.</p>
+			<p><span class="tag">Coming Spring 2027 · on Steam</span></p>
+			<div class="btns"><a class="btn" href="#waitlist">Join the waitlist</a><a class="btn ghost" href="#look">See every picture</a></div>
+			<p class="hint"><i></i>Scroll down to fly with her</p>
+			<div class="frame stillonly"><img data-zoom src="../assets/dlc/hero.jpg" width="1280" height="720" alt="Alder riding the Ashmother, a great green dragon breathing fire as she flies over dark basalt columns and the sea"></div>
+		</div>
+	</section>
+
+	<section class="ch" data-name="The story" data-lane="left" data-sky="#31678f,#132842" data-clouds="1">
+		<div class="panel rv"><div class="slab">
+			<h2>A world beyond the valley</h2>
+			<p class="quote">“Has it begun to sing yet? When it does, don't answer it alone.”</p>
+			<p class="lead">A season after Hollow Keep, Alder answers the stone alone, and the note carries far past the valley's edge. To keep his home from being pulled apart, he has to sail, fly and walk into places he never knew were there, and win the trust of the peoples who live in them.</p>
+			<p>About 15 to 20 hours of new story, set in spring, with its own places, people and creatures.</p>
+		</div></div>
+	</section>
+
+	<section class="ch" data-name="Port Saltmere" data-lane="right" data-sky="#3f7fa0,#1a3a52" data-clouds=".8">
+		<div class="panel rv"><div class="slab">
+			<div class="pics">
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/saltmere.jpg" width="1280" height="720" alt="Port Saltmere's quay with houses, boats and townsfolk"></div>
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/shop.jpg" width="1280" height="720" alt="A shop in the expansion with shelves of goods and its keeper"></div>
+			</div>
+			<p class="kicker">First stop</p>
+			<h2>Port Saltmere</h2>
+			<p>Where the road ends and the sea begins. Every door opens, and a host lends you a home.</p>
+			<ul class="pts">
+				<li><h3>Shops worth visiting</h3><p>Shopfronts and market stalls with their own keepers, errands that earn you discounts, and a new coin that matters.</p></li>
+				<li><h3>A world that reacts to you</h3><p>Lean far into shadow and people step back and hurry past. Lean far into light and they cross the street to greet you.</p></li>
+			</ul>
+		</div></div>
+	</section>
+
+	<section class="ch" data-name="Open water" data-lane="left" data-sky="#2b6f9c,#0f2f4f" data-clouds=".6">
+		<div class="panel rv"><div class="slab">
+			<div class="pics">
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/whales.jpg" width="1280" height="720" alt="Great whales side by side in blue water, with small towns and rope bridges on their backs"></div>
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/sea.jpg" width="1280" height="720" alt="Alder sailing a small boat across open water"></div>
+			</div>
+			<p class="kicker">Out to sea</p>
+			<h2>Sail it yourself</h2>
+			<p>Take a boat across open water. You steer; the wind and the waves push back. Far out are the Undine waters, where towns ride on the backs of whales.</p>
+		</div></div>
+	</section>
+
+	<section class="ch" data-name="Updraft Isles" data-lane="right" data-sky="#5aa6d8,#2a6aa0" data-clouds="1">
+		<div class="panel rv"><div class="slab">
+			<div class="pics">
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/broom.jpg" width="1280" height="720" alt="Close view of Alder on a broom passing through a golden ring above the floating isles"></div>
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/isles.jpg" width="1280" height="720" alt="Alder flying a broom between floating islands"></div>
+			</div>
+			<p class="kicker">Into the sky</p>
+			<h2>The Updraft Isles</h2>
+			<p>Islands that ride the wind. Cross between them by broom, through the wind rings, with nothing under you but cloud.</p>
+		</div></div>
+	</section>
+
+	<section class="ch" data-name="The Quiet Acre" data-lane="left" data-sky="#4f8f7a,#1c3d3a" data-clouds=".5">
+		<div class="panel rv"><div class="slab">
+			<div class="pics">
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/acre.jpg" width="1280" height="720" alt="The whole of the Quiet Acre seen from above: house, garden, greenhouses, duelling ring and pools"></div>
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/weapons.jpg" width="1280" height="720" alt="Three views of Alder: holding a wand, swinging a sword and drawing a bow"></div>
+			</div>
+			<p class="kicker">A home of your own</p>
+			<h2>The Quiet Acre</h2>
+			<p>A house, a garden, greenhouses, a duelling ring and pools, all yours.</p>
+			<ul class="pts">
+				<li><h3>Creatures that need you</h3><p>Brush them, feed them and spend time with them. Look after your creatures and they thrive; neglect them and they may wander off.</p></li>
+				<li><h3>Wand, sword or bow</h3><p>Choose what Alder carries, and practise with it at home.</p></li>
+			</ul>
+		</div></div>
+	</section>
+
+	<section class="ch" data-name="Parhelion" data-lane="right" data-sky="#c9a25a,#5a4630" data-clouds=".4">
+		<div class="panel rv"><div class="slab">
+			<div class="pics">
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/parhelion.jpg" width="1280" height="720" alt="A sunlit city plaza with a brass fountain, townhouses, cars and people"></div>
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/cardtable.jpg" width="960" height="540" alt="A green card table with three cards face up and three face down"></div>
+			</div>
+			<p class="kicker">The city of light</p>
+			<h2>Parhelion</h2>
+			<p>White stone, brass and sun, with streets full of people getting on with their day.</p>
+			<ul class="pts">
+				<li><h3>Duels and cards for coin</h3><p>Wager on a duel with strangers you meet, or sit down to a three-card game made for this world. Win and they pay; lose and you do.</p></li>
+			</ul>
+		</div></div>
+	</section>
+
+	<section id="burn" data-name="The Ashmother" data-sky="#3a2622,#120a0c" data-clouds="0">
+		<div class="stage">
+			<div class="under" id="under"><div class="slab">
+				<div class="pics">
+					<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/hero.jpg" width="1280" height="720" alt="Alder riding the Ashmother, a great green dragon breathing fire as she flies over dark basalt columns and the sea"></div>
+					<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/ashmother.jpg" width="1280" height="720" alt="A huge green dragon with raised wings on dark rock beside pools of lava, Alder small beside her"></div>
+				</div>
+				<p class="kicker">Sootfall Isle</p>
+				<h2>Ride the Ashmother</h2>
+				<p>Her roost is among lava and basalt columns. Climb onto her back, take off and fly her yourself, fire and all.</p>
+				<p class="more note">She is the dragon who has flown down this page with you.</p>
+			</div></div>
+			<canvas id="ash" aria-hidden="true"></canvas>
+			<p class="burnsay" id="burnsay">Keep scrolling</p>
+		</div>
+	</section>
+
+	<section class="wide" id="look" data-name="Every picture" data-sky="#2a2148,#0e0a1c" data-clouds=".3">
+		<h2>How it looks so far</h2>
+		<p class="lead">A richer, deeper look than Part 1: fully furnished rooms, livelier characters and creatures, and an outdoors where birds squabble, trees move in the wind and people get on with their day.</p>
+		<ul class="shots" id="shots">
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/saltmere.jpg" width="1280" height="720" alt="Port Saltmere's quay with houses, boats and townsfolk"></div><figcaption>Port Saltmere, where the road ends and the sea begins.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/acre.jpg" width="1280" height="720" alt="The whole of the Quiet Acre seen from above"></div><figcaption>The Quiet Acre, all of it: a home of your own.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/isles.jpg" width="1280" height="720" alt="Alder flying a broom between floating islands"></div><figcaption>By broom between the Updraft Isles.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/sea.jpg" width="1280" height="720" alt="Alder sailing a small boat across open water"></div><figcaption>Out on the water, under your own sail.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/shop.jpg" width="1280" height="720" alt="A shop with shelves of goods and its keeper"></div><figcaption>A shop and its keeper.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/whales.jpg" width="1280" height="720" alt="Great whales with small towns and rope bridges on their backs"></div><figcaption>The Undine waters, where towns ride on the backs of whales.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/ashmother.jpg" width="1280" height="720" alt="A huge green dragon with raised wings beside pools of lava"></div><figcaption>The Ashmother on her roost.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/parhelion.jpg" width="1280" height="720" alt="A sunlit city plaza with a brass fountain"></div><figcaption>Parhelion, the city of light.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/broom.jpg" width="1280" height="720" alt="Alder on a broom passing through a golden ring"></div><figcaption>Through the wind rings by broom.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/cardtable.jpg" width="960" height="540" alt="A green card table with three cards face up and three face down"></div><figcaption>Three cards each, and coin on the table.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/weapons.jpg" width="1280" height="720" alt="Alder with a wand, a sword and a bow"></div><figcaption>Wand, sword or bow: choose what Alder carries.</figcaption></figure></li>
+			<li><figure><div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/battle.jpg" width="1280" height="720" alt="Alder casting a spell at shadowy hounds beside a lit cottage at night"></div><figcaption>A night battle in Port Saltmere.</figcaption></figure></li>
+		</ul>
+		<p class="note" style="margin-top:14px">In development. These are early pictures from the real game, and everything may still change. Click any picture to see it large.</p>
+	</section>
+
+	<section class="ch end" id="waitlist" data-name="Join the waitlist" data-lane="perch" data-sky="#241a44,#07060d" data-clouds=".2">
+		<div id="perch" aria-hidden="true"></div>
+		<div class="card rv" id="wlbox">
+			<h2>Join the waitlist</h2>
+			<p class="lead">One email when When the Stone Sings is ready to wishlist, and one when it comes out.</p>
+			<form id="wl" novalidate>
+				<div class="row">
+					<input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email address" required>
+					<button class="btn" type="submit">Put me on the list</button>
+				</div>
+				<input type="text" name="website" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+				<p class="msg" id="wl-msg" role="status" aria-live="polite"></p>
+				<p class="note">Only WyrdHollow news, never passed on to anyone else, and you can unsubscribe at any time. <a href="../privacy.html">Privacy</a></p>
+			</form>
+		</div>
+	</section>
+
+	<div class="after">
+		<h2>New to WyrdHollow?</h2>
+		<p>WyrdHollow: Part 1 is a cosy pixel-art wizarding life sim, free to play in your browser. The expansion carries on from its story, so now is a good time to start.</p>
+		<div class="btns"><a class="btn ghost" href="../#/play">Play Part 1 free</a><a class="btn ghost" href="../#/story">Read the story so far</a></div>
+	</div>
+	<footer><span>© WyrdHollow</span><a href="../">Home</a><a href="../press.html">Press kit</a><a href="../privacy.html">Privacy</a><a href="mailto:jt@wyrdhollow.com">jt@wyrdhollow.com</a></footer>
+</main>
+<script src="../js/tracking.js?v=19" data-page="dlc" defer></script>
+<script>
+(function () {
+	// The waitlist uses the site's own email form at the email service (the same one as the home page).
+	// The page name sent with it is what marks someone as a waitlist sign-up, so they can be counted.
+	var URL1 = "https://api.hsforms.com/submissions/v3/integration/submit/343954210/03b9db17-fc49-4f98-ad7d-e871d762d054";
+	var URL2 = "https://forms.hubspot.com/uploads/form/v2/343954210/03b9db17-fc49-4f98-ad7d-e871d762d054";
+	var PAGE = "DLC waitlist: When the Stone Sings";
+	var form = document.getElementById("wl"), box = document.getElementById("waitlist"), msg = document.getElementById("wl-msg");
+	function say(t, bad) { msg.textContent = t; msg.classList.toggle("bad", Boolean(bad)); }
+	function done() {
+		box.classList.add("done"); say("You're on the waitlist. We'll write when there is something to see ✦");
+		try { localStorage.setItem("wh-dlc-waitlist", "joined"); } catch (e) {}
+		try { if (window.WHTrack) { WHTrack.event("dlc_waitlist_signup"); } } catch (e) {}
+	}
+	try { if (localStorage.getItem("wh-dlc-waitlist") === "joined") { box.classList.add("done"); say("You're already on the waitlist. Thank you ✦"); } } catch (e) {}
+	form.addEventListener("submit", function (e) {
+		e.preventDefault();
+		var email = form.email.value.trim();
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("That email doesn't look right. Mind checking it?", true); return; }
+		if (form.website.value) { box.classList.add("done"); say("Thank you!"); return; }   // a bot filled the hidden box
+		var btn = form.querySelector("button"); btn.disabled = true; say("Adding you to the list…");
+		var body = { fields: [{ name: "email", value: email }, { name: "wyrdhollow_interests", value: "Game updates" }], context: { pageUri: "https://www.wyrdhollow.com/dlc/", pageName: PAGE } };
+		fetch(URL1, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) {
+			if (r.ok) { done(); return; }
+			return r.text().then(function (why) {
+				if (r.status === 400 && why.indexOf("EMAIL") >= 0) { say("That email address was turned away. Mind checking it, or trying another?", true); btn.disabled = false; return; }
+				throw new Error("s" + r.status);
+			});
+		}).catch(function (err) {
+			// Never arrived (often a content blocker): try the service's plain form address, which cannot answer back.
+			var f = new URLSearchParams(); f.set("email", email); f.set("wyrdhollow_interests", "Game updates");
+			fetch(URL2, { method: "POST", mode: "no-cors", body: f }).then(done, function () {
+				say("We couldn't reach the list. If you use an ad blocker, try switching it off for this page.", true); btn.disabled = false;
+			});
+		});
+	});
+})();
+</script>
+<div id="big" role="dialog" aria-modal="true" aria-label="Larger picture">
+	<button class="x" type="button" id="bigx">Close</button>
+	<img id="bigimg" alt="">
+	<p id="bigcap"></p>
+	<div class="nav"><button type="button" id="bigprev">Previous</button><button type="button" id="bignext">Next</button></div>
+</div>
+<script>
+// Click a picture to see it large; step through them with Previous and Next.
+(function () {
+	var imgs = [].slice.call(document.querySelectorAll("img[data-zoom]")), big = document.getElementById("big"), at = 0, from = null;
+	var pic = document.getElementById("bigimg"), cap = document.getElementById("bigcap");
+	function words(im) { var f = im.closest("figure"); var c = f && f.querySelector("figcaption"); return c ? c.textContent : im.alt; }
+	function show(i) { at = (i + imgs.length) % imgs.length; pic.src = imgs[at].src; pic.alt = imgs[at].alt; cap.textContent = words(imgs[at]); }
+	function open(i) { from = imgs[i]; show(i); big.classList.add("on"); document.getElementById("bigx").focus(); }
+	function close() { big.classList.remove("on"); if (from) from.focus(); }
+	imgs.forEach(function (im, i) {
+		im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", "Enlarge: " + im.alt);
+		im.addEventListener("click", function () { open(i); });
+		im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+	});
+	document.getElementById("bigx").addEventListener("click", close);
+	document.getElementById("bigprev").addEventListener("click", function () { show(at - 1); });
+	document.getElementById("bignext").addEventListener("click", function () { show(at + 1); });
+	pic.addEventListener("click", close);
+	big.addEventListener("click", function (e) { if (e.target === big) close(); });
+	document.addEventListener("keydown", function (e) {
+		if (!big.classList.contains("on")) return;
+		if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(at - 1); else if (e.key === "ArrowRight") show(at + 1);
+	});
+})();
+</script>
+<script>
+// The moving page: the Ashmother flies down beside the words as you scroll, the sky changes on the way,
+// and at her own chapter she burns a slab of ash away. With motion switched off none of this runs.
+(function () {
+	var root = document.documentElement;
+	var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	var air = document.getElementById("air"), ash = document.getElementById("ash");
+	if (calm || !air.getContext) { root.classList.add("still"); return; }
+	root.classList.add("js");
+	var actx = air.getContext("2d"), bctx = ash.getContext("2d");
+	var W = 0, H = 0, small = false, PX = 4;   // PX: the size of one "pixel" of fire and ash on screen
+	var parts = [].slice.call(document.querySelectorAll("[data-sky]"));
+	var burn = document.getElementById("burn"), under = document.getElementById("under"), burnsay = document.getElementById("burnsay");
+	var perch = document.getElementById("perch"), sky = document.getElementById("sky"), firebtn = document.getElementById("firebtn");
+
+	// ---- things that rise into view ----
+	var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }); }, { threshold: 0.18 });
+	[].forEach.call(document.querySelectorAll(".rv,#shots"), function (el) { seen.observe(el); });
+	[].forEach.call(document.querySelectorAll("#shots li"), function (li, i) { li.style.transitionDelay = (i % 4) * 0.08 + "s"; });
+
+	// ---- chapter dots ----
+	var rail = document.getElementById("rail"), dots = [];
+	parts.forEach(function (p) {
+		var li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("span");
+		b.type = "button"; b.setAttribute("aria-label", p.dataset.name); s.textContent = p.dataset.name; b.appendChild(s); li.appendChild(b); rail.appendChild(li); dots.push(b);
+		b.addEventListener("click", function () { p.scrollIntoView({ behavior: "smooth", block: p.id === "burn" ? "start" : "center" }); });
+	});
+
+	// ---- helpers ----
+	function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+	function lerp(a, b, t) { return a + (b - a) * t; }
+	function ease(a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+	function hex(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+	function mix(a, b, t) { return "rgb(" + Math.round(lerp(a[0], b[0], t)) + "," + Math.round(lerp(a[1], b[1], t)) + "," + Math.round(lerp(a[2], b[2], t)) + ")"; }
+	function rnd(x, y) { var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+	function noise(x, y) {   // soft noise in 0..1
+		var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+		return lerp(lerp(rnd(xi, yi), rnd(xi + 1, yi), u), lerp(rnd(xi, yi + 1), rnd(xi + 1, yi + 1), u), v);
+	}
+	var skies = parts.map(function (p) { var c = p.dataset.sky.split(","); return { top: hex(c[0]), bot: hex(c[1]), clouds: parseFloat(p.dataset.clouds || "0") }; });
+
+	// ---- the dragon's pictures (sheets of frames); until they load, a plain shape stands in ----
+	var sheets = {}, D = { x: -400, y: 120, face: 1, pose: "fly", frame: 0, scale: 1, puff: 0 };
+	function addSheet(name, o, base) {
+		var im = new Image();
+		im.onload = function () { o.img = im; o.frames = o.frames || Math.max(1, Math.round(im.width / o.w)); sheets[name] = o; };
+		im.src = base + o.file;
+	}
+	fetch("../assets/dlc/dragon/dragon.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+		if (!j) return;
+		var set = j.sheets || j;
+		Object.keys(set).forEach(function (k) {
+			var s = set[k]; if (!s || !s.file) return;
+			addSheet(k, { file: s.file, w: s.w || s.frame_width || s.frameWidth, h: s.h || s.frame_height || s.frameHeight, frames: s.frames || s.count || s.frame_count, fps: s.fps || 10,
+				mouth: s.mouth || [0, 0], centre: s.bodyCentre || s.centre || s.center || [0, 0] }, "../assets/dlc/dragon/");
+		});
+	}).catch(function () {});
+	function sheetFor(pose) { return sheets[pose] || sheets.fly || null; }
+
+	// ---- clouds: three layers of blocky cloud that slide past at different speeds ----
+	var clouds = [];
+	function makeClouds() {
+		clouds = [];
+		for (var L = 0; L < 3; L++) for (var i = 0; i < (small ? 4 : 6); i++) {
+			var cols = [], n = 10 + Math.floor(rnd(i, L * 9) * 14);
+			for (var b = 0; b < n; b++) { var e = Math.sin((b + 0.5) / n * Math.PI); cols.push(Math.max(1, Math.round(e * (3 + noise(b * 0.6, i * 5 + L) * 5)))); }
+			clouds.push({ L: L, x: rnd(i * 3, L) * 1.3 - 0.15, y: rnd(L, i * 7) * 1.6, cols: cols, drift: 0.003 + rnd(i, L) * 0.005 });
+		}
+	}
+	function drawClouds(t, sc, amount) {
+		if (amount <= 0.02) return;
+		clouds.forEach(function (c) {
+			var u = (small ? 4 : 6) + c.L * 4, par = 0.12 + c.L * 0.16, span = H * 1.6;
+			var y = ((c.y * H - sc * par) % span + span) % span - H * 0.3, x = ((c.x + t * c.drift) % 1.3 + 1.3) % 1.3 * W - W * 0.15;
+			var al = amount * (0.16 + c.L * 0.12);
+			for (var i = 0; i < c.cols.length; i++) {
+				var hh = c.cols[i] * u, xx = Math.round(x + i * u);
+				actx.fillStyle = "rgba(255,255,255," + al.toFixed(3) + ")"; actx.fillRect(xx, Math.round(y - hh), u, hh);
+				actx.fillStyle = "rgba(160,190,230," + (al * 0.8).toFixed(3) + ")"; actx.fillRect(xx, Math.round(y - u), u, u);
+			}
+		});
+	}
+
+	// ---- fire: a plume of square sparks from her mouth, drawn on whichever canvas is asked ----
+	var FIRE = ["#fff6c8", "#ffe07a", "#ffb53c", "#ff7a1e", "#d8431a", "#6b2a22"];
+	function drawPlume(ctx, ox, oy, dx, dy, len, t, px) {   // all in the canvas's own units; px is one block of fire
+		if (len < 4 * px) return;
+		var n = Math.floor(len / (1.6 * px)) + 10;
+		for (var i = 0; i < n; i++) {
+			var f = ((i / n) + t * 1.7) % 1, d = f * len, spread = 2 * px + f * len * 0.2;
+			var wob = (noise(i * 0.7, t * 3 + i) - 0.5) * 2 * spread, rise = -f * f * len * 0.08;
+			var size = Math.max(px, Math.round((1.4 + f * 6 + rnd(i, 3) * 2)) * px), col = FIRE[Math.min(FIRE.length - 1, Math.floor(f * FIRE.length + rnd(i, 7) * 1.2))];
+			var x = ox + dx * d - dy * wob, y = oy + dy * d + dx * wob + rise;
+			ctx.globalAlpha = f > 0.8 ? (1 - f) * 5 : 1;
+			ctx.fillStyle = col;
+			ctx.fillRect(Math.round((x - size / 2) / px) * px, Math.round((y - size / 2) / px) * px, size, size);
+		}
+		ctx.globalAlpha = 1;
+	}
+
+	// ---- the slab of ash over the Ashmother's chapter, burnt away as you scroll ----
+	var cov = null;   // {x,y,w,h in ash-canvas cells, field[]}
+	function makeCover() {
+		var r = under.getBoundingClientRect(), s = burn.querySelector(".stage").getBoundingClientRect();
+		var x0 = Math.floor((r.left - s.left) / PX) - 2, y0 = Math.floor((r.top - s.top) / PX) - 2, w = Math.ceil(r.width / PX) + 4, h = Math.ceil(r.height / PX) + 4;
+		var field = new Float32Array(w * h), far = Math.sqrt(w * w + h * h * 0.6);
+		var ox = small ? w * 0.3 : 0, oy = small ? 0 : h * 0.35;   // the corner the fire reaches first
+		for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+			var d = Math.sqrt((x - ox) * (x - ox) + (y - oy) * (y - oy) * 0.6) / far;
+			field[y * w + x] = d * 0.78 + noise(x * 0.07, y * 0.07) * 0.16 + noise(x * 0.3, y * 0.3) * 0.06;
+		}
+		cov = { x: x0, y: y0, w: w, h: h, field: field };
+	}
+	function drawCover(p, t) {
+		bctx.clearRect(0, 0, ash.width, ash.height);
+		if (!cov) return;
+		var th = ease(0.24, 0.86, p) * 1.12 - 0.02, edge = 0.07, f = cov.field, w = cov.w, h = cov.h;
+		if (th >= 1.1) return;
+		for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2) {
+			var v = f[y * w + x];
+			if (v < th - edge) continue;
+			if (v < th) { var e = (th - v) / edge; bctx.fillStyle = e < 0.25 ? "#3a1410" : e < 0.5 ? "#d8431a" : e < 0.78 ? "#ff9a3c" : "#ffe07a"; }
+			else { var g = rnd(x, y), crack = noise(x * 0.05, y * 0.21) > 0.72 && noise(x * 0.4, y * 0.05) > 0.5; bctx.fillStyle = crack ? "#26212c" : g > 0.9 ? "#6a6472" : g > 0.45 ? "#4b4553" : "#423c4a"; }
+			bctx.fillRect(cov.x + x, cov.y + y, 2, 2);
+		}
+		// a few embers lifting off the burning edge
+		for (var i = 0; i < 26; i++) {
+			var ex = Math.floor(rnd(i, 1) * w), ey = Math.floor(rnd(i, 2) * h), vv = f[ey * w + ex];
+			if (vv > th - edge * 2 && vv < th + 0.02) { var up = (t * 14 + i * 9) % 26; bctx.fillStyle = i % 2 ? "#ffe07a" : "#ff9a3c"; bctx.fillRect(cov.x + ex + Math.round(Math.sin(t * 3 + i) * 2), cov.y + ey - up, 1, 1); }
+		}
+	}
+
+	// ---- sizes ----
+	function size() {
+		W = window.innerWidth; H = window.innerHeight; small = W < 820;
+		air.width = W; air.height = H; actx.imageSmoothingEnabled = false;
+		var st = burn.querySelector(".stage");
+		ash.width = Math.ceil(st.clientWidth / PX); ash.height = Math.ceil(st.clientHeight / PX); bctx.imageSmoothingEnabled = false;
+		makeClouds(); makeCover();
+	}
+	window.addEventListener("resize", size);
+	// The slab's place can shift once its pictures have loaded.
+	window.addEventListener("load", function () { makeCover(); });
+	[].forEach.call(under.querySelectorAll("img"), function (im) { im.loading = "eager"; im.addEventListener("load", makeCover); });
+
+	// ---- the frame loop ----
+	var lastT = 0, lastS = window.scrollY, vel = 0, active = -1, fireAsked = 0, diveUntil = 0;
+	function breathe() { fireAsked = performance.now(); }
+	firebtn.addEventListener("click", breathe);
+	document.addEventListener("keydown", function (e) { if ((e.key === "f" || e.key === "F") && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) breathe(); });
+
+	function tick(now) {
+		var t = now / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t;
+		var sc = window.scrollY; vel = lerp(vel, (sc - lastS) / dt, 0.2); lastS = sc;
+		var mid = sc + H / 2;
+
+		// which part of the page is in the middle of the screen, and how far between two parts
+		var best = 0, tops = [];
+		for (var i = 0; i < parts.length; i++) { var r = parts[i].getBoundingClientRect(); tops.push([r.top + sc, r.height]); if (r.top + sc <= mid) best = i; }
+		var nxt = Math.min(parts.length - 1, best + 1), c0 = tops[best][0] + tops[best][1] / 2, c1 = tops[nxt][0] + tops[nxt][1] / 2;
+		var k = best === nxt ? 0 : ease(c0, c1, mid);
+		if (mid < c0) k = 0;
+		sky.style.background = "linear-gradient(" + mix(skies[best].top, skies[nxt].top, k) + "," + mix(skies[best].bot, skies[nxt].bot, k) + ")";
+		if (best !== active) {
+			active = best; dots.forEach(function (d, i) { d.classList.toggle("on", i === best); });
+			parts.forEach(function (p, i) { p.classList.toggle("lit", i === best); });
+		}
+
+		// the fire scene: how far through it we are (0 before, 1 after)
+		var bt = tops[parts.indexOf(burn)], bp = clamp((sc - bt[0]) / (bt[1] - H), -1, 2), inBurn = bp > -0.15 && bp < 1.15;
+		var lane = parts[best].dataset.lane || "left";
+
+		// where she wants to be
+		var tx, ty, wantFace = 0, pose = "fly";
+		var sh = sheetFor("fly"), cw = sh ? sh.w : 480;
+		D.scale = Math.max(1, Math.round((small ? W * 0.74 : Math.min(W * 0.36, 620)) / cw * 2) / 2);
+		var colW = Math.min(W - 48, 1180), colL = (W - colW) / 2, shf = sheets.fire || sh;
+		if (inBurn) {
+			var ur = under.getBoundingClientRect(), reach = shf ? (shf.mouth[0] - shf.centre[0]) * D.scale : 200;
+			tx = small ? W * 0.34 : Math.max(ur.left - reach - 26, 110); ty = small ? H * 0.2 : H * 0.42; wantFace = 1;
+			if (bp > 0.1 && bp < 0.9) pose = "fire";
+		} else if (lane === "perch") {
+			var pr = perch.getBoundingClientRect(); tx = W / 2; ty = clamp(pr.top + pr.height * 0.55, H * 0.15, H * 1.3);
+		} else {
+			tx = small ? (lane === "right" ? W * 0.62 : W * 0.38) : (lane === "right" ? colL + colW * 0.81 : colL + colW * 0.19);
+			ty = small ? H * 0.19 : H * 0.46;
+			wantFace = lane === "right" ? -1 : 1;
+		}
+		if (sc < 4 && D.x < -300) { D.x = W + 300; D.y = -120; }   // her first entrance, from above
+		ty += Math.sin(t * 1.6) * (small ? 5 : 10);
+		var go = 1 - Math.exp(-dt * (inBurn ? 4 : 2.6)), dx = tx - D.x;
+		D.x += dx * go; D.y += (ty - D.y) * go;
+		if (inBurn) D.face = 1; else if (Math.abs(dx) > 60) D.face = dx > 0 ? 1 : -1; else if (wantFace) D.face = wantFace;
+		var landed = lane === "perch" && Math.abs(dx) < 30 && Math.abs(ty - D.y) < 30 && Math.abs(vel) < 60;
+		if (landed && sheets.perch) pose = "perch";
+		else if (pose !== "fire" && sheets.dive && (vel > 900 || now < diveUntil)) { pose = "dive"; if (vel > 900) diveUntil = now + 350; }
+		else if (pose !== "fire" && best === 0 && sc < H * 0.45 && sheets.front) pose = "front";
+		var puffing = now - fireAsked < 1100 && fireAsked > 0;
+		if (puffing && pose !== "perch") pose = "fire";
+		D.pose = pose;
+		air.style.zIndex = puffing && !inBurn ? 3 : 1;   // her fire shows in front of the words for a moment
+
+		// draw the air: clouds, then her, then any fire she breathes outside her own scene
+		actx.clearRect(0, 0, W, H);
+		drawClouds(t, sc, lerp(skies[best].clouds, skies[nxt].clouds, k));
+		var s = sheetFor(pose), mouthX, mouthY;
+		if (s) {
+			var fps = s.fps * (1 + Math.min(1.2, Math.abs(vel) / 2500));
+			D.frame = (D.frame + dt * fps) % s.frames;
+			var fw = s.w * D.scale, fh = s.h * D.scale, cx = s.centre[0] || s.w / 2, cy = s.centre[1] || s.h / 2;
+			actx.save(); actx.translate(Math.round(D.x), Math.round(D.y)); actx.scale(D.face, 1);
+			if (pose === "fly") actx.rotate(clamp(vel / 6000, -0.2, 0.2));
+			actx.drawImage(s.img, Math.floor(D.frame) * s.w, 0, s.w, s.h, Math.round(-cx * D.scale), Math.round(-cy * D.scale), fw, fh);
+			actx.restore();
+			mouthX = D.x + D.face * ((s.mouth[0] || s.w) - cx) * D.scale; mouthY = D.y + ((s.mouth[1] || s.h / 2) - cy) * D.scale;
+		} else {   // a plain stand-in shape until her pictures have loaded
+			var u = small ? 50 : 90, flap = Math.sin(t * 7) * u * 0.7;
+			actx.save(); actx.translate(D.x, D.y); actx.scale(D.face, 1); actx.fillStyle = "#3f7d3a";
+			actx.beginPath(); actx.moveTo(u * 1.6, 0); actx.lineTo(u * 0.4, -u * 0.25); actx.lineTo(-u * 0.2, -u * 0.9 - flap); actx.lineTo(-u * 0.5, -u * 0.15); actx.lineTo(-u * 1.8, u * 0.1); actx.lineTo(-u * 0.4, u * 0.25); actx.lineTo(u * 0.5, u * 0.2); actx.closePath(); actx.fill();
+			actx.restore();
+			mouthX = D.x + D.face * u * 1.6; mouthY = D.y;
+		}
+		if (puffing && !inBurn && pose === "fire") {
+			var a = (now - fireAsked) / 1100;
+			drawPlume(actx, mouthX, mouthY, D.face, 0, Math.sin(a * Math.PI) * Math.min(W * 0.45, 420), t, PX);
+		}
+
+		// her own scene: fire across the screen, and the slab burning away
+		if (inBurn) {
+			var st = burn.querySelector(".stage").getBoundingClientRect();
+			drawCover(clamp(bp, 0, 1), t);
+			var blaze = ease(0.1, 0.3, bp) * (1 - ease(0.8, 0.92, bp));
+			if (blaze > 0.01) drawPlume(bctx, (mouthX - st.left) / PX, (mouthY - st.top) / PX, small ? 0.45 : 0.985, small ? 0.89 : 0.17, blaze * (small ? H * 0.7 : Math.max(300, under.getBoundingClientRect().right - mouthX + 80)) / PX, t, 1);
+			burnsay.style.opacity = bp < 0.1 ? 1 : 0;
+			under.inert = bp < 0.55;
+		}
+		requestAnimationFrame(tick);
+	}
+	size();
+	requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

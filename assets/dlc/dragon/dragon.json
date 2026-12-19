@@ -1,0 +1,85 @@
+{
+  "about": "The Ashmother with Alder, from the real game ride (Sootfall Isle), transparent PNG sheets: one row of equal frames, same scale and anchor in every frame. Coordinates are pixels inside one frame, from its top-left. Rendered at the game's own pixel scale; show at whole-number scales (image-rendering: pixelated).",
+  "sheets": {
+    "fly": {
+      "file": "fly.png",
+      "frameWidth": 474,
+      "frameHeight": 416,
+      "frames": 12,
+      "fps": 14,
+      "mouth": [
+        467,
+        198
+      ],
+      "bodyCentre": [
+        267,
+        247
+      ],
+      "shows": "Level flight facing right, one full wing-beat (loops). Alder in the saddle; the near wing hides him on the upstroke."
+    },
+    "dive": {
+      "file": "dive.png",
+      "frameWidth": 483,
+      "frameHeight": 341,
+      "frames": 12,
+      "fps": 14,
+      "mouth": [
+        438,
+        236
+      ],
+      "bodyCentre": [
+        256,
+        151
+      ],
+      "shows": "Same wing-beat, pitched nose-down (reads about 30 degrees on screen), facing right. Loops."
+    },
+    "fire": {
+      "file": "fire.png",
+      "frameWidth": 474,
+      "frameHeight": 416,
+      "frames": 12,
+      "fps": 14,
+      "mouth": [
+        467,
+        198
+      ],
+      "bodyCentre": [
+        267,
+        247
+      ],
+      "shows": "As fly, jaws held open as when she breathes fire; no flame drawn. Fire starts at 'mouth'. Loops."
+    },
+    "front": {
+      "file": "front.png",
+      "frameWidth": 417,
+      "frameHeight": 355,
+      "frames": 12,
+      "fps": 14,
+      "mouth": [
+        287,
+        286
+      ],
+      "bodyCentre": [
+        183,
+        200
+      ],
+      "shows": "Flying toward the camera and to the right (three-quarter view), same wing-beat. Loops."
+    },
+    "perch": {
+      "file": "perch.png",
+      "frameWidth": 376,
+      "frameHeight": 199,
+      "frames": 4,
+      "fps": 2,
+      "mouth": [
+        358,
+        68
+      ],
+      "bodyCentre": [
+        197,
+        106
+      ],
+      "shows": "Landed on Sootfall's crown, standing, wings folded, facing right; Alder stands beside her near foreleg. Breathing idle, play slowly or use frame 0 alone."
+    }
+  }
+}
