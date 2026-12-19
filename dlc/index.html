@@ -531,7 +531,7 @@
 	}
 
 	// ---- ash over every chapter below the top; the Ashmother burns each one away as you reach it ----
-	var BURN = 0.38;   // seconds for one chapter's ash to burn off
+	var BURN = 1.7;   // seconds for one chapter's ash to burn off
 	var covers = [];
 	[].forEach.call(document.querySelectorAll(".ch:not(.open):not(.end) .slab"), function (sl) {
 		var cv = document.createElement("canvas"); cv.className = "ashc"; cv.setAttribute("aria-hidden", "true"); sl.appendChild(cv);
@@ -720,12 +720,12 @@
 		covers.forEach(function (o) {
 			if (o.state === 2) return;
 			if (o.state === 1) {
-				var p = o.p += dt / BURN * (1 + Math.min(3, Math.abs(vel) / 900));   // quicker still while the page is moving fast
+				var p = o.p += dt / BURN * (1 + Math.min(1, Math.abs(vel) / 2200));   // a little quicker while the page is moving fast
 				if (p >= 1) { o.state = 2; o.cv.style.display = "none"; } else paint(o, p * 1.2 - 0.04, t);
 				return;
 			}
 			var r = o.el.getBoundingClientRect();
-			if (r.top < H * 0.92 && r.bottom > H * 0.08) startBurn(o, t, { x: mouthX, y: mouthY });   // as soon as it comes onto the screen, she lights it
+			if (r.top < H * 0.9 && r.bottom > H * 0.08) startBurn(o, t, { x: mouthX, y: mouthY });   // as soon as it comes onto the screen, she lights it
 		});
 		window.__wl = { d: [D.x, D.y, D.fs, D.tilt, D.pose], f: FLOCK.map(function (m) { return [m.x, m.y, m.fs, m.tilt]; }) };
 		requestAnimationFrame(tick);
