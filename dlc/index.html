@@ -426,7 +426,7 @@
 	var skies = parts.map(function (p) { var c = p.dataset.sky.split(","); return { top: hex(c[0]), bot: hex(c[1]), clouds: parseFloat(p.dataset.clouds || "0") }; });
 
 	// ---- the dragon's pictures (sheets of frames); until they load, a plain shape stands in ----
-	var sheets = {}, D = { x: -400, y: 120, face: 1, pose: "fly", frame: 0, scale: 1, puff: 0 };
+	var sheets = {}, D = { x: -400, y: 120, vx: 0, vy: 0, rate: 1, face: 1, pose: "fly", frame: 0, scale: 1, puff: 0 };
 	function addSheet(name, o, base) {
 		var im = new Image();
 		im.onload = function () { o.img = im; o.frames = o.frames || Math.max(1, Math.round(im.width / o.w)); sheets[name] = o; if (name === "fly" || name === "dive") makeTints(o); };
@@ -442,7 +442,7 @@
 		});
 	}).catch(function () {});
 	// ---- the smaller dragons she chases: her own flying frames at half size, recoloured (red, blue, bronze) ----
-	var TQ = 0.5, FLOCK = [{ c: 0, q: 0.44, ox: -0.08, oy: 0.7, ph: 0 }, { c: 1, q: 0.36, ox: 0.08, oy: 0.82, ph: 2.1 },
+	var TQ = 0.5, FLOCK = [{ c: 0, q: 0.44, ox: -0.06, oy: 0.7, ph: 0 }, { c: 1, q: 0.36, ox: 0.05, oy: 0.82, ph: 2.1 },
 		{ rider: "broom_a", broom: ["#7a3fb0", "#3b2a6b", "#e8b98a", "#c8402f"], ox: 0.03, oy: 0.64, ph: 4.2 }, { rider: "broom_b", broom: ["#2f7d6a", "#1d3d4a", "#c99a72", "#f0c64a"], ox: -0.03, oy: 0.92, ph: 5.6 }];
 	// a rider on a broom, drawn block by block (u is one block); robe, hat, skin, scarf colours in pal
 	// the broom riders' own pictures from the game; the block figures below only stand in until these load
@@ -487,6 +487,18 @@
 			}
 			o.tints = tints; o.tw = fw; o.th = fh;
 		} catch (e) {}
+	}
+	function glide(o, tx, ty, dt, w) {   // critically damped spring, in small steps so it never overshoots
+		for (var n = 0; n < 3; n++) {
+			var h = dt / 3;
+			o.vx += (-2 * w * o.vx - w * w * (o.x - tx)) * h; o.x += o.vx * h;
+			o.vy += (-2 * w * o.vy - w * w * (o.y - ty)) * h; o.y += o.vy * h;
+		}
+	}
+	function settle(o, face, tilt, dt) {   // turn round over a moment instead of snapping, and lean into climbs and drops
+		o.fs = (o.fs === undefined ? face : o.fs) + (face - (o.fs === undefined ? face : o.fs)) * (1 - Math.exp(-dt * 11));
+		o.tilt = (o.tilt || 0) + (tilt - (o.tilt || 0)) * (1 - Math.exp(-dt * 5));
+		return Math.abs(o.fs) < 0.12 ? (o.fs < 0 ? -0.12 : 0.12) : o.fs;
 	}
 	function sheetFor(pose) { return sheets[pose] || sheets.fly || null; }
 
@@ -584,7 +596,7 @@
 
 	function tick(now) {
 		var t = now / 1000, dt = Math.min(0.05, t - lastT || 0.016); lastT = t;
-		var sc = window.scrollY; vel = lerp(vel, (sc - lastS) / dt, 0.2); lastS = sc;
+		var sc = window.scrollY; vel = lerp(vel, (sc - lastS) / dt, 1 - Math.exp(-dt * 7)); lastS = sc;
 		var mid = sc + H / 2;
 
 		// which part of the page is in the middle of the screen, and how far between two parts
@@ -613,20 +625,20 @@
 			tx = small ? W * 0.34 : Math.max(ur.left - reach - 26, 110); ty = small ? H * 0.2 : H * 0.42; wantFace = 1;
 			if (bp > 0.1 && bp < 0.9) pose = "fire";
 		} else if (lane === "perch") {
-			var pr = perch.getBoundingClientRect(); tx = W / 2; ty = clamp(pr.top + pr.height * 0.55, H * 0.15, H * 1.3);
+			var pr = perch.getBoundingClientRect(); tx = W / 2; ty = clamp(pr.top + pr.height * 0.55, -H * 0.4, H * 1.3);   // she stays on her perch as the box scrolls away
 		} else {
 			tx = small ? (lane === "right" ? W * 0.62 : W * 0.38) : (lane === "right" ? colL + colW * 0.81 : colL + colW * 0.19);
 			ty = small ? H * 0.19 : H * 0.46;
 			wantFace = lane === "right" ? -1 : 1;
 		}
-		if (sc < 4 && D.x < -300) { D.x = W + 300; D.y = -120; }   // her first entrance, from above
-		ty += Math.sin(t * 1.6) * (small ? 5 : 10);
-		var go = 1 - Math.exp(-dt * (inBurn ? 4 : 2.6)), dx = tx - D.x;
-		D.x += dx * go; D.y += (ty - D.y) * go;
-		if (inBurn) D.face = 1; else if (Math.abs(dx) > 60) D.face = dx > 0 ? 1 : -1; else if (wantFace) D.face = wantFace;
+		if (sc < 4 && D.x < -300) { D.x = W + 300; D.y = -120; D.vx = D.vy = 0; }   // her first entrance, from above
+		ty += Math.sin(t * 1.15) * (small ? 5 : 11); tx += Math.sin(t * 0.5) * (small ? 3 : 9);
+		glide(D, tx, ty, dt, inBurn ? 4.2 : 2.9);
+		var dx = tx - D.x;
+		if (inBurn) D.face = 1; else if (Math.abs(D.vx) > 110) D.face = D.vx > 0 ? 1 : -1; else if (wantFace && Math.abs(D.vx) < 60) D.face = wantFace;
 		var landed = lane === "perch" && Math.abs(dx) < 30 && Math.abs(ty - D.y) < 30 && Math.abs(vel) < 60;
 		if (landed && sheets.perch) pose = "perch";
-		else if (pose !== "fire" && sheets.dive && (vel > 900 || now < diveUntil)) { pose = "dive"; if (vel > 900) diveUntil = now + 350; }
+		else if (pose !== "fire" && sheets.dive && (vel > 1100 || now < diveUntil)) { pose = "dive"; if (vel > 1100) diveUntil = now + 550; }
 		else if (pose !== "fire" && best === 0 && sc < H * 0.45 && sheets.front) pose = "front";
 		var puffing = now - fireAsked < 1100 && fireAsked > 0;
 		if (puffing && pose !== "perch") pose = "fire";
@@ -640,47 +652,48 @@
 		// the small dragons keep ahead of her: they look further down the page, so they cross first and she follows
 		var bestF = 0; for (var q = 0; q < parts.length; q++) if (tops[q][0] <= mid + H * 0.42) bestF = q;
 		var laneF = parts[bestF].dataset.lane || "left", gone = inBurn || parts[bestF] === burn || laneF === "perch" || lane === "perch";
-		var faceF = laneF === "right" ? -1 : 1, diving = sheets.dive && sheets.dive.tints && (vel > 900 || now < diveUntil);
+		var faceF = laneF === "right" ? -1 : 1, diving = sheets.dive && sheets.dive.tints && (vel > 1100 || now < diveUntil);
 		var fs = diving ? sheets.dive : sheets.fly;
 		var drawFlock = function () { if (fs && fs.tints) FLOCK.forEach(function (m, i) {
 			var fx, fy;
 			if (gone) { fx = W + 260 + i * 90; fy = H * (0.2 + i * 0.1); }   // they scatter before her fire, and are long gone when she lands
-			else if (small) { fx = W * (0.5 + faceF * (0.3 - [1, 3, 0, 2][i] * 0.2)); fy = H * (0.292 + (i % 2) * 0.04); }   // a line of four in the open band just under her
+			else if (small) { fx = W * (0.5 + faceF * (0.3 - [1, 3, 0, 2][i] * 0.2)); fy = H * (0.3 + (i % 2) * 0.05); }   // a line of four in the open band just under her
 			else { fx = (laneF === "right" ? colL + colW * 0.81 : colL + colW * 0.19) + m.ox * colW; fy = H * m.oy; }
-			fx += Math.sin(t * 1.3 + m.ph) * (small ? 8 : 22); fy += Math.sin(t * 2.1 + m.ph) * (small ? 5 : 12);
-			if (m.x === undefined) { m.x = W + 160 + i * 110; m.y = -60 - i * 50; m.face = -1; }
-			var g2 = 1 - Math.exp(-dt * (4.6 - i * 0.5)), ddx = fx - m.x;
-			m.x += ddx * g2; m.y += (fy - m.y) * g2;
-			m.face = Math.abs(ddx) > 40 ? (ddx > 0 ? 1 : -1) : (gone ? 1 : faceF);
+			fx += Math.sin(t * 0.7 + m.ph) * (small ? 7 : 26) + Math.sin(t * 0.31 + m.ph * 2) * (small ? 4 : 18); fy += Math.sin(t * 1.1 + m.ph * 1.7) * (small ? 4 : 13);
+			if (m.x === undefined) { m.x = W + 160 + i * 110; m.y = -60 - i * 50; m.vx = m.vy = 0; m.face = -1; }
+			glide(m, fx, fy, dt, gone ? 2.4 + i * 0.25 : [4.3, 3.7, 4.9, 3.4][i]);   // each answers at its own pace, so they string out and bunch up like a real flight
+			if (Math.abs(m.vx) > 90) m.face = m.vx > 0 ? 1 : -1; else if (Math.abs(m.vx) < 50) m.face = gone ? 1 : faceF;
+			var mshown = settle(m, m.face, clamp(m.vy / 1100 + vel / 8000, -0.28, 0.28), dt);
 			if (m.x > W + 200 && gone) return;
 			if (m.broom) {
-				actx.save(); actx.translate(Math.round(m.x), Math.round(m.y)); actx.scale(m.face, 1);
+				actx.save(); actx.translate(Math.round(m.x), Math.round(m.y)); actx.scale(mshown, 1);
 				var rd = riders[m.rider + (diving ? "_dive" : "")] || riders[m.rider];
 				if (rd) {
-					var rs = small ? 0.6 : (W > 1500 ? 1.25 : 1), rf = Math.floor((t * rd.fps + m.ph * 3) % rd.frames);
-					if (rd === riders[m.rider]) actx.rotate(clamp(vel / 5000, -0.3, 0.3));
+					var rs = small ? 0.5 : (W > 1500 ? 1.25 : 1), rf = Math.floor((t * rd.fps + m.ph * 3) % rd.frames);
+					if (rd === riders[m.rider]) actx.rotate(m.tilt);
 					actx.drawImage(rd.img, rf * rd.w, 0, rd.w, rd.h, Math.round(-rd.c[0] * rs), Math.round(-rd.c[1] * rs), Math.round(rd.w * rs), Math.round(rd.h * rs));
 					actx.restore(); return;
 				}
-				actx.rotate(clamp(vel / 5000, -0.3, 0.3) + (diving ? 0.35 : 0));
+				actx.rotate(m.tilt + (diving ? 0.35 : 0));
 				drawBroom(actx, Math.max(2, Math.round(D.scale * (small ? 2.5 : 3.5))), t + m.ph, m.broom);
 				actx.restore(); return;
 			}
-			var sc2 = D.scale * m.q * (small ? 0.62 : 1) / TQ, fr = Math.floor((t * fs.fps * (1.25 + i * 0.12) + m.ph * 3) % fs.frames);
+			var sc2 = D.scale * m.q * (small ? 0.55 : 1) / TQ, fr = Math.floor((t * fs.fps * (1.25 + i * 0.12) + m.ph * 3) % fs.frames);
 			var mcx = (fs.centre[0] || fs.w / 2) * TQ, mcy = (fs.centre[1] || fs.h / 2) * TQ;
-			actx.save(); actx.translate(Math.round(m.x), Math.round(m.y)); actx.scale(m.face, 1);
-			if (!diving) actx.rotate(clamp(vel / 5000, -0.25, 0.25));
+			actx.save(); actx.translate(Math.round(m.x), Math.round(m.y)); actx.scale(mshown, 1);
+			if (!diving) actx.rotate(m.tilt);
 			actx.drawImage(fs.tints[m.c], fr * fs.tw, 0, fs.tw, fs.th, Math.round(-mcx * sc2), Math.round(-mcy * sc2), Math.round(fs.tw * sc2), Math.round(fs.th * sc2));
 			actx.restore();
 		}); };
 		if (!small) drawFlock();   // on a phone they are drawn after her instead, so her wings never hide them
 		var s = sheetFor(pose), mouthX, mouthY;
 		if (s) {
-			var fps = s.fps * (1 + Math.min(1.2, Math.abs(vel) / 2500));
-			D.frame = (D.frame + dt * fps) % s.frames;
+			D.rate += (1 + Math.min(1, (Math.abs(vel) + Math.abs(D.vx) * 2) / 3000) - D.rate) * (1 - Math.exp(-dt * 3));   // she beats faster when hurrying, and slows again gently
+			D.frame = (D.frame + dt * s.fps * (pose === "perch" ? 1 : D.rate)) % s.frames;
+			var shown = settle(D, D.face, pose === "fly" || pose === "dive" ? clamp(D.vy / 1500 + vel / 9000, -0.2, 0.2) : 0, dt);
 			var fw = s.w * D.scale, fh = s.h * D.scale, cx = s.centre[0] || s.w / 2, cy = s.centre[1] || s.h / 2;
-			actx.save(); actx.translate(Math.round(D.x), Math.round(D.y)); actx.scale(D.face, 1);
-			if (pose === "fly") actx.rotate(clamp(vel / 6000, -0.2, 0.2));
+			actx.save(); actx.translate(Math.round(D.x), Math.round(D.y)); actx.scale(inBurn || pose === "perch" ? D.face : shown, 1);
+			if (pose === "fly" || pose === "dive") actx.rotate(D.tilt);
 			actx.drawImage(s.img, Math.floor(D.frame) * s.w, 0, s.w, s.h, Math.round(-cx * D.scale), Math.round(-cy * D.scale), fw, fh);
 			actx.restore();
 			mouthX = D.x + D.face * ((s.mouth[0] || s.w) - cx) * D.scale; mouthY = D.y + ((s.mouth[1] || s.h / 2) - cy) * D.scale;
@@ -706,6 +719,7 @@
 			burnsay.style.opacity = bp < 0.1 ? 1 : 0;
 			under.inert = bp < 0.55;
 		}
+		window.__wl = { d: [D.x, D.y, D.fs, D.tilt, D.pose], f: FLOCK.map(function (m) { return [m.x, m.y, m.fs, m.tilt]; }) };
 		requestAnimationFrame(tick);
 	}
 	size();
