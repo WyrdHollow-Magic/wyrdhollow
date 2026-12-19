@@ -5,7 +5,7 @@
 window.SITE = {
 	// Set this to your Steam store page once Steamworks gives you an App ID,
 	// e.g. "https://store.steampowered.com/app/1234567/WyrdHollow_Part_1/".
-	steamUrl: "",
+	steamUrl: "https://store.steampowered.com/app/5841080/",
 
 	// Email sign-up ("Owl post" on the home page). While url is empty the sign-up section stays hidden.
 	// url is the address the form posts to at the email service; kind says which service it is.
