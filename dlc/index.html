@@ -74,13 +74,10 @@
 		.js .rv.in .pics .frame{clip-path:inset(0)}
 		.js .rv.in .pics .frame + .frame{transition-delay:.4s}
 
-		/* The fire scene: the page holds still while the Ashmother burns a slab of ash away. */
-		#burn{height:330vh;position:relative}
-		.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-		.under{position:absolute;right:max(24px,calc(50vw - 566px));top:50%;transform:translateY(-50%);width:min(60vw,700px)}
-		.under .pics{grid-template-columns:1fr 1fr}
-		#ash{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
-		.burnsay{position:absolute;left:0;right:0;bottom:5vh;text-align:center;font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe8a8;transition:opacity .4s;pointer-events:none;text-shadow:0 1px 8px #000}
+		/* Ash lies over every chapter below the top until the Ashmother burns it away (the script adds these). */
+		.slab{position:relative}
+		.ashc{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;image-rendering:pixelated;z-index:2}
+		#burn .pics{grid-template-columns:1fr 1fr}
 
 		/* Every picture together. */
 		.wide{max-width:1180px;margin:0 auto;padding:10vh 24px}
@@ -132,9 +129,6 @@
 			.slab{padding:18px}
 			.pics{grid-template-columns:1fr}
 			.pics .frame + .frame{display:none}
-			.under{left:16px;right:16px;width:auto;top:auto;bottom:9vh;transform:none}
-			.under .pics{grid-template-columns:1fr}
-			.under p.more{display:none}
 			#rail{display:none}
 			#firebtn kbd{display:none}
 			#firebtn{left:auto;right:14px;bottom:14px}
@@ -145,10 +139,8 @@
 			.wide{padding:8vh 16px}
 		}
 		/* Motion switched off: no flight and no fire, just the page, with the dragon as a still picture. */
-		.still #air,.still #ash,.still #firebtn,.still .hint,.still .burnsay{display:none}
-		.still #burn{height:auto}
+		.still #air,.still .ashc,.still #firebtn,.still .hint{display:none}
 		.still .stage{position:static;height:auto;overflow:visible;max-width:1180px;margin:0 auto;padding:10vh 24px}
-		.still .under{position:static;transform:none;width:auto}
 		.still .stillonly{display:block;margin-top:22px}
 		@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 	</style>
@@ -253,21 +245,17 @@
 		</div></div>
 	</section>
 
-	<section id="burn" data-name="The Ashmother" data-sky="#3a2622,#120a0c" data-clouds="0">
-		<div class="stage">
-			<div class="under" id="under"><div class="slab">
-				<div class="pics">
-					<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/hero.jpg" width="1280" height="720" alt="Alder riding the Ashmother, a great green dragon breathing fire as she flies over dark basalt columns and the sea"></div>
-					<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/ashmother.jpg" width="1280" height="720" alt="A huge green dragon with raised wings on dark rock beside pools of lava, Alder small beside her"></div>
-				</div>
-				<p class="kicker">Sootfall Isle</p>
-				<h2>Ride the Ashmother</h2>
-				<p>Her roost is among lava and basalt columns. Climb onto her back, take off and fly her yourself, fire and all.</p>
-				<p class="more note">She is the dragon who has flown down this page with you.</p>
-			</div></div>
-			<canvas id="ash" aria-hidden="true"></canvas>
-			<p class="burnsay" id="burnsay">Keep scrolling</p>
-		</div>
+	<section class="ch" id="burn" data-name="The Ashmother" data-lane="left" data-sky="#3a2622,#120a0c" data-clouds="0">
+		<div class="panel rv"><div class="slab">
+			<div class="pics">
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/hero.jpg" width="1280" height="720" alt="Alder riding the Ashmother, a great green dragon breathing fire as she flies over dark basalt columns and the sea"></div>
+				<div class="frame"><img data-zoom loading="lazy" src="../assets/dlc/ashmother.jpg" width="1280" height="720" alt="A huge green dragon with raised wings on dark rock beside pools of lava, Alder small beside her"></div>
+			</div>
+			<p class="kicker">Sootfall Isle</p>
+			<h2>Ride the Ashmother</h2>
+			<p>Her roost is among lava and basalt columns. Climb onto her back, take off and fly her yourself, fire and all.</p>
+			<p class="more note">She is the dragon who has flown down this page with you.</p>
+		</div></div>
 	</section>
 
 	<section class="wide" id="look" data-name="Every picture" data-sky="#2a2148,#0e0a1c" data-clouds=".3">
@@ -386,17 +374,16 @@
 </script>
 <script>
 // The moving page: the Ashmother flies down beside the words as you scroll, the sky changes on the way,
-// and at her own chapter she burns a slab of ash away. With motion switched off none of this runs.
+// and she burns the ash off each chapter below the top as you reach it. With motion switched off none of this runs.
 (function () {
 	var root = document.documentElement;
 	var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-	var air = document.getElementById("air"), ash = document.getElementById("ash");
+	var air = document.getElementById("air");
 	if (calm || !air.getContext) { root.classList.add("still"); return; }
 	root.classList.add("js");
-	var actx = air.getContext("2d"), bctx = ash.getContext("2d");
+	var actx = air.getContext("2d");
 	var W = 0, H = 0, small = false, PX = 4;   // PX: the size of one "pixel" of fire and ash on screen
 	var parts = [].slice.call(document.querySelectorAll("[data-sky]"));
-	var burn = document.getElementById("burn"), under = document.getElementById("under"), burnsay = document.getElementById("burnsay");
 	var perch = document.getElementById("perch"), sky = document.getElementById("sky"), firebtn = document.getElementById("firebtn");
 
 	// ---- things that rise into view ----
@@ -409,7 +396,7 @@
 	parts.forEach(function (p) {
 		var li = document.createElement("li"), b = document.createElement("button"), s = document.createElement("span");
 		b.type = "button"; b.setAttribute("aria-label", p.dataset.name); s.textContent = p.dataset.name; b.appendChild(s); li.appendChild(b); rail.appendChild(li); dots.push(b);
-		b.addEventListener("click", function () { p.scrollIntoView({ behavior: "smooth", block: p.id === "burn" ? "start" : "center" }); });
+		b.addEventListener("click", function () { p.scrollIntoView({ behavior: "smooth", block: "center" }); });
 	});
 
 	// ---- helpers ----
@@ -543,50 +530,65 @@
 		ctx.globalAlpha = 1;
 	}
 
-	// ---- the slab of ash over the Ashmother's chapter, burnt away as you scroll ----
-	var cov = null;   // {x,y,w,h in ash-canvas cells, field[]}
-	function makeCover() {
-		var r = under.getBoundingClientRect(), s = burn.querySelector(".stage").getBoundingClientRect();
-		var x0 = Math.floor((r.left - s.left) / PX) - 2, y0 = Math.floor((r.top - s.top) / PX) - 2, w = Math.ceil(r.width / PX) + 4, h = Math.ceil(r.height / PX) + 4;
-		var field = new Float32Array(w * h), far = Math.sqrt(w * w + h * h * 0.6);
-		var ox = small ? w * 0.3 : 0, oy = small ? 0 : h * 0.35;   // the corner the fire reaches first
+	// ---- ash over every chapter below the top; the Ashmother burns each one away as you reach it ----
+	var BURN = 1.15;   // seconds for one chapter's ash to burn off
+	var covers = [];
+	[].forEach.call(document.querySelectorAll(".ch:not(.open):not(.end) .slab"), function (sl) {
+		var cv = document.createElement("canvas"); cv.className = "ashc"; cv.setAttribute("aria-hidden", "true"); sl.appendChild(cv);
+		var o = { el: sl, cv: cv, ctx: cv.getContext("2d"), state: 0, t0: 0, ready: 0, w: 0, h: 0, field: null, ox: 0, oy: 0 };   // state: 0 ash, 1 burning, 2 gone
+		covers.push(o);
+		// anyone reaching a chapter by keyboard gets it straight away
+		sl.addEventListener("focusin", function () { if (o.state === 0) startBurn(o, performance.now() / 1000, null); });
+	});
+	function makeField(o) {   // how long each spot of ash lasts: the fire spreads out from where it lands
+		var w = o.w, h = o.h, f = new Float32Array(w * h), far = Math.sqrt(w * w + h * h * 0.6) || 1;
+		var fx = Math.max(o.ox, w - o.ox), fy = Math.max(o.oy, h - o.oy); far = Math.sqrt(fx * fx + fy * fy * 0.6) || far;
 		for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
-			var d = Math.sqrt((x - ox) * (x - ox) + (y - oy) * (y - oy) * 0.6) / far;
-			field[y * w + x] = d * 0.78 + noise(x * 0.07, y * 0.07) * 0.16 + noise(x * 0.3, y * 0.3) * 0.06;
+			var d = Math.sqrt((x - o.ox) * (x - o.ox) + (y - o.oy) * (y - o.oy) * 0.6) / far;
+			f[y * w + x] = d * 0.78 + noise(x * 0.07, y * 0.07) * 0.16 + noise(x * 0.3, y * 0.3) * 0.06;
 		}
-		cov = { x: x0, y: y0, w: w, h: h, field: field };
+		o.field = f;
 	}
-	function drawCover(p, t) {
-		bctx.clearRect(0, 0, ash.width, ash.height);
-		if (!cov) return;
-		var th = ease(0.24, 0.86, p) * 1.12 - 0.02, edge = 0.07, f = cov.field, w = cov.w, h = cov.h;
-		if (th >= 1.1) return;
+	function paint(o, th, t) {   // th below 0: all ash; rising to 1: burnt away
+		var c = o.ctx, w = o.w, h = o.h, f = o.field, edge = 0.09;
+		c.clearRect(0, 0, w, h);
 		for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2) {
-			var v = f[y * w + x];
+			var v = f ? f[y * w + x] : 9;
 			if (v < th - edge) continue;
-			if (v < th) { var e = (th - v) / edge; bctx.fillStyle = e < 0.25 ? "#3a1410" : e < 0.5 ? "#d8431a" : e < 0.78 ? "#ff9a3c" : "#ffe07a"; }
-			else { var g = rnd(x, y), crack = noise(x * 0.05, y * 0.21) > 0.72 && noise(x * 0.4, y * 0.05) > 0.5; bctx.fillStyle = crack ? "#26212c" : g > 0.9 ? "#6a6472" : g > 0.45 ? "#4b4553" : "#423c4a"; }
-			bctx.fillRect(cov.x + x, cov.y + y, 2, 2);
+			if (v < th) { var e = (th - v) / edge; c.fillStyle = e < 0.25 ? "#3a1410" : e < 0.5 ? "#d8431a" : e < 0.78 ? "#ff9a3c" : "#ffe07a"; }
+			else { var g = rnd(x, y), crack = noise(x * 0.05, y * 0.21) > 0.72 && noise(x * 0.4, y * 0.05) > 0.5; c.fillStyle = crack ? "#26212c" : g > 0.9 ? "#6a6472" : g > 0.45 ? "#4b4553" : "#423c4a"; }
+			c.fillRect(x, y, 2, 2);
 		}
-		// a few embers lifting off the burning edge
-		for (var i = 0; i < 26; i++) {
+		if (!f) return;
+		for (var i = 0; i < 26; i++) {   // a few embers lifting off the burning edge
 			var ex = Math.floor(rnd(i, 1) * w), ey = Math.floor(rnd(i, 2) * h), vv = f[ey * w + ex];
-			if (vv > th - edge * 2 && vv < th + 0.02) { var up = (t * 14 + i * 9) % 26; bctx.fillStyle = i % 2 ? "#ffe07a" : "#ff9a3c"; bctx.fillRect(cov.x + ex + Math.round(Math.sin(t * 3 + i) * 2), cov.y + ey - up, 1, 1); }
+			if (vv > th - edge * 2 && vv < th + 0.02) { var up = (t * 14 + i * 9) % 26; c.fillStyle = i % 2 ? "#ffe07a" : "#ff9a3c"; c.fillRect(ex + Math.round(Math.sin(t * 3 + i) * 2), ey - up, 1, 1); }
 		}
 	}
+	function layCover(o) {   // fit the ash to its chapter (again whenever the chapter changes size)
+		if (o.state === 2) return;
+		var w = Math.ceil(o.el.clientWidth / PX), h = Math.ceil(o.el.clientHeight / PX);
+		if (!w || !h) return;
+		if (w !== o.w || h !== o.h) { o.w = w; o.h = h; o.cv.width = w; o.cv.height = h; if (o.state === 1) makeField(o); }
+		if (o.state === 0) paint(o, -1, 0);
+	}
+	function startBurn(o, t, mouth) {   // mouth: where her fire comes from on screen, if she is the one lighting it
+		if (o.state !== 0) return;
+		layCover(o);
+		var r = o.el.getBoundingClientRect();
+		o.ox = mouth ? clamp((mouth.x - r.left) / PX, 0, o.w) : 0; o.oy = mouth ? clamp((mouth.y - r.top) / PX, 0, o.h) : o.h * 0.35;
+		makeField(o); o.state = 1; o.t0 = t;
+	}
+	if (window.ResizeObserver) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { covers.forEach(function (o) { if (o.el === e.target) layCover(o); }); }); }); covers.forEach(function (o) { ro.observe(o.el); }); }
 
 	// ---- sizes ----
 	function size() {
 		W = window.innerWidth; H = window.innerHeight; small = W < 820;
 		air.width = W; air.height = H; actx.imageSmoothingEnabled = false;
-		var st = burn.querySelector(".stage");
-		ash.width = Math.ceil(st.clientWidth / PX); ash.height = Math.ceil(st.clientHeight / PX); bctx.imageSmoothingEnabled = false;
-		makeClouds(); makeCover();
+		makeClouds(); covers.forEach(layCover);
 	}
 	window.addEventListener("resize", size);
-	// The slab's place can shift once its pictures have loaded.
-	window.addEventListener("load", function () { makeCover(); });
-	[].forEach.call(under.querySelectorAll("img"), function (im) { im.loading = "eager"; im.addEventListener("load", makeCover); });
+	window.addEventListener("load", function () { covers.forEach(layCover); });
 
 	// ---- the frame loop ----
 	var lastT = 0, lastS = window.scrollY, vel = 0, active = -1, fireAsked = 0, diveUntil = 0;
@@ -611,8 +613,10 @@
 			parts.forEach(function (p, i) { p.classList.toggle("lit", i === best); });
 		}
 
-		// the fire scene: how far through it we are (0 before, 1 after)
-		var bt = tops[parts.indexOf(burn)], bp = clamp((sc - bt[0]) / (bt[1] - H), -1, 2), inBurn = bp > -0.15 && bp < 1.15;
+		// the chapter she is burning the ash off right now, if any (the newest one)
+		var fireAt = null;
+		covers.forEach(function (o) { if (o.state === 1 && (!fireAt || o.t0 > fireAt.t0)) fireAt = o; });
+		var fireR = fireAt ? fireAt.el.getBoundingClientRect() : null, fireP = fireAt ? clamp((t - fireAt.t0) / BURN, 0, 1) : 0;
 		var lane = parts[best].dataset.lane || "left";
 
 		// where she wants to be
@@ -620,11 +624,7 @@
 		var sh = sheetFor("fly"), cw = sh ? sh.w : 480;
 		D.scale = Math.max(1, Math.round((small ? W * 0.74 : Math.min(W * 0.36, 620)) / cw * 2) / 2);
 		var colW = Math.min(W - 48, 1180), colL = (W - colW) / 2, shf = sheets.fire || sh;
-		if (inBurn) {
-			var ur = under.getBoundingClientRect(), reach = shf ? (shf.mouth[0] - shf.centre[0]) * D.scale : 200;
-			tx = small ? W * 0.34 : Math.max(ur.left - reach - 26, 110); ty = small ? H * 0.2 : H * 0.42; wantFace = 1;
-			if (bp > 0.1 && bp < 0.9) pose = "fire";
-		} else if (lane === "perch") {
+		if (lane === "perch") {
 			var pr = perch.getBoundingClientRect(); tx = W / 2; ty = clamp(pr.top + pr.height * 0.55, -H * 0.4, H * 1.3);   // she stays on her perch as the box scrolls away
 		} else {
 			tx = small ? (lane === "right" ? W * 0.62 : W * 0.38) : (lane === "right" ? colL + colW * 0.81 : colL + colW * 0.19);
@@ -633,9 +633,10 @@
 		}
 		if (sc < 4 && D.x < -300) { D.x = W + 300; D.y = -120; D.vx = D.vy = 0; }   // her first entrance, from above
 		ty += Math.sin(t * 1.15) * (small ? 5 : 11); tx += Math.sin(t * 0.5) * (small ? 3 : 9);
-		glide(D, tx, ty, dt, inBurn ? 4.2 : 2.9);
+		glide(D, tx, ty, dt, 3.3);
 		var dx = tx - D.x;
-		if (inBurn) D.face = 1; else if (Math.abs(D.vx) > 110) D.face = D.vx > 0 ? 1 : -1; else if (wantFace && Math.abs(D.vx) < 60) D.face = wantFace;
+		if (fireAt) { pose = "fire"; D.face = fireR.left + fireR.width / 2 >= D.x ? 1 : -1; }   // she turns to the chapter and breathes
+		else if (Math.abs(D.vx) > 110) D.face = D.vx > 0 ? 1 : -1; else if (wantFace && Math.abs(D.vx) < 60) D.face = wantFace;
 		var landed = lane === "perch" && Math.abs(dx) < 30 && Math.abs(ty - D.y) < 30 && Math.abs(vel) < 60;
 		if (landed && sheets.perch) pose = "perch";
 		else if (pose !== "fire" && sheets.dive && (vel > 1100 || now < diveUntil)) { pose = "dive"; if (vel > 1100) diveUntil = now + 550; }
@@ -643,7 +644,7 @@
 		var puffing = now - fireAsked < 1100 && fireAsked > 0;
 		if (puffing && pose !== "perch") pose = "fire";
 		D.pose = pose;
-		air.style.zIndex = puffing && !inBurn ? 3 : 1;   // her fire shows in front of the words for a moment
+		air.style.zIndex = puffing || fireAt ? 3 : 1;   // her fire shows in front of the words for a moment
 
 		// draw the air: clouds, the small dragons she chases, then her, then any fire she breathes outside her own scene
 		actx.clearRect(0, 0, W, H);
@@ -651,12 +652,12 @@
 
 		// the small dragons keep ahead of her: they look further down the page, so they cross first and she follows
 		var bestF = 0; for (var q = 0; q < parts.length; q++) if (tops[q][0] <= mid + H * 0.42) bestF = q;
-		var laneF = parts[bestF].dataset.lane || "left", gone = inBurn || parts[bestF] === burn || laneF === "perch" || lane === "perch";
+		var laneF = parts[bestF].dataset.lane || "left", gone = laneF === "perch" || lane === "perch";
 		var faceF = laneF === "right" ? -1 : 1, diving = sheets.dive && sheets.dive.tints && (vel > 1100 || now < diveUntil);
 		var fs = diving ? sheets.dive : sheets.fly;
 		var drawFlock = function () { if (fs && fs.tints) FLOCK.forEach(function (m, i) {
 			var fx, fy;
-			if (gone) { fx = W + 260 + i * 90; fy = H * (0.2 + i * 0.1); }   // they scatter before her fire, and are long gone when she lands
+			if (gone) { fx = W + 260 + i * 90; fy = H * (0.2 + i * 0.1); }   // they are long gone when she lands
 			else if (small) { fx = W * (0.5 + faceF * (0.3 - [1, 3, 0, 2][i] * 0.2)); fy = H * (0.3 + (i % 2) * 0.05); }   // a line of four in the open band just under her
 			else { fx = (laneF === "right" ? colL + colW * 0.81 : colL + colW * 0.19) + m.ox * colW; fy = H * m.oy; }
 			fx += Math.sin(t * 0.7 + m.ph) * (small ? 7 : 26) + Math.sin(t * 0.31 + m.ph * 2) * (small ? 4 : 18); fy += Math.sin(t * 1.1 + m.ph * 1.7) * (small ? 4 : 13);
@@ -692,7 +693,7 @@
 			D.frame = (D.frame + dt * s.fps * (pose === "perch" ? 1 : D.rate)) % s.frames;
 			var shown = settle(D, D.face, pose === "fly" || pose === "dive" ? clamp(D.vy / 1500 + vel / 9000, -0.2, 0.2) : 0, dt);
 			var fw = s.w * D.scale, fh = s.h * D.scale, cx = s.centre[0] || s.w / 2, cy = s.centre[1] || s.h / 2;
-			actx.save(); actx.translate(Math.round(D.x), Math.round(D.y)); actx.scale(inBurn || pose === "perch" ? D.face : shown, 1);
+			actx.save(); actx.translate(Math.round(D.x), Math.round(D.y)); actx.scale(fireAt || pose === "perch" ? D.face : shown, 1);
 			if (pose === "fly" || pose === "dive") actx.rotate(D.tilt);
 			actx.drawImage(s.img, Math.floor(D.frame) * s.w, 0, s.w, s.h, Math.round(-cx * D.scale), Math.round(-cy * D.scale), fw, fh);
 			actx.restore();
@@ -705,20 +706,30 @@
 			mouthX = D.x + D.face * u * 1.6; mouthY = D.y;
 		}
 		if (small) drawFlock();
-		if (puffing && !inBurn && pose === "fire") {
+		if (puffing && !fireAt && pose === "fire") {
 			var a = (now - fireAsked) / 1100;
 			drawPlume(actx, mouthX, mouthY, D.face, 0, Math.sin(a * Math.PI) * Math.min(W * 0.45, 420), t, PX);
 		}
 
-		// her own scene: fire across the screen, and the slab burning away
-		if (inBurn) {
-			var st = burn.querySelector(".stage").getBoundingClientRect();
-			drawCover(clamp(bp, 0, 1), t);
-			var blaze = ease(0.1, 0.3, bp) * (1 - ease(0.8, 0.92, bp));
-			if (blaze > 0.01) drawPlume(bctx, (mouthX - st.left) / PX, (mouthY - st.top) / PX, small ? 0.45 : 0.985, small ? 0.89 : 0.17, blaze * (small ? H * 0.7 : Math.max(300, under.getBoundingClientRect().right - mouthX + 80)) / PX, t, 1);
-			burnsay.style.opacity = bp < 0.1 ? 1 : 0;
-			under.inert = bp < 0.55;
+		// the ash: burn what is alight, with her fire reaching across to it, and light the next chapter as it arrives
+		if (fireAt) {
+			var ax = fireR.left + fireR.width / 2 - mouthX, ay = fireR.top + fireR.height * 0.45 - mouthY, ad = Math.sqrt(ax * ax + ay * ay) || 1;
+			var blaze = ease(0, 0.14, fireP) * (1 - ease(0.72, 1, fireP));
+			if (blaze > 0.01) drawPlume(actx, mouthX, mouthY, ax / ad, ay / ad, blaze * Math.min(ad + (small ? fireR.height * 0.3 : fireR.width * 0.36), 980), t, PX);
 		}
+		covers.forEach(function (o) {
+			if (o.state === 2) return;
+			if (o.state === 1) {
+				var p = (t - o.t0) / BURN;
+				if (p >= 1) { o.state = 2; o.cv.style.display = "none"; } else paint(o, p * 1.2 - 0.04, t);
+				return;
+			}
+			var r = o.el.getBoundingClientRect();
+			if (r.top < H * 0.6 && r.bottom > H * 0.22) {   // well on screen: she lights it once she is beside it (or after a short wait)
+				if (!o.ready) o.ready = t;
+				if ((Math.abs(dx) < 240 && t - o.ready > 0.12) || t - o.ready > 0.8) startBurn(o, t, { x: mouthX, y: mouthY });
+			} else o.ready = 0;
+		});
 		window.__wl = { d: [D.x, D.y, D.fs, D.tilt, D.pose], f: FLOCK.map(function (m) { return [m.x, m.y, m.fs, m.tilt]; }) };
 		requestAnimationFrame(tick);
 	}
