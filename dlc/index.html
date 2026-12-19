@@ -68,11 +68,11 @@
 		.stillonly{display:none}
 
 		/* Things rise into place as they come into view. Without the script, or with motion switched off, everything is simply there. */
-		.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+		.js .rv{opacity:0;transform:translateY(34px);transition:opacity .3s,transform .3s}
 		.js .rv.in{opacity:1;transform:none}
-		.js .rv .pics .frame{clip-path:inset(0 0 100% 0);transition:clip-path .9s .15s}
+		.js .rv .pics .frame{clip-path:inset(0 0 100% 0);transition:clip-path .35s}
 		.js .rv.in .pics .frame{clip-path:inset(0)}
-		.js .rv.in .pics .frame + .frame{transition-delay:.4s}
+		.js .rv.in .pics .frame + .frame{transition-delay:.1s}
 
 		/* Ash lies over every chapter below the top until the Ashmother burns it away (the script adds these). */
 		.slab{position:relative}
@@ -387,7 +387,7 @@
 	var perch = document.getElementById("perch"), sky = document.getElementById("sky"), firebtn = document.getElementById("firebtn");
 
 	// ---- things that rise into view ----
-	var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }); }, { threshold: 0.18 });
+	var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }); }, { threshold: 0.05 });
 	[].forEach.call(document.querySelectorAll(".rv,#shots"), function (el) { seen.observe(el); });
 	[].forEach.call(document.querySelectorAll("#shots li"), function (li, i) { li.style.transitionDelay = (i % 4) * 0.08 + "s"; });
 
@@ -531,7 +531,7 @@
 	}
 
 	// ---- ash over every chapter below the top; the Ashmother burns each one away as you reach it ----
-	var BURN = 1.15;   // seconds for one chapter's ash to burn off
+	var BURN = 0.38;   // seconds for one chapter's ash to burn off
 	var covers = [];
 	[].forEach.call(document.querySelectorAll(".ch:not(.open):not(.end) .slab"), function (sl) {
 		var cv = document.createElement("canvas"); cv.className = "ashc"; cv.setAttribute("aria-hidden", "true"); sl.appendChild(cv);
@@ -577,7 +577,7 @@
 		layCover(o);
 		var r = o.el.getBoundingClientRect();
 		o.ox = mouth ? clamp((mouth.x - r.left) / PX, 0, o.w) : 0; o.oy = mouth ? clamp((mouth.y - r.top) / PX, 0, o.h) : o.h * 0.35;
-		makeField(o); o.state = 1; o.t0 = t;
+		makeField(o); o.state = 1; o.t0 = t; o.p = 0;
 	}
 	if (window.ResizeObserver) { var ro = new ResizeObserver(function (es) { es.forEach(function (e) { covers.forEach(function (o) { if (o.el === e.target) layCover(o); }); }); }); covers.forEach(function (o) { ro.observe(o.el); }); }
 
@@ -616,7 +616,7 @@
 		// the chapter she is burning the ash off right now, if any (the newest one)
 		var fireAt = null;
 		covers.forEach(function (o) { if (o.state === 1 && (!fireAt || o.t0 > fireAt.t0)) fireAt = o; });
-		var fireR = fireAt ? fireAt.el.getBoundingClientRect() : null, fireP = fireAt ? clamp((t - fireAt.t0) / BURN, 0, 1) : 0;
+		var fireR = fireAt ? fireAt.el.getBoundingClientRect() : null, fireP = fireAt ? clamp(fireAt.p, 0, 1) : 0;
 		var lane = parts[best].dataset.lane || "left";
 
 		// where she wants to be
@@ -720,15 +720,12 @@
 		covers.forEach(function (o) {
 			if (o.state === 2) return;
 			if (o.state === 1) {
-				var p = (t - o.t0) / BURN;
+				var p = o.p += dt / BURN * (1 + Math.min(3, Math.abs(vel) / 900));   // quicker still while the page is moving fast
 				if (p >= 1) { o.state = 2; o.cv.style.display = "none"; } else paint(o, p * 1.2 - 0.04, t);
 				return;
 			}
 			var r = o.el.getBoundingClientRect();
-			if (r.top < H * 0.6 && r.bottom > H * 0.22) {   // well on screen: she lights it once she is beside it (or after a short wait)
-				if (!o.ready) o.ready = t;
-				if ((Math.abs(dx) < 240 && t - o.ready > 0.12) || t - o.ready > 0.8) startBurn(o, t, { x: mouthX, y: mouthY });
-			} else o.ready = 0;
+			if (r.top < H * 0.92 && r.bottom > H * 0.08) startBurn(o, t, { x: mouthX, y: mouthY });   // as soon as it comes onto the screen, she lights it
 		});
 		window.__wl = { d: [D.x, D.y, D.fs, D.tilt, D.pose], f: FLOCK.map(function (m) { return [m.x, m.y, m.fs, m.tilt]; }) };
 		requestAnimationFrame(tick);
