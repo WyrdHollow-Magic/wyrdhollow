@@ -1,0 +1,53 @@
+{
+  "about": "Two anonymous broom riders (no names, no story) from the DLC's character models, transparent PNG sheets: one row of equal frames, same scale and anchor in every frame, the same raised three-quarter camera and daylight as the Ashmother sheets. Coordinates are pixels inside one frame from its top-left. Show at whole-number or larger scales with image-rendering: pixelated.",
+  "sheets": {
+    "broom_a": {
+      "file": "broom_a.png",
+      "frameWidth": 171,
+      "frameHeight": 129,
+      "frames": 10,
+      "fps": 12,
+      "bodyCentre": [
+        87,
+        89
+      ],
+      "shows": "A broad, grey-haired traveller in a wide indigo pointed hat with a gold band (its tip bends in the wind), navy coat, dark blue cloak with gold hem, red scarf; a lantern swings from the front of the stick. Level flight facing right, loops."
+    },
+    "broom_b": {
+      "file": "broom_b.png",
+      "frameWidth": 163,
+      "frameHeight": 101,
+      "frames": 10,
+      "fps": 12,
+      "bodyCentre": [
+        84,
+        63
+      ],
+      "shows": "A slighter traveller in a rust-orange hood with a long trailing point and tassel, brown jacket and satchel, teal cloak, yellow scarf, on a blue-bristled broom. Level flight facing right, loops."
+    },
+    "broom_a_dive": {
+      "file": "broom_a_dive.png",
+      "frameWidth": 164,
+      "frameHeight": 123,
+      "frames": 10,
+      "fps": 12,
+      "bodyCentre": [
+        56,
+        53
+      ],
+      "shows": "Rider A tucked low over the stick, nose down, cloak streaming along the back. Loops."
+    },
+    "broom_b_dive": {
+      "file": "broom_b_dive.png",
+      "frameWidth": 149,
+      "frameHeight": 109,
+      "frames": 10,
+      "fps": 12,
+      "bodyCentre": [
+        53,
+        50
+      ],
+      "shows": "Rider B tucked low over the stick, nose down, cloak streaming along the back. Loops."
+    }
+  }
+}
