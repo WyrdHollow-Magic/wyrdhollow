@@ -63,6 +63,8 @@
 		.hint{margin-top:34px;font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe8a8;display:flex;align-items:center;gap:10px}
 		.hint i{display:inline-block;width:2px;height:26px;background:#ffcf5a;animation:drop 1.4s infinite}
 		@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+		.slab.first{background:rgba(13,10,24,.62);padding:30px}
+		.lead,.ch p{text-shadow:0 1px 6px rgba(0,0,0,.55)}
 		.stillonly{display:none}
 
 		/* Things rise into place as they come into view. Without the script, or with motion switched off, everything is simply there. */
@@ -135,6 +137,9 @@
 			.under p.more{display:none}
 			#rail{display:none}
 			#firebtn kbd{display:none}
+			#firebtn{left:auto;right:14px;bottom:14px}
+			.slab.first{padding:20px}
+			.hint{margin-top:22px}
 			.row{flex-direction:column}
 			.card{padding:34px 20px}
 			.wide{padding:8vh 16px}
@@ -157,7 +162,7 @@
 	<div class="top"><a href="../">← WyrdHollow</a><a href="../#/play">Play Part 1 free</a></div>
 
 	<section class="ch open" id="top" data-name="Start" data-lane="right" data-sky="#3a78a6,#16304f" data-clouds="1">
-		<div class="panel">
+		<div class="panel"><div class="slab first">
 			<p class="kicker">The first WyrdHollow expansion</p>
 			<h1>When the Stone Sings</h1>
 			<p class="lead">The valley was hidden for twenty years. Now the stone under the well has begun to sing, and the whole wide world can hear it.</p>
@@ -165,7 +170,7 @@
 			<div class="btns"><a class="btn" href="#waitlist">Join the waitlist</a><a class="btn ghost" href="#look">See every picture</a></div>
 			<p class="hint"><i></i>Scroll down to fly with her</p>
 			<div class="frame stillonly"><img data-zoom src="../assets/dlc/hero.jpg" width="1280" height="720" alt="Alder riding the Ashmother, a great green dragon breathing fire as she flies over dark basalt columns and the sea"></div>
-		</div>
+		</div></div>
 	</section>
 
 	<section class="ch" data-name="The story" data-lane="left" data-sky="#31678f,#132842" data-clouds="1">
