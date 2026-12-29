@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798533668|2338927';
+const CACHE_VERSION = '1798534179|2449269';
 /** @type {string} */
 const CACHE_PREFIX = 'WyrdHollow-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
