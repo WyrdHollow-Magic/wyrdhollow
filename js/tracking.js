@@ -20,6 +20,9 @@
 //
 // The game's own page (play/index.html) loads this file with data-page="play". There it never shows
 // the banner (it would cover the game): it only counts for visitors who already accepted on the site.
+//   step_title, step_game_begun, step_letter_read, step_left_home, step_met_pip, step_first_spell,
+//   step_quest_1, step_quest_3, step_first_night, step_day_3 – how far a player got in the game
+//   (sent by the game itself, each one once per browser; the list is scripts/systems/play_steps.gd).
 //   trailer_play – someone pressed Play on the trailer on the home page.
 //   email_signup – someone joined the email list on the home page.
 //   email_popup_shown – the email sign-up pop-up opened.
@@ -147,6 +150,20 @@
 			this.event("play_started");
 			noteReturn();
 			startClock();
+		},
+		// The game reports a first-session step (e.g. "first_spell"): counted once per browser,
+		// and only for visitors who accepted cookies. Nothing about the player is sent.
+		step(name) {
+			if (!on || read() !== "yes" || !/^[a-z0-9_]{1,30}$/.test(String(name))) return;
+			try {
+				let done = null;
+				try { done = JSON.parse(localStorage.getItem("wh-steps")); } catch (e) {}
+				if (!done || typeof done !== "object") done = {};
+				if (done[name]) return;
+				done[name] = 1;
+				localStorage.setItem("wh-steps", JSON.stringify(done));
+			} catch (e) {}
+			this.event("step_" + name);
 		},
 		clock: () => { if (on) startClock(); },
 		settings: () => { if (on) banner(); },
