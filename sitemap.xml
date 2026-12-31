@@ -9,4 +9,13 @@
   <url><loc>https://www.wyrdhollow.com/dlc/</loc></url>
   <url><loc>https://www.wyrdhollow.com/press.html</loc></url>
   <url><loc>https://www.wyrdhollow.com/privacy.html</loc></url>
+  <!-- blog:start -->
+  <url><loc>https://www.wyrdhollow.com/blog/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.wyrdhollow.com/blog/topic/cosy-games/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.wyrdhollow.com/blog/topic/world/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.wyrdhollow.com/blog/topic/news/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.wyrdhollow.com/blog/wyrdhollow-part-1-on-steam/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.wyrdhollow.com/blog/what-makes-a-game-cozy/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.wyrdhollow.com/blog/six-guilds-of-wyrdhollow/</loc><lastmod>2026-12-30</lastmod></url>
+  <!-- blog:end -->
 </urlset>

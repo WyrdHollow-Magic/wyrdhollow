@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+	<title>WyrdHollow blog</title>
+	<link>https://www.wyrdhollow.com/blog/</link>
+	<atom:link href="https://www.wyrdhollow.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+	<description>Cosy games, the world of WyrdHollow, the book and the expansion.</description>
+	<language>en</language>
+	<item>
+		<title>WyrdHollow: Part 1 comes to Steam on 31 December</title>
+		<link>https://www.wyrdhollow.com/blog/wyrdhollow-part-1-on-steam/</link>
+		<guid isPermaLink="true">https://www.wyrdhollow.com/blog/wyrdhollow-part-1-on-steam/</guid>
+		<pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+		<category>News</category>
+		<description>WyrdHollow: Part 1, a cozy pixel-art wizarding life sim with real-time spell duels and four endings, arrives on Steam on 31 December 2026.</description>
+	</item>
+	<item>
+		<title>What makes a game cozy? Safety, abundance and softness</title>
+		<link>https://www.wyrdhollow.com/blog/what-makes-a-game-cozy/</link>
+		<guid isPermaLink="true">https://www.wyrdhollow.com/blog/what-makes-a-game-cozy/</guid>
+		<pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+		<category>Cosy games</category>
+		<description>A plain-English look at what makes a game cozy, from a 2017 designers&#x27; report to Stardew Valley, and where a little danger can fit.</description>
+	</item>
+	<item>
+		<title>The six guilds of WyrdHollow, and which to try first</title>
+		<link>https://www.wyrdhollow.com/blog/six-guilds-of-wyrdhollow/</link>
+		<guid isPermaLink="true">https://www.wyrdhollow.com/blog/six-guilds-of-wyrdhollow/</guid>
+		<pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+		<category>The world of WyrdHollow</category>
+		<description>Potions, wands, creatures, brooms, weaving and duels. Meet the six guilds in WyrdHollow, a wizard life sim, and find the one that suits you.</description>
+	</item>
+</channel>
+</rss>
