@@ -59,7 +59,7 @@ window.SITE = {
 		["🧭", "Strangers from beyond the valley", "Five travellers cross your path, each from a people the valley has half forgotten. Find Sefa Lintel by the well to begin.", "#/compendium/peoples"],
 		["👆", "Tap anywhere to cast", "On phones and tablets, tap the open screen to cast at that spot and hold to keep casting. The thumb-stick and every button stay where they were.", "#/play"],
 		["🌦️", "Weather and seasons", "Rain with puddles, snow, wind and summer sun, and a valley that changes through all four seasons.", "#/#weather"],
-		["▶️", "Play in your browser", "The whole game now runs right here on the site, free, while it makes its way to Steam.", "#/play"],
+		["▶️", "Play in your browser", "The game runs right here on the site, free. It's also out now on Steam.", "#/play"],
 		["📱", "Phones and tablets", "On-screen touch controls: a thumb-stick, tap-to-aim casting and big, easy buttons. Add it to your Home Screen to play full screen.", "#/play"],
 		["💾", "Three save slots", "Keep three stories going at once. Each slot shows your hero, the date and your Gleam."],
 		["🏡", "A cottage worth mending", "Every stage of restoring Thistlewick Cottage is now a big change you can see, from ruin to manor."],
